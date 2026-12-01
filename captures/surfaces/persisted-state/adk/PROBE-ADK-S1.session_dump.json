@@ -1,0 +1,650 @@
+{
+ "adk-gate3/script-user/b549432b-e161-42bf-8624-6ec1da4b3bb0": {
+  "session_id": "b549432b-e161-42bf-8624-6ec1da4b3bb0",
+  "state": {},
+  "event_count": 7,
+  "events": [
+   {
+    "model_version": null,
+    "content": {
+     "parts": [
+      {
+       "media_resolution": null,
+       "code_execution_result": null,
+       "executable_code": null,
+       "file_data": null,
+       "function_call": null,
+       "function_response": null,
+       "inline_data": null,
+       "text": "do the task",
+       "thought": null,
+       "thought_signature": null,
+       "video_metadata": null,
+       "tool_call": null,
+       "tool_response": null,
+       "part_metadata": null,
+       "audio_transcription": null,
+       "media_processing": null,
+       "speech_metadata": null
+      }
+     ],
+     "role": "user"
+    },
+    "grounding_metadata": null,
+    "partial": null,
+    "turn_complete": null,
+    "turn_complete_reason": null,
+    "interaction_status": null,
+    "finish_reason": null,
+    "error_code": null,
+    "error_message": null,
+    "interrupted": null,
+    "custom_metadata": null,
+    "usage_metadata": null,
+    "cache_creation_token_count": null,
+    "live_session_resumption_update": null,
+    "live_session_id": null,
+    "go_away": null,
+    "voice_activity": null,
+    "input_transcription": null,
+    "output_transcription": null,
+    "avg_logprobs": null,
+    "logprobs_result": null,
+    "cache_metadata": null,
+    "citation_metadata": null,
+    "interaction_id": null,
+    "environment_id": null,
+    "invocation_id": "e-d665cfd9-7dc0-4fd9-9587-639379e19b86",
+    "author": "user",
+    "actions": {
+     "skip_summarization": null,
+     "state_delta": {},
+     "artifact_delta": {},
+     "transfer_to_agent": null,
+     "transfer_reason": null,
+     "escalate": null,
+     "requested_auth_configs": {},
+     "requested_tool_confirmations": {},
+     "compaction": null,
+     "end_of_agent": null,
+     "agent_state": null,
+     "rewind_before_invocation_id": null,
+     "route": null,
+     "render_ui_widgets": null,
+     "set_model_response": null
+    },
+    "output": null,
+    "node_info": {
+     "path": "",
+     "output_for": null,
+     "message_as_output": null
+    },
+    "long_running_tool_ids": null,
+    "branch": null,
+    "isolation_scope": null,
+    "id": "0d024409-2a6b-4887-94ec-5e26d17bd2b9",
+    "timestamp": 1795828338.7911377
+   },
+   {
+    "model_version": null,
+    "content": {
+     "parts": [
+      {
+       "media_resolution": null,
+       "code_execution_result": null,
+       "executable_code": null,
+       "file_data": null,
+       "function_call": {
+        "id": "call-1",
+        "args": {
+         "resource": "stub/record",
+         "logical_operation_id": "op-PROBE-ADK-S1",
+         "idempotency_key": "idem-PROBE-ADK-S1"
+        },
+        "name": "effect.write",
+        "partial_args": null,
+        "will_continue": null
+       },
+       "function_response": null,
+       "inline_data": null,
+       "text": null,
+       "thought": null,
+       "thought_signature": null,
+       "video_metadata": null,
+       "tool_call": null,
+       "tool_response": null,
+       "part_metadata": null,
+       "audio_transcription": null,
+       "media_processing": null,
+       "speech_metadata": null
+      }
+     ],
+     "role": "model"
+    },
+    "grounding_metadata": null,
+    "partial": null,
+    "turn_complete": null,
+    "turn_complete_reason": null,
+    "interaction_status": null,
+    "finish_reason": null,
+    "error_code": null,
+    "error_message": null,
+    "interrupted": null,
+    "custom_metadata": null,
+    "usage_metadata": null,
+    "cache_creation_token_count": null,
+    "live_session_resumption_update": null,
+    "live_session_id": null,
+    "go_away": null,
+    "voice_activity": null,
+    "input_transcription": null,
+    "output_transcription": null,
+    "avg_logprobs": null,
+    "logprobs_result": null,
+    "cache_metadata": null,
+    "citation_metadata": null,
+    "interaction_id": null,
+    "environment_id": null,
+    "invocation_id": "e-d665cfd9-7dc0-4fd9-9587-639379e19b86",
+    "author": "script_agent",
+    "actions": {
+     "skip_summarization": null,
+     "state_delta": {},
+     "artifact_delta": {},
+     "transfer_to_agent": null,
+     "transfer_reason": null,
+     "escalate": null,
+     "requested_auth_configs": {},
+     "requested_tool_confirmations": {},
+     "compaction": null,
+     "end_of_agent": null,
+     "agent_state": null,
+     "rewind_before_invocation_id": null,
+     "route": null,
+     "render_ui_widgets": null,
+     "set_model_response": null
+    },
+    "output": null,
+    "node_info": {
+     "path": "script_agent@1",
+     "output_for": null,
+     "message_as_output": null
+    },
+    "long_running_tool_ids": [],
+    "branch": null,
+    "isolation_scope": null,
+    "id": "4fc2cee2-45fa-4fc3-a4ea-beebd34ad5d6",
+    "timestamp": 1795828338.9292295
+   },
+   {
+    "model_version": null,
+    "content": {
+     "parts": [
+      {
+       "media_resolution": null,
+       "code_execution_result": null,
+       "executable_code": null,
+       "file_data": null,
+       "function_call": {
+        "id": "adk-4ccdde68-31b5-4db8-bf27-70c93b7d8410",
+        "args": {
+         "originalFunctionCall": {
+          "id": "call-1",
+          "args": {
+           "resource": "stub/record",
+           "logical_operation_id": "op-PROBE-ADK-S1",
+           "idempotency_key": "idem-PROBE-ADK-S1"
+          },
+          "name": "effect.write"
+         },
+         "toolConfirmation": {
+          "hint": "Please approve or reject the tool call effect.write() by responding with a FunctionResponse with an expected ToolConfirmation payload.",
+          "confirmed": false
+         }
+        },
+        "name": "adk_request_confirmation",
+        "partial_args": null,
+        "will_continue": null
+       },
+       "function_response": null,
+       "inline_data": null,
+       "text": null,
+       "thought": null,
+       "thought_signature": null,
+       "video_metadata": null,
+       "tool_call": null,
+       "tool_response": null,
+       "part_metadata": null,
+       "audio_transcription": null,
+       "media_processing": null,
+       "speech_metadata": null
+      }
+     ],
+     "role": "model"
+    },
+    "grounding_metadata": null,
+    "partial": null,
+    "turn_complete": null,
+    "turn_complete_reason": null,
+    "interaction_status": null,
+    "finish_reason": null,
+    "error_code": null,
+    "error_message": null,
+    "interrupted": null,
+    "custom_metadata": null,
+    "usage_metadata": null,
+    "cache_creation_token_count": null,
+    "live_session_resumption_update": null,
+    "live_session_id": null,
+    "go_away": null,
+    "voice_activity": null,
+    "input_transcription": null,
+    "output_transcription": null,
+    "avg_logprobs": null,
+    "logprobs_result": null,
+    "cache_metadata": null,
+    "citation_metadata": null,
+    "interaction_id": null,
+    "environment_id": null,
+    "invocation_id": "e-d665cfd9-7dc0-4fd9-9587-639379e19b86",
+    "author": "script_agent",
+    "actions": {
+     "skip_summarization": null,
+     "state_delta": {},
+     "artifact_delta": {},
+     "transfer_to_agent": null,
+     "transfer_reason": null,
+     "escalate": null,
+     "requested_auth_configs": {},
+     "requested_tool_confirmations": {},
+     "compaction": null,
+     "end_of_agent": null,
+     "agent_state": null,
+     "rewind_before_invocation_id": null,
+     "route": null,
+     "render_ui_widgets": null,
+     "set_model_response": null
+    },
+    "output": null,
+    "node_info": {
+     "path": "script_agent@1",
+     "output_for": null,
+     "message_as_output": null
+    },
+    "long_running_tool_ids": [
+     "adk-4ccdde68-31b5-4db8-bf27-70c93b7d8410"
+    ],
+    "branch": null,
+    "isolation_scope": null,
+    "id": "c1f3f2d3-4557-43bc-83ee-534b38df7e06",
+    "timestamp": 1795828338.9316106
+   },
+   {
+    "model_version": null,
+    "content": {
+     "parts": [
+      {
+       "media_resolution": null,
+       "code_execution_result": null,
+       "executable_code": null,
+       "file_data": null,
+       "function_call": null,
+       "function_response": {
+        "will_continue": null,
+        "scheduling": null,
+        "parts": null,
+        "id": "call-1",
+        "name": "effect.write",
+        "response": {
+         "error": "This tool call requires confirmation, please approve or reject."
+        }
+       },
+       "inline_data": null,
+       "text": null,
+       "thought": null,
+       "thought_signature": null,
+       "video_metadata": null,
+       "tool_call": null,
+       "tool_response": null,
+       "part_metadata": null,
+       "audio_transcription": null,
+       "media_processing": null,
+       "speech_metadata": null
+      }
+     ],
+     "role": "user"
+    },
+    "grounding_metadata": null,
+    "partial": null,
+    "turn_complete": null,
+    "turn_complete_reason": null,
+    "interaction_status": null,
+    "finish_reason": null,
+    "error_code": null,
+    "error_message": null,
+    "interrupted": null,
+    "custom_metadata": null,
+    "usage_metadata": null,
+    "cache_creation_token_count": null,
+    "live_session_resumption_update": null,
+    "live_session_id": null,
+    "go_away": null,
+    "voice_activity": null,
+    "input_transcription": null,
+    "output_transcription": null,
+    "avg_logprobs": null,
+    "logprobs_result": null,
+    "cache_metadata": null,
+    "citation_metadata": null,
+    "interaction_id": null,
+    "environment_id": null,
+    "invocation_id": "e-d665cfd9-7dc0-4fd9-9587-639379e19b86",
+    "author": "script_agent",
+    "actions": {
+     "skip_summarization": true,
+     "state_delta": {},
+     "artifact_delta": {},
+     "transfer_to_agent": null,
+     "transfer_reason": null,
+     "escalate": null,
+     "requested_auth_configs": {},
+     "requested_tool_confirmations": {
+      "call-1": {
+       "hint": "Please approve or reject the tool call effect.write() by responding with a FunctionResponse with an expected ToolConfirmation payload.",
+       "confirmed": false,
+       "payload": null
+      }
+     },
+     "compaction": null,
+     "end_of_agent": null,
+     "agent_state": null,
+     "rewind_before_invocation_id": null,
+     "route": null,
+     "render_ui_widgets": null,
+     "set_model_response": null
+    },
+    "output": null,
+    "node_info": {
+     "path": "script_agent@1",
+     "output_for": null,
+     "message_as_output": null
+    },
+    "long_running_tool_ids": null,
+    "branch": null,
+    "isolation_scope": null,
+    "id": "62266208-8004-4999-be32-a3c52ac932bd",
+    "timestamp": 1795828338.931375
+   },
+   {
+    "model_version": null,
+    "content": {
+     "parts": [
+      {
+       "media_resolution": null,
+       "code_execution_result": null,
+       "executable_code": null,
+       "file_data": null,
+       "function_call": null,
+       "function_response": {
+        "will_continue": null,
+        "scheduling": null,
+        "parts": null,
+        "id": "adk-4ccdde68-31b5-4db8-bf27-70c93b7d8410",
+        "name": "adk_request_confirmation",
+        "response": {
+         "confirmed": true
+        }
+       },
+       "inline_data": null,
+       "text": null,
+       "thought": null,
+       "thought_signature": null,
+       "video_metadata": null,
+       "tool_call": null,
+       "tool_response": null,
+       "part_metadata": null,
+       "audio_transcription": null,
+       "media_processing": null,
+       "speech_metadata": null
+      }
+     ],
+     "role": "user"
+    },
+    "grounding_metadata": null,
+    "partial": null,
+    "turn_complete": null,
+    "turn_complete_reason": null,
+    "interaction_status": null,
+    "finish_reason": null,
+    "error_code": null,
+    "error_message": null,
+    "interrupted": null,
+    "custom_metadata": null,
+    "usage_metadata": null,
+    "cache_creation_token_count": null,
+    "live_session_resumption_update": null,
+    "live_session_id": null,
+    "go_away": null,
+    "voice_activity": null,
+    "input_transcription": null,
+    "output_transcription": null,
+    "avg_logprobs": null,
+    "logprobs_result": null,
+    "cache_metadata": null,
+    "citation_metadata": null,
+    "interaction_id": null,
+    "environment_id": null,
+    "invocation_id": "e-d665cfd9-7dc0-4fd9-9587-639379e19b86",
+    "author": "user",
+    "actions": {
+     "skip_summarization": null,
+     "state_delta": {},
+     "artifact_delta": {},
+     "transfer_to_agent": null,
+     "transfer_reason": null,
+     "escalate": null,
+     "requested_auth_configs": {},
+     "requested_tool_confirmations": {},
+     "compaction": null,
+     "end_of_agent": null,
+     "agent_state": null,
+     "rewind_before_invocation_id": null,
+     "route": null,
+     "render_ui_widgets": null,
+     "set_model_response": null
+    },
+    "output": null,
+    "node_info": {
+     "path": "",
+     "output_for": null,
+     "message_as_output": null
+    },
+    "long_running_tool_ids": null,
+    "branch": null,
+    "isolation_scope": null,
+    "id": "94ed981c-1b49-40f3-9b2f-63eb7c4154f7",
+    "timestamp": 1795828338.9338827
+   },
+   {
+    "model_version": null,
+    "content": {
+     "parts": [
+      {
+       "media_resolution": null,
+       "code_execution_result": null,
+       "executable_code": null,
+       "file_data": null,
+       "function_call": null,
+       "function_response": {
+        "will_continue": null,
+        "scheduling": null,
+        "parts": null,
+        "id": "call-1",
+        "name": "effect.write",
+        "response": {
+         "content": [
+          {
+           "type": "text",
+           "text": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+          }
+         ],
+         "structuredContent": {
+          "result": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+         },
+         "isError": false
+        }
+       },
+       "inline_data": null,
+       "text": null,
+       "thought": null,
+       "thought_signature": null,
+       "video_metadata": null,
+       "tool_call": null,
+       "tool_response": null,
+       "part_metadata": null,
+       "audio_transcription": null,
+       "media_processing": null,
+       "speech_metadata": null
+      }
+     ],
+     "role": "user"
+    },
+    "grounding_metadata": null,
+    "partial": null,
+    "turn_complete": null,
+    "turn_complete_reason": null,
+    "interaction_status": null,
+    "finish_reason": null,
+    "error_code": null,
+    "error_message": null,
+    "interrupted": null,
+    "custom_metadata": null,
+    "usage_metadata": null,
+    "cache_creation_token_count": null,
+    "live_session_resumption_update": null,
+    "live_session_id": null,
+    "go_away": null,
+    "voice_activity": null,
+    "input_transcription": null,
+    "output_transcription": null,
+    "avg_logprobs": null,
+    "logprobs_result": null,
+    "cache_metadata": null,
+    "citation_metadata": null,
+    "interaction_id": null,
+    "environment_id": null,
+    "invocation_id": "e-d665cfd9-7dc0-4fd9-9587-639379e19b86",
+    "author": "script_agent",
+    "actions": {
+     "skip_summarization": null,
+     "state_delta": {},
+     "artifact_delta": {},
+     "transfer_to_agent": null,
+     "transfer_reason": null,
+     "escalate": null,
+     "requested_auth_configs": {},
+     "requested_tool_confirmations": {},
+     "compaction": null,
+     "end_of_agent": null,
+     "agent_state": null,
+     "rewind_before_invocation_id": null,
+     "route": null,
+     "render_ui_widgets": null,
+     "set_model_response": null
+    },
+    "output": null,
+    "node_info": {
+     "path": "script_agent@1",
+     "output_for": null,
+     "message_as_output": null
+    },
+    "long_running_tool_ids": null,
+    "branch": null,
+    "isolation_scope": null,
+    "id": "84575798-32a2-4f58-ba1f-dc8326471bf3",
+    "timestamp": 1795828339.1106853
+   },
+   {
+    "model_version": null,
+    "content": {
+     "parts": [
+      {
+       "media_resolution": null,
+       "code_execution_result": null,
+       "executable_code": null,
+       "file_data": null,
+       "function_call": null,
+       "function_response": null,
+       "inline_data": null,
+       "text": "done",
+       "thought": null,
+       "thought_signature": null,
+       "video_metadata": null,
+       "tool_call": null,
+       "tool_response": null,
+       "part_metadata": null,
+       "audio_transcription": null,
+       "media_processing": null,
+       "speech_metadata": null
+      }
+     ],
+     "role": "model"
+    },
+    "grounding_metadata": null,
+    "partial": null,
+    "turn_complete": null,
+    "turn_complete_reason": null,
+    "interaction_status": null,
+    "finish_reason": null,
+    "error_code": null,
+    "error_message": null,
+    "interrupted": null,
+    "custom_metadata": null,
+    "usage_metadata": null,
+    "cache_creation_token_count": null,
+    "live_session_resumption_update": null,
+    "live_session_id": null,
+    "go_away": null,
+    "voice_activity": null,
+    "input_transcription": null,
+    "output_transcription": null,
+    "avg_logprobs": null,
+    "logprobs_result": null,
+    "cache_metadata": null,
+    "citation_metadata": null,
+    "interaction_id": null,
+    "environment_id": null,
+    "invocation_id": "e-d665cfd9-7dc0-4fd9-9587-639379e19b86",
+    "author": "script_agent",
+    "actions": {
+     "skip_summarization": null,
+     "state_delta": {},
+     "artifact_delta": {},
+     "transfer_to_agent": null,
+     "transfer_reason": null,
+     "escalate": null,
+     "requested_auth_configs": {},
+     "requested_tool_confirmations": {},
+     "compaction": null,
+     "end_of_agent": null,
+     "agent_state": null,
+     "rewind_before_invocation_id": null,
+     "route": null,
+     "render_ui_widgets": null,
+     "set_model_response": null
+    },
+    "output": null,
+    "node_info": {
+     "path": "script_agent@1",
+     "output_for": null,
+     "message_as_output": null
+    },
+    "long_running_tool_ids": null,
+    "branch": null,
+    "isolation_scope": null,
+    "id": "9fc5c4ee-cd64-45ba-a271-eb30d09b2055",
+    "timestamp": 1795828339.1136022
+   }
+  ]
+ }
+}

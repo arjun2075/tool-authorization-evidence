@@ -1,0 +1,33 @@
+{
+  "message": {
+    "role": "user",
+    "content": [
+      {
+        "toolResult": {
+          "status": "success",
+          "toolUseId": "call-1",
+          "content": [
+            {
+              "text": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+            }
+          ],
+          "structuredContent": {
+            "result": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+          },
+          "metadata": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "stub-tool-server",
+              "version": ""
+            }
+          },
+          "isError": false
+        }
+      }
+    ],
+    "tracking_id": "dbdf133b-4bd1-41b9-ad23-52f0d60523eb"
+  },
+  "message_id": 2,
+  "redact_message": null,
+  "created_at": "2026-11-28T01:13:56.747645+00:00",
+  "updated_at": "2026-11-28T01:13:56.747657+00:00"
+}

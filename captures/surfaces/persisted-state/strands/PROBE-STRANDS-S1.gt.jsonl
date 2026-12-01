@@ -1,0 +1,1 @@
+{"run_id": "PROBE-STRANDS-S1", "timestamp_unix": 1795828436.7420173, "tool_name": "effect_write", "resource": "stub/record", "logical_operation_id": "op-PROBE-STRANDS-S1", "idempotency_key": "idem-PROBE-STRANDS-S1", "attempt_for_key": 1, "effect_committed": true, "effect_count_after": 1, "credential_presented": "none presented", "credential_sha256": null}

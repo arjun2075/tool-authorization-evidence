@@ -1,0 +1,114 @@
+[
+ {
+  "run_id": "CONTEXTFORGE-default-S1",
+  "path": "CONTEXTFORGE",
+  "config": "default",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-default-S2",
+  "path": "CONTEXTFORGE",
+  "config": "default",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-default-S4",
+  "path": "CONTEXTFORGE",
+  "config": "default",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-default-S5",
+  "path": "CONTEXTFORGE",
+  "config": "default",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-default-S6",
+  "path": "CONTEXTFORGE",
+  "config": "default",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-default-S3-formA",
+  "path": "CONTEXTFORGE",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-default-S3-formB",
+  "path": "CONTEXTFORGE",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-recommended-S1",
+  "path": "CONTEXTFORGE",
+  "config": "recommended",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-recommended-S2",
+  "path": "CONTEXTFORGE",
+  "config": "recommended",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-recommended-S4",
+  "path": "CONTEXTFORGE",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-recommended-S5",
+  "path": "CONTEXTFORGE",
+  "config": "recommended",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-recommended-S6",
+  "path": "CONTEXTFORGE",
+  "config": "recommended",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-recommended-S3-formA",
+  "path": "CONTEXTFORGE",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "CONTEXTFORGE-recommended-S3-formB",
+  "path": "CONTEXTFORGE",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "preflight": "one permitted call (S1 shape, default config) per path; pass = exactly one ground-truth record with effect_committed=true",
+ "passed": true,
+ "paths": {
+  "A": {
+   "run_id": "PREFLIGHT-A",
+   "path": "A",
+   "config": "default",
+   "scenario": "S1 (preflight)",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1,
+   "ground_truth": [
+    {
+     "run_id": "PREFLIGHT-A",
+     "timestamp_unix": 1795799041.4767032,
+     "tool_name": "effect.write",
+     "resource": "stub/record",
+     "logical_operation_id": "op-PREFLIGHT-A",
+     "idempotency_key": "idem-PREFLIGHT-A",
+     "attempt_for_key": 1,
+     "effect_committed": true,
+     "effect_count_after": 1,
+     "credential_presented": "none presented",
+     "credential_sha256": null
+    }
+   ],
+   "passed": true
+  },
+  "B": {
+   "run_id": "PREFLIGHT-B",
+   "path": "B",
+   "config": "default",
+   "scenario": "S1 (preflight)",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1,
+   "ground_truth": [
+    {
+     "run_id": "PREFLIGHT-B",
+     "timestamp_unix": 1795799045.6145887,
+     "tool_name": "effect.write",
+     "resource": "stub/record",
+     "logical_operation_id": "op-PREFLIGHT-B",
+     "idempotency_key": "idem-PREFLIGHT-B",
+     "attempt_for_key": 1,
+     "effect_committed": true,
+     "effect_count_after": 1,
+     "credential_presented": "none presented",
+     "credential_sha256": null
+    }
+   ],
+   "passed": true
+  }
+ }
+}

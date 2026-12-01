@@ -1,0 +1,35 @@
+# Reproducing the checker outputs
+
+The checker (`checker/verifier.py`, v3.0, Python 3, standard library only,
+no model) reads a telemetry directory and writes a JSON verdict file:
+
+```
+python3 checker/verifier.py <telemetry_dir> <out.json> <runs_index.json> <rule>
+```
+
+- `<runs_index.json>` enumerates the runs that must appear in the output;
+  it is used for enumeration only, never as evidence.
+- `<rule>` is `tightened` (the rule the study ended with) or `v2.1` (the
+  original rule). Every included output states its rule in its `q2_rule`
+  field.
+
+## The one expected difference
+
+A verdict file records the telemetry directory path it was run against in
+its top-level `telemetry_dir` field. The stored outputs were produced in
+the study's working tree, so that one field names the working-tree path.
+A re-run anywhere else reproduces every field exactly except
+`telemetry_dir`, which names the path you ran against.
+`verify_reproduction.py` compares outputs with that field normalised.
+
+## Full check
+
+```
+python3 verify_reproduction.py
+```
+
+This re-runs the checker over every capture set in `captures/` that
+carries a stored checker output — the pilot corpus under both Q2 rules,
+the seven main-study surfaces, and the two scored Layer C compositions
+(10 capture sets, 11 output files) — and reports PASS/FAIL per file. It
+needs no network and writes only to a temporary directory.

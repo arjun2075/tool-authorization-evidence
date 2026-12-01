@@ -1,0 +1,38 @@
+{
+  "pdp": "Cerbos",
+  "version_pinned": "0.58.0",
+  "version_output_file": "version.txt",
+  "artifact": {
+    "file": "downloads/cerbos_0.58.0_Linux_x86_64.tar.gz",
+    "source_url": "https://github.com/cerbos/cerbos/releases/download/v0.58.0/cerbos_0.58.0_Linux_x86_64.tar.gz",
+    "sha256_computed": "df958663827300e70c7fe2f95867a8291f4f4b9c99524b46762b7b62bbcaf0d9",
+    "sha256_publisher_checksums_txt": "df958663827300e70c7fe2f95867a8291f4f4b9c99524b46762b7b62bbcaf0d9",
+    "sha256_github_api_digest": "sha256:df958663827300e70c7fe2f95867a8291f4f4b9c99524b46762b7b62bbcaf0d9",
+    "checksums_file": "downloads/cerbos_checksums.txt",
+    "checksums_file_sha256_computed": "e2a33320044158756435ffab19ba5f782c602cd31b18990540482704c43a171c",
+    "checksums_file_sha256_github_api_digest": "sha256:e2a33320044158756435ffab19ba5f782c602cd31b18990540482704c43a171c",
+    "verified_match": true,
+    "extracted_binary_sha256": "439f60734d6e419e08decaa3ba547677bd667f57fee16a5c9d59f32ddeac93f4"
+  },
+  "isolation": {
+    "method": "unshare -rn, loopback up only",
+    "evidence_file": "isolation_evidence.txt",
+    "external_connects": "1.1.1.1:443 and 8.8.8.8:53 both FAILED (Errno 101 Network is unreachable)",
+    "env_hygiene": "outer sandbox HTTP(S)_PROXY/ALL_PROXY variables unset inside the namespace; NO_PROXY=127.0.0.1,localhost"
+  },
+  "configuration": {
+    "config_file": "none \u2014 server started in a directory containing only policies/; log line: 'Loading default configuration'",
+    "adaptations": [
+      "--set=server.grpcListenAddr=127.0.0.1:3593 \u2014 the HTTP gateway dials the default wildcard ':3593' for its own gRPC backend, which has no route in a bare namespace ('network is unreachable'). Listen-address pinning only; no logging, telemetry or audit setting changed. Two earlier attempts (proxy-env leak, then wildcard dial) produced only 503s and were discarded; the recorded run is the one whose files are in this directory."
+    ],
+    "logging_telemetry_audit_settings_changed": false
+  },
+  "policy_fixture": "run/policies/document.yaml (Cerbos resource policy: document vdefault, view EFFECT_ALLOW for role employee)",
+  "harness": "../shared/pep_harness.py (stdlib-only; job.json; transcript.jsonl). Harness emits no spans/metrics/logs of its own beyond the transcript file \u2014 no telemetry stream, no service.name; nothing to exclude.",
+  "files": {
+    "pdp_stdout": "pdp_stdout.log",
+    "pdp_stderr": "pdp_stderr.log (empty)",
+    "transcript": "transcript.jsonl",
+    "run_dir_listing": "run_dir_files.txt"
+  }
+}

@@ -1,0 +1,12 @@
+[32m>>> configure policy
+[0m[32mcerts directory: /home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/certs
+[0m FILE            ACTION    
+ gateway-ca.crt  generated 
+ gateway.crt     generated 
+ gateway.key     generated 
+ grpc-ca.crt     generated 
+ grpc.crt        generated 
+ grpc.key        generated 
+[32mconfig name: layerb
+[0m[32mpolicy name: rebac
+[0m

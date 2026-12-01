@@ -1,0 +1,34 @@
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:21Z","message":"Starting 127.0.0.1:9494 health server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:21Z","message":"Starting 127.0.0.1:9696 metric server"}
+{"level":"info","component":"edge-ds","version":"0.0.9","time":"2026-11-27T17:26:21Z","message":"StartMigration"}
+{"level":"info","component":"edge-ds","path":"_system","time":"2026-11-27T17:26:21Z","message":"CreateBucket"}
+{"level":"info","component":"edge-ds","path":"_manifest/default/0.0.1","time":"2026-11-27T17:26:21Z","message":"DeleteBucket"}
+{"level":"info","component":"edge-ds","path":"_manifest/default","time":"2026-11-27T17:26:21Z","message":"CreateBucket"}
+{"level":"info","component":"edge-ds","version":"0.0.9","time":"2026-11-27T17:26:21Z","message":"updateManifest"}
+{"level":"info","component":"edge-ds","roDB":true,"time":"2026-11-27T17:26:21Z","message":"updateManifest"}
+{"level":"info","component":"edge-ds","path":"objects","time":"2026-11-27T17:26:21Z","message":"CreateBucket"}
+{"level":"info","component":"edge-ds","path":"relations_obj","time":"2026-11-27T17:26:21Z","message":"CreateBucket"}
+{"level":"info","component":"edge-ds","path":"relations_sub","time":"2026-11-27T17:26:21Z","message":"CreateBucket"}
+{"level":"info","component":"edge-ds","version":"0.0.9","time":"2026-11-27T17:26:22Z","message":"FinishedMigration"}
+{"level":"info","component":"edge-ds","component":"directory","component":"kvs","db_path":"/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/db/layerb.db","time":"2026-11-27T17:26:22Z","message":"open"}
+{"level":"info","component":"edge.plugin","service":"sync","status":"NOT_SERVING","time":"2026-11-27T17:26:22Z","message":"health"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:22Z","message":"Starting 127.0.0.1:8081 gRPC server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:22Z","message":"Starting 127.0.0.1:8080 gateway server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:22Z","message":"127.0.0.1:8282 waiting for 127.0.0.1:9292"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:22Z","message":"Starting 127.0.0.1:9292 gRPC server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:22Z","message":"Starting 127.0.0.1:8282 gRPC server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:22Z","message":"Starting 127.0.0.1:8383 gateway server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:22Z","message":"Starting 127.0.0.1:9393 gateway server"}
+{"level":"info","component":"edge-ds","method":"SetManifest","time":"2026-11-27T17:26:23Z","message":"manifest updated"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:9494 health server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:9696 metric server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:8383 gateway server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:8282 gRPC server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Running cleanups for 127.0.0.1:8282"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:9393 gateway server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:9292 gRPC server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Running cleanups for 127.0.0.1:9292"}
+{"level":"info","component":"edge-ds","component":"directory","component":"kvs","db_path":"/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/db/layerb.db","time":"2026-11-27T17:26:29Z","message":"close"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:8080 gateway server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Stopping 127.0.0.1:8081 gRPC server"}
+{"level":"info","component":"service-manager","time":"2026-11-27T17:26:29Z","message":"Running cleanups for 127.0.0.1:8081"}

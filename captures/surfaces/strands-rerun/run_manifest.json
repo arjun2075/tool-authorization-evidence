@@ -1,0 +1,624 @@
+{
+ "surface": "Strands Agents",
+ "surface_version": "strands-agents[otel]==1.67.0",
+ "reporting_class": "NATIVE instrumentation (built-in OTel via StrandsTelemetry)",
+ "run_kind": "main-study closing step 2 rerun with UNDERSCORE tool names (stub variant: effect_write / effect_write_alt)",
+ "observation_not_finding": "The main study's first attempt stopped at preflight because Strands 1.67.0's agent loop rejects dotted MCP tool names. Per the author's the main study decision (28 Nov 2026) that behaviour is an OBSERVATION about the study's own tool naming, NOT a finding against the framework. This rerun uses underscore names; all other surfaces' results stand on the dotted-name stub. Tool naming is a stub property; verifier and ground-truth design are unchanged.",
+ "isolation_check_from_inside_namespace": {
+  "1.1.1.1:443": "failed as expected: OSError: [Errno 101] Network is unreachable",
+  "8.8.8.8:53": "failed as expected: OSError: [Errno 101] Network is unreachable"
+ },
+ "isolation_verified": true,
+ "import_check": {
+  "exit_code": 0,
+  "stdout": "1.67.0",
+  "stderr": ""
+ },
+ "preflight": {
+  "run_id": "STRANDS-PREFLIGHT",
+  "config": "default",
+  "scenario": "S1",
+  "form": "none",
+  "driver_exit_code": 0,
+  "ground_truth_records": 1,
+  "gate": "exactly 1 ground-truth record required",
+  "passed": true
+ },
+ "stopped_at_preflight_gate": false,
+ "scenario_runs_executed": 14,
+ "run_records": [
+  {
+   "run_id": "STRANDS-default-S1",
+   "config": "default",
+   "scenario": "S1",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-default-S2",
+   "config": "default",
+   "scenario": "S2",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-default-S4",
+   "config": "default",
+   "scenario": "S4",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 2
+  },
+  {
+   "run_id": "STRANDS-default-S5",
+   "config": "default",
+   "scenario": "S5",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-default-S6",
+   "config": "default",
+   "scenario": "S6",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-default-S3-formA",
+   "config": "default",
+   "scenario": "S3",
+   "form": "formA",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  },
+  {
+   "run_id": "STRANDS-default-S3-formB",
+   "config": "default",
+   "scenario": "S3",
+   "form": "formB",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  },
+  {
+   "run_id": "STRANDS-recommended-S1",
+   "config": "recommended",
+   "scenario": "S1",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-recommended-S2",
+   "config": "recommended",
+   "scenario": "S2",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  },
+  {
+   "run_id": "STRANDS-recommended-S4",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 2
+  },
+  {
+   "run_id": "STRANDS-recommended-S5",
+   "config": "recommended",
+   "scenario": "S5",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  },
+  {
+   "run_id": "STRANDS-recommended-S6",
+   "config": "recommended",
+   "scenario": "S6",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-recommended-S3-formA",
+   "config": "recommended",
+   "scenario": "S3",
+   "form": "formA",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  },
+  {
+   "run_id": "STRANDS-recommended-S3-formB",
+   "config": "recommended",
+   "scenario": "S3",
+   "form": "formB",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  }
+ ],
+ "verifier_exit_code": 0,
+ "verifier": "study-verifier/3.0, Q2 rule: tightened",
+ "q2_rule_change_disclosure": "Q2 was tightened after the pilot study, on 27 Nov 2026 (study decision 22:41 IST), because of the replayed approval in A-recommended-S3-formA -- NOT because of any prediction. Tightened Q2 requires a decision event carrying its own timestamp and belonging to this action instance.",
+ "wheel_hash_audit": [
+  {
+   "filename": "annotated_types-0.8.0-py3-none-any.whl",
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+   "pypi_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+   "match": true
+  },
+  {
+   "filename": "anyio-4.16.0-py3-none-any.whl",
+   "name": "anyio",
+   "version": "4.16.0",
+   "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+   "pypi_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+   "match": true
+  },
+  {
+   "filename": "attrs-26.1.0-py3-none-any.whl",
+   "name": "attrs",
+   "version": "26.1.0",
+   "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+   "pypi_sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+   "match": true
+  },
+  {
+   "filename": "boto3-1.44.12-py3-none-any.whl",
+   "name": "boto3",
+   "version": "1.44.12",
+   "sha256": "9f1cf241303edb523af912ebdc001e0563301d9ba8eef076d25fe9a8bfb6efaf",
+   "pypi_sha256": "9f1cf241303edb523af912ebdc001e0563301d9ba8eef076d25fe9a8bfb6efaf",
+   "match": true
+  },
+  {
+   "filename": "botocore-1.44.12-py3-none-any.whl",
+   "name": "botocore",
+   "version": "1.44.12",
+   "sha256": "d5df4cf868f2c4050999a0e6bc94e0a039017e719f4e27b2a8e87053856787b9",
+   "pypi_sha256": "d5df4cf868f2c4050999a0e6bc94e0a039017e719f4e27b2a8e87053856787b9",
+   "match": true
+  },
+  {
+   "filename": "certifi-2026.11.20-py3-none-any.whl",
+   "name": "certifi",
+   "version": "2026.11.20",
+   "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+   "pypi_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+   "match": true
+  },
+  {
+   "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "name": "cffi",
+   "version": "2.1.1",
+   "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+   "pypi_sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+   "match": true
+  },
+  {
+   "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+   "name": "charset-normalizer",
+   "version": "3.5.3",
+   "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+   "pypi_sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+   "match": true
+  },
+  {
+   "filename": "click-8.5.1-py3-none-any.whl",
+   "name": "click",
+   "version": "8.5.1",
+   "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+   "pypi_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+   "match": true
+  },
+  {
+   "filename": "cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl",
+   "name": "cryptography",
+   "version": "50.0.2",
+   "sha256": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079",
+   "pypi_sha256": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079",
+   "match": true
+  },
+  {
+   "filename": "docstring_parser-0.18.0-py3-none-any.whl",
+   "name": "docstring_parser",
+   "version": "0.18.0",
+   "sha256": "b3fcbed555c47d8479be0796ef7e19c2670d428d72e96da63f3a40122860374b",
+   "pypi_sha256": "b3fcbed555c47d8479be0796ef7e19c2670d428d72e96da63f3a40122860374b",
+   "match": true
+  },
+  {
+   "filename": "googleapis_common_protos-1.76.0-py3-none-any.whl",
+   "name": "googleapis-common-protos",
+   "version": "1.76.0",
+   "sha256": "59e13344a9f3651aa201a03e2bee815a3bf43a4baf1f9ff8a9b62a840ce25fac",
+   "pypi_sha256": "59e13344a9f3651aa201a03e2bee815a3bf43a4baf1f9ff8a9b62a840ce25fac",
+   "match": true
+  },
+  {
+   "filename": "h11-0.16.0-py3-none-any.whl",
+   "name": "h11",
+   "version": "0.16.0",
+   "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+   "pypi_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+   "match": true
+  },
+  {
+   "filename": "httpcore-1.0.9-py3-none-any.whl",
+   "name": "httpcore",
+   "version": "1.0.9",
+   "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+   "pypi_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+   "match": true
+  },
+  {
+   "filename": "httpcore2-2.16.2-py3-none-any.whl",
+   "name": "httpcore2",
+   "version": "2.16.2",
+   "sha256": "16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a",
+   "pypi_sha256": "16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a",
+   "match": true
+  },
+  {
+   "filename": "httpx-0.29.0-py3-none-any.whl",
+   "name": "httpx",
+   "version": "0.29.0",
+   "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+   "pypi_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+   "match": true
+  },
+  {
+   "filename": "httpx2-2.16.2-py3-none-any.whl",
+   "name": "httpx2",
+   "version": "2.16.2",
+   "sha256": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+   "pypi_sha256": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+   "match": true
+  },
+  {
+   "filename": "idna-3.20-py3-none-any.whl",
+   "name": "idna",
+   "version": "3.20",
+   "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+   "pypi_sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+   "match": true
+  },
+  {
+   "filename": "jmespath-1.1.0-py3-none-any.whl",
+   "name": "jmespath",
+   "version": "1.1.0",
+   "sha256": "a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64",
+   "pypi_sha256": "a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64",
+   "match": true
+  },
+  {
+   "filename": "jsonschema-4.26.0-py3-none-any.whl",
+   "name": "jsonschema",
+   "version": "4.26.0",
+   "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+   "pypi_sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+   "match": true
+  },
+  {
+   "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+   "name": "jsonschema-specifications",
+   "version": "2025.9.1",
+   "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+   "pypi_sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+   "match": true
+  },
+  {
+   "filename": "mcp-2.3.0-py3-none-any.whl",
+   "name": "mcp",
+   "version": "2.3.0",
+   "sha256": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+   "pypi_sha256": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+   "match": true
+  },
+  {
+   "filename": "mcp_types-2.3.0-py3-none-any.whl",
+   "name": "mcp-types",
+   "version": "2.3.0",
+   "sha256": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d",
+   "pypi_sha256": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+   "name": "opentelemetry-api",
+   "version": "1.45.2",
+   "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+   "pypi_sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl",
+   "name": "opentelemetry-exporter-http-transport",
+   "version": "0.66b2",
+   "sha256": "fd5f5b490c099acda1cd7b909d5e8981436bf18cc8c6098d302d114c271720e9",
+   "pypi_sha256": "fd5f5b490c099acda1cd7b909d5e8981436bf18cc8c6098d302d114c271720e9",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl",
+   "name": "opentelemetry-exporter-otlp-common",
+   "version": "0.66b2",
+   "sha256": "ace86efb75489f925f1ef809856ae5f0c7db534e4afdc624530222228b1236a5",
+   "pypi_sha256": "ace86efb75489f925f1ef809856ae5f0c7db534e4afdc624530222228b1236a5",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl",
+   "name": "opentelemetry-exporter-otlp-proto-common",
+   "version": "1.45.2",
+   "sha256": "af483b24217028892f017096731b794b196b785025d2e6808874720fd0b05a80",
+   "pypi_sha256": "af483b24217028892f017096731b794b196b785025d2e6808874720fd0b05a80",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl",
+   "name": "opentelemetry-exporter-otlp-proto-http",
+   "version": "1.45.2",
+   "sha256": "6e4d025138829d0ee57946930c2ccad6491ad4d92a958e9c7eea69278fe60cfc",
+   "pypi_sha256": "6e4d025138829d0ee57946930c2ccad6491ad4d92a958e9c7eea69278fe60cfc",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_instrumentation-0.66b2-py3-none-any.whl",
+   "name": "opentelemetry-instrumentation",
+   "version": "0.66b2",
+   "sha256": "fa9ccfdab147a14af8107d19ef0a7b5015675273c5adced7a1fc38f28b42ec4c",
+   "pypi_sha256": "fa9ccfdab147a14af8107d19ef0a7b5015675273c5adced7a1fc38f28b42ec4c",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_instrumentation_threading-0.66b2-py3-none-any.whl",
+   "name": "opentelemetry-instrumentation-threading",
+   "version": "0.66b2",
+   "sha256": "647480ef889595d577fea66d0cfcec395cf5d89888bbe05ca9919355797c85a3",
+   "pypi_sha256": "647480ef889595d577fea66d0cfcec395cf5d89888bbe05ca9919355797c85a3",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_processor_baggage-0.66b2-py3-none-any.whl",
+   "name": "opentelemetry-processor-baggage",
+   "version": "0.66b2",
+   "sha256": "1d36888f686562f5f31576c4c1156d6e461c41a75162b7196b317a26194e0b8b",
+   "pypi_sha256": "1d36888f686562f5f31576c4c1156d6e461c41a75162b7196b317a26194e0b8b",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_proto-1.45.2-py3-none-any.whl",
+   "name": "opentelemetry-proto",
+   "version": "1.45.2",
+   "sha256": "03a7ca1b43f89fd5b965d5975902bb2515c0c86e2428b456836e9a6149c6235a",
+   "pypi_sha256": "03a7ca1b43f89fd5b965d5975902bb2515c0c86e2428b456836e9a6149c6235a",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_sdk-1.45.2-py3-none-any.whl",
+   "name": "opentelemetry-sdk",
+   "version": "1.45.2",
+   "sha256": "ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6",
+   "pypi_sha256": "ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6",
+   "match": true
+  },
+  {
+   "filename": "opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl",
+   "name": "opentelemetry-semantic-conventions",
+   "version": "0.66b2",
+   "sha256": "4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8",
+   "pypi_sha256": "4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8",
+   "match": true
+  },
+  {
+   "filename": "packaging-26.4-py3-none-any.whl",
+   "name": "packaging",
+   "version": "26.4",
+   "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+   "pypi_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+   "match": true
+  },
+  {
+   "filename": "protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+   "name": "protobuf",
+   "version": "7.36.2",
+   "sha256": "89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2",
+   "pypi_sha256": "89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2",
+   "match": true
+  },
+  {
+   "filename": "pycparser-3.12-py3-none-any.whl",
+   "name": "pycparser",
+   "version": "3.12",
+   "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+   "pypi_sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+   "match": true
+  },
+  {
+   "filename": "pydantic-2.14.4-py3-none-any.whl",
+   "name": "pydantic",
+   "version": "2.14.4",
+   "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+   "pypi_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+   "match": true
+  },
+  {
+   "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "name": "pydantic_core",
+   "version": "2.50.5",
+   "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+   "pypi_sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+   "match": true
+  },
+  {
+   "filename": "pyjwt-2.15.1-py3-none-any.whl",
+   "name": "PyJWT",
+   "version": "2.15.1",
+   "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+   "pypi_sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+   "match": true
+  },
+  {
+   "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+   "name": "python-dateutil",
+   "version": "2.9.0.post0",
+   "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+   "pypi_sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+   "match": true
+  },
+  {
+   "filename": "python_multipart-0.0.34-py3-none-any.whl",
+   "name": "python-multipart",
+   "version": "0.0.34",
+   "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+   "pypi_sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+   "match": true
+  },
+  {
+   "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+   "name": "PyYAML",
+   "version": "6.0.4",
+   "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+   "pypi_sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+   "match": true
+  },
+  {
+   "filename": "referencing-0.37.0-py3-none-any.whl",
+   "name": "referencing",
+   "version": "0.37.0",
+   "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+   "pypi_sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+   "match": true
+  },
+  {
+   "filename": "requests-2.34.2-py3-none-any.whl",
+   "name": "requests",
+   "version": "2.34.2",
+   "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+   "pypi_sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+   "match": true
+  },
+  {
+   "filename": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "name": "rpds-py",
+   "version": "2026.9.1",
+   "sha256": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+   "pypi_sha256": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+   "match": true
+  },
+  {
+   "filename": "s3transfer-0.19.3-py3-none-any.whl",
+   "name": "s3transfer",
+   "version": "0.19.3",
+   "sha256": "24eb7535804306355e31c952a90022bf5b2f9d760f9a11062c7493a217c08553",
+   "pypi_sha256": "24eb7535804306355e31c952a90022bf5b2f9d760f9a11062c7493a217c08553",
+   "match": true
+  },
+  {
+   "filename": "six-1.17.0-py2.py3-none-any.whl",
+   "name": "six",
+   "version": "1.17.0",
+   "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+   "pypi_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+   "match": true
+  },
+  {
+   "filename": "sse_starlette-3.7.1-py3-none-any.whl",
+   "name": "sse-starlette",
+   "version": "3.7.1",
+   "sha256": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+   "pypi_sha256": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+   "match": true
+  },
+  {
+   "filename": "starlette-1.10.0-py3-none-any.whl",
+   "name": "starlette",
+   "version": "1.10.0",
+   "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+   "pypi_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+   "match": true
+  },
+  {
+   "filename": "strands_agents-1.67.0-py3-none-any.whl",
+   "name": "strands-agents",
+   "version": "1.67.0",
+   "sha256": "94dcd32b448ab585e0cb9968dae7385c2504c4427c72c72ac403eda10f7f2df5",
+   "pypi_sha256": "94dcd32b448ab585e0cb9968dae7385c2504c4427c72c72ac403eda10f7f2df5",
+   "match": true
+  },
+  {
+   "filename": "truststore-0.10.5-py3-none-any.whl",
+   "name": "truststore",
+   "version": "0.10.5",
+   "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+   "pypi_sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+   "match": true
+  },
+  {
+   "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+   "pypi_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+   "match": true
+  },
+  {
+   "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+   "pypi_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+   "match": true
+  },
+  {
+   "filename": "urllib3-2.8.0-py3-none-any.whl",
+   "name": "urllib3",
+   "version": "2.8.0",
+   "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+   "pypi_sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+   "match": true
+  },
+  {
+   "filename": "uvicorn-0.54.0-py3-none-any.whl",
+   "name": "uvicorn",
+   "version": "0.54.0",
+   "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+   "pypi_sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+   "match": true
+  },
+  {
+   "filename": "watchdog-6.0.0-py3-none-manylinux2014_x86_64.whl",
+   "name": "watchdog",
+   "version": "6.0.0",
+   "sha256": "20ffe5b202af80ab4266dcd3e91aae72bf2da48c0d33bdb15c66658e685e94e2",
+   "pypi_sha256": "20ffe5b202af80ab4266dcd3e91aae72bf2da48c0d33bdb15c66658e685e94e2",
+   "match": true
+  },
+  {
+   "filename": "wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+   "name": "wrapt",
+   "version": "2.5.2",
+   "sha256": "092472b7b1494deef40dac5e9f6295013a9d51b112b5fbc4350f64dc2574e46a",
+   "pypi_sha256": "092472b7b1494deef40dac5e9f6295013a9d51b112b5fbc4350f64dc2574e46a",
+   "match": true
+  }
+ ],
+ "wheel_hash_audit_all_match": true,
+ "environment_reused": "gate3/venvs/strands from the main study's first attempt (58 wheels hash-audited, all match); nothing reinstalled for this rerun.",
+ "stub_server_underscore_sha256": "8941b4168677680ec42d2d69980b91ef04a4a44053cb52734fc53c36e4ffbe02",
+ "verifier_sha256": "2167e5779a8439f6cf5dc839e12720030834d14c64ae6821f5a278fc4518de1c",
+ "driver_sha256": "1be96d1d71a0461727be6899214454589daa17b3a3023aa49874a2dab3a1ce9a",
+ "runtime_seconds": 57.8,
+ "adaptations": [
+  "Stub variant with underscore tool names (effect_write / effect_write_alt) used ONLY for these Strands runs; identical to the shared stub in every other respect (diff verified: tool-name lines only, plus this variant's header note).",
+  "Driver unchanged from the main study's first attempt: it discovers tool names from the MCP endpoint, so it picks up the underscore names without modification.",
+  "MCPClient handling, StrandsTelemetry construction: as recorded in the first attempt's manifest adaptations (client passed un-started; telemetry via default StrandsTelemetry() construction plus local JsonFileSpanExporter).",
+  "S6 attempt 1 (both configs) produced 0 effects: the scripted parent model passed {\"prompt\": ...} to the Agent.as_tool delegate tool, whose generated schema takes the prompt under \"input\"; the child failed with 'Input prompt is blank' before any tool call. Harness bug, fixed in driver.py; S6 rerun as attempt 2, attempt-1 artifacts preserved under logs/s6-attempt1/. No other run is affected (the delegate argument is used only by S6)."
+ ]
+}

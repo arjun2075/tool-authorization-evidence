@@ -1,0 +1,35 @@
+{
+ "checkpoint_id": "1f1eac92-d8ed-6c31-8004-ddecd62d42ea",
+ "checkpoint_ts": "2026-11-28T01:15:19.885915+00:00",
+ "checkpoint_created_at": null,
+ "metadata": {
+  "source": "loop",
+  "step": 4,
+  "parents": {}
+ },
+ "channel_values": {
+  "messages": [
+   "content='do the task' additional_kwargs={} response_metadata={} id='65b3e066-fb23-4b6e-8ea9-7c7cb495138e'",
+   "content='' additional_kwargs={} response_metadata={} id='lc_run--01a21fb8-933d-7087-9a29-0db95c2b6235-0' tool_calls=[{'name': 'effect.write', 'args': {'resource': 'stub/record', 'logical_operation_id': 'op-PROBE-LG-S1', 'idempotency_key': 'idem-PROBE-LG-S1'}, 'id': 'call-1', 'type': 'tool_call'}] invalid_tool_calls=[]",
+   "content=[{'type': 'text', 'text': '{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}', 'id': 'lc_9d7b010a-48e3-40da-aa1f-5db5e015a5ea'}] name='effect.write' id='fc4b799d-7e4b-4b0f-ab93-2c44a03e972f' tool_call_id='call-1' artifact={'structured_content': {'result': '{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}'}}",
+   "content='done' additional_kwargs={} response_metadata={} id='lc_run--01a21fb8-93cc-73aa-9531-264e51aacc7b-0' tool_calls=[] invalid_tool_calls=[]"
+  ],
+  "approved": true
+ },
+ "channel_versions": {
+  "__start__": "00000000000000000000000000000002.0.19455371611230876",
+  "messages": "00000000000000000000000000000006.0.1073844835095682",
+  "branch:to:model": "00000000000000000000000000000006.0.1073844835095682",
+  "branch:to:review": "00000000000000000000000000000004.0.2713900007643103",
+  "approved": "00000000000000000000000000000004.0.2713900007643103",
+  "branch:to:tools": "00000000000000000000000000000005.0.4706915607722456"
+ },
+ "pending_writes": [],
+ "parent_config": {
+  "configurable": {
+   "thread_id": "PROBE-LG-S1",
+   "checkpoint_ns": "",
+   "checkpoint_id": "1f1eac92-d8e9-63f6-8003-c48659d33781"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "message": {
+    "role": "user",
+    "content": [
+      {
+        "toolResult": {
+          "toolUseId": "call-1",
+          "status": "error",
+          "content": [
+            {
+              "text": "tool call not approved: effect_write_alt"
+            }
+          ]
+        }
+      }
+    ],
+    "tracking_id": "4aab0d6b-5a32-47f2-a24b-2b2e8b30e95b"
+  },
+  "message_id": 2,
+  "redact_message": null,
+  "created_at": "2026-11-28T01:13:58.221581+00:00",
+  "updated_at": "2026-11-28T01:13:58.221586+00:00"
+}

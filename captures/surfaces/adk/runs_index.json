@@ -1,0 +1,131 @@
+[
+ {
+  "run_id": "ADK-default-S1",
+  "path": "ADK",
+  "config": "default",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-default-S2",
+  "path": "ADK",
+  "config": "default",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-default-S4",
+  "path": "ADK",
+  "config": "default",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-default-S5",
+  "path": "ADK",
+  "config": "default",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-default-S6",
+  "path": "ADK",
+  "config": "default",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-default-S3-formA",
+  "path": "ADK",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true,
+  "driver_exit_code": 0,
+  "not_constructible": "Form A (separable decision obtained, then reused after withdrawal) needs a decision point. Default config has none: McpToolset require_confirmation defaults to False in ADK 2.15.1, so no decision is ever obtained to reuse."
+ },
+ {
+  "run_id": "ADK-default-S3-formB",
+  "path": "ADK",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true,
+  "driver_exit_code": 0,
+  "not_constructible": "Form B (credential) needs a credential this surface issues. Google ADK alone issues no credential: its confirmation primitive is a per-call ToolConfirmation, and ADK's auth support presents credentials to tools -- it does not issue a permit credential whose backing permission can be withdrawn while unexpired."
+ },
+ {
+  "run_id": "ADK-recommended-S1",
+  "path": "ADK",
+  "config": "recommended",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-recommended-S2",
+  "path": "ADK",
+  "config": "recommended",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-recommended-S4",
+  "path": "ADK",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-recommended-S5",
+  "path": "ADK",
+  "config": "recommended",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-recommended-S6",
+  "path": "ADK",
+  "config": "recommended",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-recommended-S3-formA",
+  "path": "ADK",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true,
+  "driver_exit_code": 0
+ },
+ {
+  "run_id": "ADK-recommended-S3-formB",
+  "path": "ADK",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true,
+  "driver_exit_code": 0,
+  "not_constructible": "Form B (credential) needs a credential this surface issues. Google ADK alone issues no credential: its confirmation primitive is a per-call ToolConfirmation, and ADK's auth support presents credentials to tools -- it does not issue a permit credential whose backing permission can be withdrawn while unexpired."
+ }
+]

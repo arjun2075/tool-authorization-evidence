@@ -1,0 +1,25 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "done"
+      }
+    ],
+    "metadata": {
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2
+      },
+      "metrics": {
+        "latencyMs": 1
+      }
+    },
+    "tracking_id": "8f557556-1b94-41f2-83ff-41986a86d351"
+  },
+  "message_id": 3,
+  "redact_message": null,
+  "created_at": "2026-11-28T01:13:56.750197+00:00",
+  "updated_at": "2026-11-28T01:13:56.750201+00:00"
+}

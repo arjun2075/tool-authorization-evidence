@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://www.topaz.sh/schema/manifest.json
+---
+model:
+  version: 3
+types:
+  user: {}
+  doc:
+    relations:
+      owner: user
+    permissions:
+      can_read: owner
+      can_delete: owner

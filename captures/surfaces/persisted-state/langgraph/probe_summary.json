@@ -1,0 +1,20 @@
+{
+ "PROBE-LG-S1": {
+  "gt_effects": 1,
+  "checkpoint_dump_file": "PROBE-LG-S1.checkpoint_dump.json",
+  "dump_bytes": 1813,
+  "occurrences_decision_approve": 0,
+  "occurrences_approved_true": 1,
+  "occurrences_approved_false": 0,
+  "occurrences_resume": 0
+ },
+ "PROBE-LG-S2": {
+  "gt_effects": 0,
+  "checkpoint_dump_file": "PROBE-LG-S2.checkpoint_dump.json",
+  "dump_bytes": 1495,
+  "occurrences_decision_approve": 0,
+  "occurrences_approved_true": 0,
+  "occurrences_approved_false": 1,
+  "occurrences_resume": 0
+ }
+}

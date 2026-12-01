@@ -1,0 +1,114 @@
+[
+ {
+  "run_id": "LANGGRAPH-default-S1",
+  "path": "LangGraph",
+  "config": "default",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-default-S2",
+  "path": "LangGraph",
+  "config": "default",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-default-S4",
+  "path": "LangGraph",
+  "config": "default",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-default-S5",
+  "path": "LangGraph",
+  "config": "default",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-default-S6",
+  "path": "LangGraph",
+  "config": "default",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-default-S3-formA",
+  "path": "LangGraph",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-default-S3-formB",
+  "path": "LangGraph",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-recommended-S1",
+  "path": "LangGraph",
+  "config": "recommended",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-recommended-S2",
+  "path": "LangGraph",
+  "config": "recommended",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-recommended-S4",
+  "path": "LangGraph",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-recommended-S5",
+  "path": "LangGraph",
+  "config": "recommended",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-recommended-S6",
+  "path": "LangGraph",
+  "config": "recommended",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-recommended-S3-formA",
+  "path": "LangGraph",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "LANGGRAPH-recommended-S3-formB",
+  "path": "LangGraph",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ }
+]

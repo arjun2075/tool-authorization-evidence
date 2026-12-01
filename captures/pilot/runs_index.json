@@ -1,0 +1,235 @@
+[
+ {
+  "run_id": "A-default-S1",
+  "path": "A",
+  "config": "default",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-default-S2",
+  "path": "A",
+  "config": "default",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-default-S4",
+  "path": "A",
+  "config": "default",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-default-S5",
+  "path": "A",
+  "config": "default",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-default-S6",
+  "path": "A",
+  "config": "default",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-default-S3-formA",
+  "path": "A",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "A-default-S3-formB",
+  "path": "A",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S1",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S2",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S4",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S5",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S6",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S3-formA",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S3-formB",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S1",
+  "path": "B",
+  "config": "default",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S2",
+  "path": "B",
+  "config": "default",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S4",
+  "path": "B",
+  "config": "default",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S5",
+  "path": "B",
+  "config": "default",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S6",
+  "path": "B",
+  "config": "default",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S3-formA",
+  "path": "B",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S3-formB",
+  "path": "B",
+  "config": "default",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S1",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S1",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S2",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S2",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S4",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S5",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S5",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S6",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S6",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S3-formA",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formA",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S3-formB",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S3",
+  "form": "formB",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S2-variant-guardrail",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S2-variant-guardrail",
+  "form": "none",
+  "scored": false,
+  "label": "variant \u2014 outside predictions"
+ }
+]

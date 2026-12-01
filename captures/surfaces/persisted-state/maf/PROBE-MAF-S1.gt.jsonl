@@ -1,0 +1,1 @@
+{"run_id": "PROBE-MAF-S1", "timestamp_unix": 1795828328.684352, "tool_name": "effect.write", "resource": "stub/record", "logical_operation_id": "op-PROBE-MAF-S1", "idempotency_key": "idem-PROBE-MAF-S1", "attempt_for_key": 1, "effect_committed": true, "effect_count_after": 1, "credential_presented": "none presented", "credential_sha256": null}

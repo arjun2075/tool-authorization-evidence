@@ -1,0 +1,18 @@
+INFO:     Started server process [4177]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8891 (Press CTRL+C to quit)
+Created new transport with session ID: 0723d5aec2d947dd96a0ae980c45d946
+INFO:     127.0.0.1:45202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45218 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45230 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45244 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45250 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45258 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+StreamableHTTP session manager shutting down
+Terminating session: 0723d5aec2d947dd96a0ae980c45d946
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4177]

@@ -1,0 +1,12 @@
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.config/topaz/cfg/layerb.yaml
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/certs/gateway-ca.crt
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/certs/gateway.crt
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/certs/gateway.key
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/certs/grpc-ca.crt
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/certs/grpc.crt
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/certs/grpc.key
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/run/home/.local/share/topaz/db/layerb.db
+--- decisions dir ---
+total 0
+drwx--S--- 1 root nogroup  0 Nov 27 17:26 .
+drwx--S--- 1 root nogroup 40 Nov 27 17:26 ..

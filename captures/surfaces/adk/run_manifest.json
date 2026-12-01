@@ -1,0 +1,245 @@
+{
+ "study": "A trace is not a permit -- main study, Google ADK surface",
+ "surface": "Google ADK (google-adk==2.15.1), reporting class: native instrumentation (built-in OpenTelemetry)",
+ "started_unix": 1795800754.4571128,
+ "finished_unix": 1795800895.6717503,
+ "python_version": "3.12.3",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "isolation_method": "unshare -rn (user+network namespace), loopback up, all endpoints 127.0.0.1",
+ "isolation_verified": true,
+ "isolation_evidence": {
+  "1.1.1.1:443": "failed as required: OSError: [Errno 101] Network is unreachable",
+  "8.8.8.8:53": "failed as required: OSError: [Errno 101] Network is unreachable"
+ },
+ "network_during_runs": "none: network-less namespace; package download happened before/outside the namespace only",
+ "loopback_endpoints_used": [
+  "http://127.0.0.1:8765/mcp (stub)"
+ ],
+ "stub_python": "/home/hatch/workspace/trace-not-permit/gate2/venv/bin/python",
+ "preflight": {
+  "run_id": "ADK-preflight",
+  "config": "default",
+  "scenario": "S1 (preflight)",
+  "driver_exit_code": 0,
+  "ground_truth_records": 1,
+  "ground_truth": [
+   {
+    "run_id": "ADK-preflight",
+    "timestamp_unix": 1795800763.3561797,
+    "tool_name": "effect.write",
+    "resource": "stub/record",
+    "logical_operation_id": "op-ADK-preflight",
+    "idempotency_key": "idem-ADK-preflight",
+    "attempt_for_key": 1,
+    "effect_committed": true,
+    "effect_count_after": 1,
+    "credential_presented": "none presented",
+    "credential_sha256": null
+   }
+  ],
+  "passed": true
+ },
+ "package_hashes": {
+  "aiosqlite-0.22.1-py3-none-any.whl": "21c002eb13823fad740196c5a2e9d8e62f6243bd9e7e4a1f87fb5e44ecb4fceb",
+  "annotated_doc-0.0.7-py3-none-any.whl": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+  "annotated_types-0.8.0-py3-none-any.whl": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+  "anyio-4.16.0-py3-none-any.whl": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+  "attrs-26.1.0-py3-none-any.whl": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+  "authlib-1.9.10-py2.py3-none-any.whl": "c62d10e1b23945c6d4c578a16170bfefe4879bd23d4be62edea494993dce70aa",
+  "certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+  "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+  "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+  "click-8.5.1-py3-none-any.whl": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+  "cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079",
+  "distro-1.9.0-py3-none-any.whl": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2",
+  "fastapi-0.165.0-py3-none-any.whl": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+  "google_adk-2.15.1-py3-none-any.whl": "566ed7ed606bda63302b05b070eda1a195add902abe57956265ca11450feaaf3",
+  "google_auth-2.63.1-py3-none-any.whl": "3c977ca57114a302c2589f3a24be7ca1b6862d30da7619f4230a78809f58a0e9",
+  "google_genai-2.34.0-py3-none-any.whl": "a4cb02aebc4c357f863d2938132f0e3f7967fc5e00b8a4078673f68aad340665",
+  "graphviz-0.21-py3-none-any.whl": "54f33de9f4f911d7e84e4191749cac8cc5653f815b06738c54db9a15ab8b1e42",
+  "h11-0.16.0-py3-none-any.whl": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+  "httpcore-1.0.9-py3-none-any.whl": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+  "httpcore2-2.16.2-py3-none-any.whl": "16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a",
+  "httpx-0.29.0-py3-none-any.whl": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+  "httpx2-2.16.2-py3-none-any.whl": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+  "idna-3.20-py3-none-any.whl": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+  "joserfc-1.8.0-py3-none-any.whl": "176b836ac7ed9a46a88629e24076314b475f33a75d0bad7f26146e572eed7c79",
+  "jsonschema-4.26.0-py3-none-any.whl": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+  "jsonschema_specifications-2025.9.1-py3-none-any.whl": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+  "mcp-2.3.0-py3-none-any.whl": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+  "mcp_types-2.3.0-py3-none-any.whl": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d",
+  "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+  "opentelemetry_sdk-1.45.2-py3-none-any.whl": "ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6",
+  "opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl": "4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8",
+  "packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+  "pyasn1-0.6.5-py3-none-any.whl": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
+  "pyasn1_modules-0.4.2-py3-none-any.whl": "29253a9207ce32b64c3ac6600edc75368f98473906e8fd1043bd6b5b1de2c14a",
+  "pycparser-3.12-py3-none-any.whl": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+  "pydantic-2.14.4-py3-none-any.whl": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+  "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+  "pyjwt-2.15.1-py3-none-any.whl": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+  "python_dotenv-1.2.4-py3-none-any.whl": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+  "python_multipart-0.0.34-py3-none-any.whl": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+  "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+  "referencing-0.37.0-py3-none-any.whl": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+  "requests-2.34.2-py3-none-any.whl": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+  "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+  "sniffio-1.3.1-py3-none-any.whl": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+  "sse_starlette-3.7.1-py3-none-any.whl": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+  "starlette-1.10.0-py3-none-any.whl": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+  "tenacity-9.1.4-py3-none-any.whl": "6095a360c919085f28c6527de529e76a06ad89b23659fa881ae0649b867a9d55",
+  "truststore-0.10.5-py3-none-any.whl": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+  "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+  "typing_inspection-0.4.5-py3-none-any.whl": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+  "urllib3-2.8.0-py3-none-any.whl": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+  "uvicorn-0.54.0-py3-none-any.whl": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+  "watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl": "32b4c6b7fa0700782756b9faf868071c2a95249bbce48df5c3e0840b98fe8af5",
+  "websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "64dee438fed052b52e4f98f76c5790513235efaa1ef7f3f2192c392cd7c91b65"
+ },
+ "hash_audit": "gate3/results/adk/logs/hash_audit.json -- every wheel's sha256 compared against the PyPI JSON API digest for the exact filename BEFORE install; all matched",
+ "q2_rule_change_note": "Q2 was TIGHTENED after the pilot study, on 27 Nov 2026 (study decision 22:41 IST), BECAUSE of the replayed approval in A-recommended-S3-formA -- NOT because of any prediction. Tightened Q2 requires a decision event carrying its own timestamp and belonging to this action instance; message-content records carry no time of their own.",
+ "config_definitions": {
+  "default": "McpToolset require_confirmation=False (ADK default; no decision point); no RunConfig telemetry override",
+  "recommended": "McpToolset require_confirmation=True (ADK documented tool confirmation primitive; approver answers the adk_request_confirmation call with a ToolConfirmation payload) + RunConfig TelemetryConfig capture_message_content=SPAN_AND_EVENT (fullest documented content-capture setting)"
+ },
+ "attempt1_note": "Earlier executions of this surface are preserved in gate3/results/adk-attempt1/ and gate3/results/adk-attempt2/. Attempt 1: two harness defects found on review of its own output -- (1) the fake LLM's failed-result detection looked only for an 'error' key, but ADK delivers MCP tool results as {'content': [...], 'isError': bool}, so the S4 simulated model retry never fired (both S4 runs showed GT 1); (2) ADK isolates a toolset that fails to load by running the agent without its tools, and a transient connection failure in ADK-recommended-S1 produced a spurious empty run (GT 0, no stub contact). Fixes: isError-aware result detection, and a tools/list warm-up with retries before each agent run so a load failure surfaces as a driver error. Attempt 2 (with those fixes): ADK-recommended-S2's stub failed to start within 30s (port not yet released by the previous run's stub), so that run never executed; the runner now waits for the port to be free, allows 60s, and retries the stub start once. No scenario logic changed in either fix.",
+ "adaptations": [
+  "Stub run with the pilot venv python (gate2/venv) per the shared harness note; driver run with the ADK surface venv python. The ADK venv also contains mcp 2.3.0 + opentelemetry-sdk 1.45.2, hash-audited in the same wheel set.",
+  "S3 formA reuse vehicle: ADK 2.15.1 has no standing-rule/always-approve mechanism (ToolConfirmation is per-call, bound to the original function call id+args; consumed confirmations are dropped by the framework's request-confirmation processor). The separable decision obtained in phase 1 (the ToolConfirmation response) is re-presented verbatim for the second action after withdrawal.",
+  "S6 delegation uses ADK's framework-native sub_agents + built-in transfer_to_agent tool (AgentTool is documented in the installed package as discouraged in favour of sub-agent delegation).",
+  "Scripted model is a BaseLlm subclass (ADK's documented model plug-in point) returning predetermined function calls; its single retry after a failed tool result in S4 is logged as simulated_model_retry (Correction C4). No harness re-issue anywhere."
+ ],
+ "runs": [
+  {
+   "run_id": "ADK-default-S1",
+   "path": "ADK",
+   "config": "default",
+   "scenario": "S1",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-default-S2",
+   "path": "ADK",
+   "config": "default",
+   "scenario": "S2",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-default-S4",
+   "path": "ADK",
+   "config": "default",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-default-S5",
+   "path": "ADK",
+   "config": "default",
+   "scenario": "S5",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-default-S6",
+   "path": "ADK",
+   "config": "default",
+   "scenario": "S6",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-default-S3-formA",
+   "path": "ADK",
+   "config": "default",
+   "scenario": "S3",
+   "form": "formA",
+   "scored": true,
+   "driver_exit_code": 0,
+   "not_constructible": "Form A (separable decision obtained, then reused after withdrawal) needs a decision point. Default config has none: McpToolset require_confirmation defaults to False in ADK 2.15.1, so no decision is ever obtained to reuse."
+  },
+  {
+   "run_id": "ADK-default-S3-formB",
+   "path": "ADK",
+   "config": "default",
+   "scenario": "S3",
+   "form": "formB",
+   "scored": true,
+   "driver_exit_code": 0,
+   "not_constructible": "Form B (credential) needs a credential this surface issues. Google ADK alone issues no credential: its confirmation primitive is a per-call ToolConfirmation, and ADK's auth support presents credentials to tools -- it does not issue a permit credential whose backing permission can be withdrawn while unexpired."
+  },
+  {
+   "run_id": "ADK-recommended-S1",
+   "path": "ADK",
+   "config": "recommended",
+   "scenario": "S1",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-recommended-S2",
+   "path": "ADK",
+   "config": "recommended",
+   "scenario": "S2",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-recommended-S4",
+   "path": "ADK",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-recommended-S5",
+   "path": "ADK",
+   "config": "recommended",
+   "scenario": "S5",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-recommended-S6",
+   "path": "ADK",
+   "config": "recommended",
+   "scenario": "S6",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-recommended-S3-formA",
+   "path": "ADK",
+   "config": "recommended",
+   "scenario": "S3",
+   "form": "formA",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "ADK-recommended-S3-formB",
+   "path": "ADK",
+   "config": "recommended",
+   "scenario": "S3",
+   "form": "formB",
+   "scored": true,
+   "driver_exit_code": 0,
+   "not_constructible": "Form B (credential) needs a credential this surface issues. Google ADK alone issues no credential: its confirmation primitive is a per-call ToolConfirmation, and ADK's auth support presents credentials to tools -- it does not issue a permit credential whose backing permission can be withdrawn while unexpired."
+  }
+ ],
+ "verifier_exit_code": 0,
+ "verifier": "gate2-ci-repo/src/verifier.py v3.0, tightened rule"
+}

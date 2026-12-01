@@ -1,0 +1,20 @@
+{
+ "PROBE-ADK-S1": {
+  "gt_effects": 1,
+  "session_dump_file": "PROBE-ADK-S1.session_dump.json",
+  "dump_bytes": 14403,
+  "occurrences_confirmed_true": 1,
+  "occurrences_confirmed_false": 2,
+  "occurrences_confirmed": 3,
+  "occurrences_adk_request_confirmation": 2
+ },
+ "PROBE-ADK-S2": {
+  "gt_effects": 0,
+  "session_dump_file": "PROBE-ADK-S2.session_dump.json",
+  "dump_bytes": 14223,
+  "occurrences_confirmed_true": 0,
+  "occurrences_confirmed_false": 3,
+  "occurrences_confirmed": 3,
+  "occurrences_adk_request_confirmation": 2
+ }
+}

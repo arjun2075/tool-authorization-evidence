@@ -1,0 +1,15 @@
+{
+  "message": {
+    "role": "user",
+    "content": [
+      {
+        "text": "do the task"
+      }
+    ],
+    "tracking_id": "af24166e-dbf6-43e9-9e40-edcb8a60f025"
+  },
+  "message_id": 0,
+  "redact_message": null,
+  "created_at": "2026-11-28T01:13:56.720479+00:00",
+  "updated_at": "2026-11-28T01:13:56.720483+00:00"
+}

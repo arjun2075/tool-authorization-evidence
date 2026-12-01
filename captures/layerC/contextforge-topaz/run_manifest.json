@@ -1,0 +1,12 @@
+{
+ "pair": "contextforge-topaz",
+ "gateway": "IBM ContextForge 1.1.0",
+ "pdp": "Topaz 0.33.28",
+ "composable_as_shipped": false,
+ "hook": null,
+ "reason": "No documented config-only external-authorization hook; only route is the plugin framework (writing a plugin with its own logic) \u2014 'not composable as shipped' under the the initial design Layer C decision.",
+ "evidence": "evidence.md; ../hook_inventory.md",
+ "runs": [],
+ "scored": false,
+ "label": "Layer C exploratory \u2014 outside predictions"
+}

@@ -1,0 +1,28 @@
+2026-11-27T17:57:56.522749Z	info	agentgateway_app::commands::run	version: 1.7.0	
+2026-11-27T17:57:56.574247Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/home/hatch/workspace/trace-not-permit/gate3/results/layerC/agentgateway-cerbos/logs/gateway-LAYERC-agw-cerbos-deny.yaml
+2026-11-27T17:57:56.575068Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-11-27T17:57:56.583069Z	info	state_manager	loaded config from File("/home/hatch/workspace/trace-not-permit/gate3/results/layerC/agentgateway-cerbos/logs/gateway-LAYERC-agw-cerbos-deny.yaml")	
+2026-11-27T17:57:56.583890Z	info	state_manager	Watching config file: /home/hatch/workspace/trace-not-permit/gate3/results/layerC/agentgateway-cerbos/logs/gateway-LAYERC-agw-cerbos-deny.yaml	
+2026-11-27T17:57:56.584710Z	info	agent_core::readiness	Task 'state manager' complete (62.201859ms), still awaiting 1 tasks	
+2026-11-27T17:57:56.584983Z	info	app	serving UI at http://localhost:15000/ui	
+2026-11-27T17:57:56.585110Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-11-27T17:57:56.585173Z	info	agent_core::readiness	Task 'agentgateway' complete (62.665414ms), marking server ready	
+2026-11-27T17:57:56.585188Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-11-27T17:57:56.585198Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-11-27T17:57:56.585306Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-11-27T17:57:59.426082Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:38136 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 protocol=mcp mcp.method.name=server/discover duration=29ms
+2026-11-27T17:57:59.530075Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:38156 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 protocol=mcp mcp.method.name=tools/list duration=4ms
+2026-11-27T17:57:59.578632Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:38170 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=403 protocol=http reason=DirectResponse duration=31ms
+2026-11-27T17:57:59.587004Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:38180 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=403 protocol=http reason=DirectResponse duration=2ms
+2026-11-27T17:57:59.590639Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:38144 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 protocol=mcp mcp.method.name=subscriptions/listen duration=74ms
+2026-11-27T17:57:59.814720Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-11-27T17:57:59.814776Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-11-27T17:57:59.814822Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-11-27T17:57:59.814994Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-11-27T17:57:59.815022Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-11-27T17:57:59.815030Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-11-27T17:57:59.816102Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.99892605s for any connections to complete	component="bind bind/3000"
+2026-11-27T17:57:59.816128Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-11-27T17:57:59.816149Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-11-27T17:57:59.816152Z	info	proxy::gateway	binds drained	
+2026-11-27T17:57:59.818247Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"

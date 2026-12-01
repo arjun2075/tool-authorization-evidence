@@ -1,0 +1,20 @@
+[
+ {
+  "run_id": "LAYERC-agw-cerbos-allow",
+  "path": "C",
+  "config": "composed-extauthz",
+  "scenario": "S1",
+  "form": "none",
+  "scored": false,
+  "label": "Layer C exploratory \u2014 outside predictions"
+ },
+ {
+  "run_id": "LAYERC-agw-cerbos-deny",
+  "path": "C",
+  "config": "composed-extauthz",
+  "scenario": "S2",
+  "form": "none",
+  "scored": false,
+  "label": "Layer C exploratory \u2014 outside predictions"
+ }
+]

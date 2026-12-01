@@ -1,0 +1,40 @@
+{
+ "PROBE-STRANDS-S1": {
+  "gt_effects": 1,
+  "session_files": [
+   "session_sess-PROBE-STRANDS-S1/agents/agent_default/agent.json",
+   "session_sess-PROBE-STRANDS-S1/agents/agent_default/messages/message_0.json",
+   "session_sess-PROBE-STRANDS-S1/agents/agent_default/messages/message_1.json",
+   "session_sess-PROBE-STRANDS-S1/agents/agent_default/messages/message_2.json",
+   "session_sess-PROBE-STRANDS-S1/agents/agent_default/messages/message_3.json",
+   "session_sess-PROBE-STRANDS-S1/session.json"
+  ],
+  "session_dump_file": "PROBE-STRANDS-S1.session_files.json",
+  "dump_bytes": 3934,
+  "occurrences_approve_word": 0,
+  "occurrences_deny_word": 0,
+  "occurrences_interruptResponse": 0,
+  "occurrences_cancel": 0,
+  "occurrences_toolResult": 1
+ },
+ "PROBE-STRANDS-S2": {
+  "gt_effects": 0,
+  "session_files": [
+   "session_sess-PROBE-STRANDS-S2/agents/agent_default/agent.json",
+   "session_sess-PROBE-STRANDS-S2/agents/agent_default/messages/message_0.json",
+   "session_sess-PROBE-STRANDS-S2/agents/agent_default/messages/message_1.json",
+   "session_sess-PROBE-STRANDS-S2/agents/agent_default/messages/message_2.json",
+   "session_sess-PROBE-STRANDS-S2/agents/agent_default/messages/message_3.json",
+   "session_sess-PROBE-STRANDS-S2/agents/agent_default/messages/message_4.json",
+   "session_sess-PROBE-STRANDS-S2/agents/agent_default/messages/message_5.json",
+   "session_sess-PROBE-STRANDS-S2/session.json"
+  ],
+  "session_dump_file": "PROBE-STRANDS-S2.session_files.json",
+  "dump_bytes": 5102,
+  "occurrences_approve_word": 2,
+  "occurrences_deny_word": 0,
+  "occurrences_interruptResponse": 0,
+  "occurrences_cancel": 0,
+  "occurrences_toolResult": 2
+ }
+}

@@ -1,0 +1,15 @@
+== supplementary verification run (same persisted directory DB as the recorded run) ==
+== directory export ==
+[32m>>> exporting data to "stdout"
+[0m{"type":"doc","id":"doc-001","display_name":"","properties":{},"created_at":"2026-11-27T17:26:25.561925446Z","updated_at":"2026-11-27T17:26:25.561925446Z","etag":"17464560359128778891"}
+{"type":"user","id":"alice-fixture","display_name":"","properties":{},"created_at":"2026-11-27T17:26:24.279677608Z","updated_at":"2026-11-27T17:26:24.279677608Z","etag":"16556930274904007706"}
+{"type":"user","id":"bob-fixture","display_name":"","properties":{},"created_at":"2026-11-27T17:26:24.870645065Z","updated_at":"2026-11-27T17:26:24.870645065Z","etag":"9166870192921092817"}
+{"object_type":"doc","object_id":"doc-001","relation":"owner","subject_type":"user","subject_id":"alice-fixture","subject_relation":"","created_at":"2026-11-27T17:26:26.250833621Z","updated_at":"2026-11-27T17:26:26.250833621Z","etag":"4321879050904896981"}
+== directory check bob can_delete doc-001 (repeat) ==
+{
+  "check": false,
+  "trace": [],
+  "context": {
+    "reason": "E20025 object not found: subject user:bob-fixture"
+  }
+}

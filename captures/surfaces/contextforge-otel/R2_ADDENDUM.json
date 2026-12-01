@@ -1,0 +1,48 @@
+{
+ "refinement": "R2 \u2014 ContextForge RECOMMENDED configuration with the `observability` extra installed, OTel path exercised",
+ "extra": "mcp-contextforge-gateway[observability] (Requires-Dist behind extra == 'observability': opentelemetry-api, opentelemetry-sdk, opentelemetry-exporter-otlp-proto-grpc, opentelemetry-exporter-otlp-proto-http, opentelemetry-instrumentation-httpx, opentelemetry-instrumentation-sqlalchemy, opentelemetry-instrumentation-redis)",
+ "venv": "gate3/venvs/contextforge-otel (fresh venv; the main-study base venv was not modified)",
+ "wheels_total": 109,
+ "wheels_new_vs_base_closure": [
+  "googleapis_common_protos-1.76.0-py3-none-any.whl",
+  "grpcio-1.85.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl",
+  "opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl",
+  "opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl",
+  "opentelemetry_exporter_otlp_proto_grpc-1.45.2-py3-none-any.whl",
+  "opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl",
+  "opentelemetry_instrumentation-0.66b2-py3-none-any.whl",
+  "opentelemetry_instrumentation_httpx-0.66b2-py3-none-any.whl",
+  "opentelemetry_instrumentation_redis-0.66b2-py3-none-any.whl",
+  "opentelemetry_instrumentation_sqlalchemy-0.66b2-py3-none-any.whl",
+  "opentelemetry_proto-1.45.2-py3-none-any.whl",
+  "opentelemetry_sdk-1.45.2-py3-none-any.whl",
+  "opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl",
+  "opentelemetry_util_http-0.66b2-py3-none-any.whl",
+  "protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+  "wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl"
+ ],
+ "hash_audit": {
+  "file": "logs/hash_audit.json",
+  "wheels": 109,
+  "all_match": true
+ },
+ "pip_check": "No broken requirements found (venvs/contextforge-otel/bin/pip check)",
+ "import_check": "mcpgateway.main import raises only the documented SecurityConfigurationError without secrets env (same startup gate as the base install); with the runner's generated secrets the gateway served all runs. All observability-extra modules import cleanly (opentelemetry.sdk.trace, both OTLP exporters, httpx/sqlalchemy/redis instrumentations).",
+ "otel_configuration": {
+  "OTEL_ENABLE_OBSERVABILITY": "true",
+  "OTEL_EXPORTER_OTLP_ENDPOINT": "http://127.0.0.1:4318/v1/traces",
+  "OTEL_EXPORTER_OTLP_PROTOCOL": "http",
+  "OTEL_SERVICE_NAME": "contextforge-gateway",
+  "receiver": "study-local OTLP/HTTP receiver (gate3/pydantic-src/otlp_receiver.py) writing study-shaped span JSONL; per-run slices by byte offset (<run_id>.otlp.jsonl), offsets in run_manifest runs[].otlp_slice; 8 s drain window after each run",
+  "internal_observability": "the main study recommended settings unchanged (OBSERVABILITY_ENABLED, PERMISSION_AUDIT_ENABLED, SECURITY_LOGGING_ENABLED all true); DB telemetry extracted post-hoc with the same extractor (first-pass verifier output preserved at logs/verifier_output_pre_extraction.json)"
+ },
+ "isolation": {
+  "1.1.1.1:443": "failed: [Errno 101] Network is unreachable",
+  "8.8.8.8:53": "failed: [Errno 101] Network is unreachable"
+ },
+ "preflight": {
+  "recommended": "passed \u2014 exactly 1 ground-truth record"
+ },
+ "verdicts_changed_vs_main_study": "none \u2014 decision_records: 0 in every run under verifier v3.0 (tightened Q2), all verdicts not established, identical to the main study"
+}

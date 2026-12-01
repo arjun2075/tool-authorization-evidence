@@ -1,0 +1,43 @@
+{
+  "pdp": "Topaz (topazd)",
+  "version_pinned": "0.33.28",
+  "version_output_file": "version.txt",
+  "artifact": {
+    "file": "downloads/topaz_linux_amd64.zip",
+    "source_url": "https://github.com/aserto-dev/topaz/releases/download/v0.33.28/topaz_linux_amd64.zip",
+    "sha256_computed": "9796a1b1b488503fa9d062d871a9adcef92545a9365b3c771fc8aef1b0996ca8",
+    "sha256_publisher_checksums_txt": "9796a1b1b488503fa9d062d871a9adcef92545a9365b3c771fc8aef1b0996ca8",
+    "sha256_github_api_digest": "sha256:9796a1b1b488503fa9d062d871a9adcef92545a9365b3c771fc8aef1b0996ca8",
+    "checksums_file": "downloads/topaz_checksums.txt",
+    "checksums_file_sha256_computed": "21da09a8f22385b9b46599450677f0e4ec758e70f9553fb233da79e06307f8c1",
+    "checksums_file_sha256_github_api_digest": "sha256:21da09a8f22385b9b46599450677f0e4ec758e70f9553fb233da79e06307f8c1",
+    "verified_match": true,
+    "extracted_binary_sha256_topazd": "8432929c8f10ca59c58f5183d9e6288d214eca0fb834ef59513373521d7eec5d",
+    "extracted_binary_sha256_topaz_cli": "81c77deb6cb7df33abc928ce5b654b1fdc586c08db3e4419998ed49331f62e06"
+  },
+  "isolation": {
+    "method": "unshare -rn, loopback up only",
+    "evidence_file": "isolation_evidence.txt",
+    "external_connects": "1.1.1.1:443 and 8.8.8.8:53 both FAILED (Errno 101 Network is unreachable)",
+    "env_hygiene": "outer sandbox HTTP(S)_PROXY/ALL_PROXY variables unset inside the namespace; NO_PROXY=127.0.0.1,localhost; XDG_CONFIG_HOME/XDG_DATA_HOME pointed at run/home so all state (certs, directory DB, decisions dir) lands in the inventoried tree"
+  },
+  "configuration": {
+    "generated_default": "config_generated_default.yaml (produced by the shipped CLI: topaz config new --name layerb --resource ghcr.io/aserto-policies/policy-rebac:latest --policy rebac)",
+    "run_copy": "config_run.yaml",
+    "adaptations": [
+      "OPA bundles block replaced with 'bundles: {}' \u2014 the generated config points OPA at a remote OCI bundle on ghcr.io, unreachable inside the namespace. Policy-source only; the AuthZEN surface inventoried here is served by the directory service and does not use the OPA bundle.",
+      "listen addresses 0.0.0.0 -> 127.0.0.1 throughout the run copy \u2014 the gateways dial the wildcard address for their own gRPC backend, which has no route in a bare namespace. Same class of adaptation as the Cerbos run."
+    ],
+    "logging_telemetry_audit_settings_changed": false,
+    "decision_log_defaults_as_generated": "opa.config.decision_logs.console: false; plugins.topaz_file_decision_logger.enabled: false (see config_generated_default.yaml)"
+  },
+  "policy_fixture": "manifest.yaml (directory model: doc owner=user; permissions can_read/can_delete = owner) + directory data set via the topaz CLI: users alice-fixture/bob-fixture, doc doc-001, relation doc-001#owner@alice-fixture. Setup transcript: setup_log.txt; post-run export verification: directory_export_and_recheck.txt",
+  "harness": "../shared/pep_harness.py (stdlib-only, TLS with the PDP's own self-generated cert left unverified \u2014 loopback fixture only; job.json; transcript.jsonl; full metrics body also saved as metrics_9696.txt). Harness emits no spans/metrics/logs of its own beyond the transcript file \u2014 no telemetry stream, no service.name; nothing to exclude.",
+  "files": {
+    "pdp_stdout": "pdp_stdout.log",
+    "pdp_stderr": "pdp_stderr.log",
+    "transcript": "transcript.jsonl",
+    "metrics": "metrics_9696.txt",
+    "run_dir_listing": "run_dir_files.txt"
+  }
+}

@@ -1,0 +1,68 @@
+== set manifest ==
+[32m>>> set manifest to /home/hatch/workspace/trace-not-permit/gate3/results/layerB/topaz/manifest.yaml
+[0m== set object user alice-fixture ==
+{
+  "result": {
+    "type": "user",
+    "id": "alice-fixture",
+    "display_name": "",
+    "properties": {},
+    "created_at": "2026-11-27T17:26:24.279677608Z",
+    "updated_at": "2026-11-27T17:26:24.279677608Z",
+    "etag": "16556930274904007706"
+  }
+}
+== set object user bob-fixture ==
+{
+  "result": {
+    "type": "user",
+    "id": "bob-fixture",
+    "display_name": "",
+    "properties": {},
+    "created_at": "2026-11-27T17:26:24.870645065Z",
+    "updated_at": "2026-11-27T17:26:24.870645065Z",
+    "etag": "9166870192921092817"
+  }
+}
+== set object doc doc-001 ==
+{
+  "result": {
+    "type": "doc",
+    "id": "doc-001",
+    "display_name": "",
+    "properties": {},
+    "created_at": "2026-11-27T17:26:25.561925446Z",
+    "updated_at": "2026-11-27T17:26:25.561925446Z",
+    "etag": "17464560359128778891"
+  }
+}
+== set relation doc-001#owner@alice-fixture ==
+{
+  "result": {
+    "object_type": "doc",
+    "object_id": "doc-001",
+    "relation": "owner",
+    "subject_type": "user",
+    "subject_id": "alice-fixture",
+    "subject_relation": "",
+    "created_at": "2026-11-27T17:26:26.250833621Z",
+    "updated_at": "2026-11-27T17:26:26.250833621Z",
+    "etag": "4321879050904896981"
+  }
+}
+== verify: get object bob-fixture ==
+proto: (line 1:2): unknown field "object"
+== verify: directory check alice can_delete doc-001 ==
+{
+  "check": true,
+  "trace": [],
+  "context": {}
+}
+== verify: directory check bob can_delete doc-001 ==
+{
+  "check": false,
+  "trace": [],
+  "context": {
+    "reason": "E20025 object not found: subject user:bob-fixture"
+  }
+}

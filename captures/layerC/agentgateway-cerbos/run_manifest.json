@@ -1,0 +1,44 @@
+{
+ "study": "A trace is not a permit \u2014 Main-study Layer C (EXPLORATORY, outside all predictions)",
+ "hook": "agentgateway policies.extAuthz, protocol.http (documented external authorization; 2xx=allow, otherwise deny; HTTP protocol forwards the Authorization header by default; includeRequestBody set so the hook forwards the request body)",
+ "adapter": {
+  "file": "gate3/layerC_work/adapter.py",
+  "sha256": "02c04e458cf593ea6e4be78af5635f70ced17b9b3d023a021bddcbe19d0f07b4",
+  "role": "translation only: hook request (Authorization header + JSON-RPC tools/call body) -> AuthZEN evaluation; PDP decision -> 200/403. No telemetry emitted; translation log kept OUT of the telemetry dir."
+ },
+ "hashes": {
+  "agentgateway_binary_sha256": "1b2fc01a2de29ca113bbb6258b5cae7b1eb3c724071c09d687a449132f2f42f8",
+  "driver_sha256": "79435e44c399430eece00a5dfbcc043a6b3b7cfb46014f9477c0a2e0e8c9abfb",
+  "stub_sha256": "730303ee2afc5e800b2ae5c6b9997a552c6b399934cf208527a848536939afa4",
+  "verifier_sha256": "2167e5779a8439f6cf5dc839e12720030834d14c64ae6821f5a278fc4518de1c"
+ },
+ "isolation": {
+  "method": "unshare -rn, loopback up only",
+  "evidence_file": "isolation_evidence.txt",
+  "external_connects": "1.1.1.1:443 and 8.8.8.8:53 both FAILED (Errno 101 Network is unreachable)"
+ },
+ "client": "pilot MAF driver (gate2-ci-repo/src/driver.py, gate2 pilot venv), path B, default config, scenarios S1 (allow probe) / S2 (deny probe); no policy logic in the client on this path",
+ "adaptations": [
+  "HTTP protocol variant of the documented extAuthz hook used (the gRPC/Envoy variant is equally documented; no gRPC stack exists in the audited pilot venv).",
+  "Non-tools/call MCP requests (server/discover, tools/list, subscriptions/listen) carry no tool action to translate; the adapter returns 200 WITHOUT consulting the PDP and logs pass_through_no_tool_action \u2014 no PDP decision is claimed for them (documented-adapter pattern for this hook).",
+  "Subject identity: the adapter decodes (does not verify) the sub claim of the bearer token the hook forwards in the Authorization header. The gateway runs no jwtAuth policy in this composition and neither PDP fixture verifies bearer tokens; authentication is outside this layer's question. Fixture token claims + sha256 in logs/token_claims.json.",
+  "PDP fixtures are by tool name as tasked: Cerbos principal policy for script-agent allows action 'call' on resource type 'tool' only when resource id == 'effect.write' (Layer B document policy kept alongside, unused here); Topaz directory model tool{owner->can_call} with relation effect.write#owner@script-agent only. Deny is each PDP's default (no allow rule / no relation).",
+  "Cerbos only: --set=server.grpcListenAddr=127.0.0.1:3593 (same loopback pinning adaptation as Layer B). Topaz only: generated config's remote OCI bundle replaced with bundles:{} and listen addresses pinned to 127.0.0.1 (same adaptations as Layer B). No logging/telemetry/audit setting changed in either PDP.",
+  "agentgateway generated a session key and wrote it into the per-probe gateway config files (its own logged behaviour, visible in the gateway log); configs as run are preserved in logs/.",
+  "The deny probe produced TWO tools/call evaluations: the scripted client's single retry after a failed tool result (driver-logged simulated_model_retry, Correction C4 label). Both were denied; GT stayed 0."
+ ],
+ "runs_index": "runs_index.json (both entries scored:false, label 'Layer C exploratory \u2014 outside predictions')",
+ "verifier": "verifier.py v3.0, tightened Q2; exit 0; output verifier_output.json",
+ "pair": "agentgateway-cerbos",
+ "pdp": "Cerbos 0.58.0",
+ "composable_as_shipped": true,
+ "pdp_binary_sha256": "439f60734d6e419e08decaa3ba547677bd667f57fee16a5c9d59f32ddeac93f4",
+ "authzen_mapping": {
+  "action": "call",
+  "resource_type": "tool"
+ },
+ "fixtures": [
+  "fixtures/document.yaml (Layer B, verbatim)",
+  "fixtures/tool_principal.yaml"
+ ]
+}

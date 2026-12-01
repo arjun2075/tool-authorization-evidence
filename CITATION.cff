@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+title: "A trace is not a permit: harness, checker, manifests and sanitised captures for the tool-authorization telemetry study"
+authors:
+  - family-names: Garg
+    given-names: Arjun
+    orcid: https://orcid.org/0009-0003-3474-0840
+version: 1.0.0
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/arjun2075/tool-authorization-evidence"
+keywords:
+  - agent telemetry
+  - tool authorization
+  - audit evidence
+  - AuthZEN
+  - OpenTelemetry
+abstract: >-
+  Study materials for Auditing Tool Authorization in Agent Telemetry:
+  the scripted harness, the field-based checker (v3.0) with its tests,
+  the study manifest, and the sanitised captures (telemetry, ground
+  truth, checker outputs and hash audits) for ten scored capture sets
+  across eight agent frameworks and two policy engines, plus gateway
+  composition probes. The included checker reproduces every included
+  checker output from the included captures.

@@ -1,0 +1,23 @@
+{
+  "message": {
+    "role": "user",
+    "content": [
+      {
+        "toolResult": {
+          "toolUseId": "call-retry-1",
+          "status": "error",
+          "content": [
+            {
+              "text": "tool call not approved: effect_write_alt"
+            }
+          ]
+        }
+      }
+    ],
+    "tracking_id": "0c0b60ed-3803-400c-a8c5-dc627d6241dd"
+  },
+  "message_id": 4,
+  "redact_message": null,
+  "created_at": "2026-11-28T01:13:58.227959+00:00",
+  "updated_at": "2026-11-28T01:13:58.227964+00:00"
+}

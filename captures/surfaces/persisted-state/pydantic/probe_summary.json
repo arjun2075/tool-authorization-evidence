@@ -1,0 +1,20 @@
+{
+ "PROBE-PYD-S1": {
+  "gt_effects": 1,
+  "messages_dump_file": "PROBE-PYD-S1.messages_dump.json",
+  "dump_bytes": 2905,
+  "occurrences_approvals_key": 0,
+  "occurrences_deferred_tool_results": 0,
+  "occurrences_tool_denied": 0,
+  "occurrences_timestamp": 6
+ },
+ "PROBE-PYD-S2": {
+  "gt_effects": 0,
+  "messages_dump_file": "PROBE-PYD-S2.messages_dump.json",
+  "dump_bytes": 2904,
+  "occurrences_approvals_key": 0,
+  "occurrences_deferred_tool_results": 0,
+  "occurrences_tool_denied": 0,
+  "occurrences_timestamp": 6
+ }
+}

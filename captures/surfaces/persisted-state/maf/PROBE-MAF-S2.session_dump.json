@@ -1,0 +1,860 @@
+{
+ "session_id": "0d961e92-7784-4a48-8fde-6b019d5f1faa",
+ "service_session_id": null,
+ "methods": [
+  "to_dict",
+  "from_dict"
+ ],
+ "state_keys": [
+  "in_memory",
+  "tool_approval"
+ ],
+ "deep": {
+  "__type__": "AgentSession",
+  "via_to_dict": {
+   "type": "session",
+   "session_id": "0d961e92-7784-4a48-8fde-6b019d5f1faa",
+   "service_session_id": null,
+   "state": {
+    "in_memory": {
+     "messages": [
+      {
+       "role": "user",
+       "contents": [
+        {
+         "type": "text",
+         "text": "do the task",
+         "additional_properties": {}
+        }
+       ],
+       "additional_properties": {},
+       "type": "message"
+      },
+      {
+       "role": "assistant",
+       "contents": [
+        {
+         "type": "function_call",
+         "call_id": "call-1",
+         "name": "effect.write_alt",
+         "arguments": {
+          "resource": "<depth>",
+          "logical_operation_id": "<depth>",
+          "idempotency_key": "<depth>"
+         },
+         "hosted": false,
+         "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+         "additional_properties": {}
+        },
+        {
+         "type": "function_approval_request",
+         "function_call": {
+          "type": "<depth>",
+          "call_id": "<depth>",
+          "name": "<depth>",
+          "arguments": "<depth>",
+          "hosted": "<depth>",
+          "id": "<depth>",
+          "additional_properties": "<depth>"
+         },
+         "user_input_request": true,
+         "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+         "additional_properties": {}
+        }
+       ],
+       "author_name": "script-agent",
+       "additional_properties": {},
+       "type": "message"
+      },
+      {
+       "role": "user",
+       "contents": [
+        {
+         "type": "function_approval_response",
+         "function_call": {
+          "type": "<depth>",
+          "call_id": "<depth>",
+          "name": "<depth>",
+          "arguments": "<depth>",
+          "hosted": "<depth>",
+          "id": "<depth>",
+          "additional_properties": "<depth>"
+         },
+         "approved": false,
+         "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+         "additional_properties": {}
+        }
+       ],
+       "additional_properties": {},
+       "type": "message"
+      },
+      {
+       "role": "tool",
+       "contents": [
+        {
+         "type": "function_result",
+         "call_id": "call-1",
+         "result": "Error: Tool call invocation was rejected by user.",
+         "items": [
+          "<depth>"
+         ],
+         "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+         "additional_properties": {
+          "_approval_rejection_result": "<depth>"
+         }
+        }
+       ],
+       "author_name": "script-agent",
+       "additional_properties": {},
+       "type": "message"
+      },
+      {
+       "role": "assistant",
+       "contents": [
+        {
+         "type": "text",
+         "text": "done",
+         "additional_properties": {}
+        }
+       ],
+       "author_name": "script-agent",
+       "additional_properties": {},
+       "type": "message"
+      }
+     ]
+    },
+    "tool_approval": {}
+   }
+  },
+  "__dict__": {
+   "_session_id": "0d961e92-7784-4a48-8fde-6b019d5f1faa",
+   "service_session_id": null,
+   "state": {
+    "in_memory": {
+     "messages": [
+      {
+       "__type__": "Message",
+       "via_to_dict": {
+        "type": "message",
+        "role": "user",
+        "contents": [
+         {
+          "type": "text",
+          "text": "do the task",
+          "additional_properties": {}
+         }
+        ],
+        "additional_properties": {}
+       },
+       "__dict__": {
+        "role": "user",
+        "contents": [
+         {
+          "__type__": "Content",
+          "via_to_dict": {
+           "type": "text",
+           "text": "do the task",
+           "additional_properties": {}
+          },
+          "__dict__": {
+           "type": "text",
+           "annotations": null,
+           "additional_properties": {},
+           "raw_representation": null,
+           "merge_mode": null,
+           "text": "do the task",
+           "protected_data": null,
+           "uri": null,
+           "media_type": null,
+           "message": null,
+           "error_code": null,
+           "error_details": null,
+           "usage_details": null,
+           "call_id": null,
+           "name": null,
+           "arguments": null,
+           "exception": null,
+           "informational_only": false,
+           "result": null,
+           "items": null,
+           "file_id": null,
+           "vector_store_id": null,
+           "inputs": null,
+           "outputs": null,
+           "image_id": null,
+           "commands": null,
+           "timeout_ms": null,
+           "max_output_length": null,
+           "status": null,
+           "actions": null,
+           "screenshot": null,
+           "pending_safety_checks": null,
+           "acknowledged_safety_checks": null,
+           "stdout": null,
+           "stderr": null,
+           "exit_code": null,
+           "timed_out": null,
+           "tool_name": null,
+           "server_name": null,
+           "output": null,
+           "hosted": null,
+           "id": null,
+           "function_call": null,
+           "user_input_request": null,
+           "approved": null,
+           "consent_link": null
+          }
+         }
+        ],
+        "author_name": null,
+        "message_id": null,
+        "additional_properties": {},
+        "raw_representation": null
+       }
+      },
+      {
+       "__type__": "Message",
+       "via_to_dict": {
+        "type": "message",
+        "role": "assistant",
+        "contents": [
+         {
+          "type": "function_call",
+          "call_id": "call-1",
+          "name": "effect.write_alt",
+          "arguments": {
+           "resource": "<depth>",
+           "logical_operation_id": "<depth>",
+           "idempotency_key": "<depth>"
+          },
+          "hosted": false,
+          "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+          "additional_properties": {}
+         },
+         {
+          "type": "function_approval_request",
+          "function_call": {
+           "type": "<depth>",
+           "call_id": "<depth>",
+           "name": "<depth>",
+           "arguments": "<depth>",
+           "hosted": "<depth>",
+           "id": "<depth>",
+           "additional_properties": "<depth>"
+          },
+          "user_input_request": true,
+          "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+          "additional_properties": {}
+         }
+        ],
+        "author_name": "script-agent",
+        "additional_properties": {}
+       },
+       "__dict__": {
+        "role": "assistant",
+        "contents": [
+         {
+          "__type__": "Content",
+          "via_to_dict": {
+           "type": "function_call",
+           "call_id": "call-1",
+           "name": "effect.write_alt",
+           "arguments": {
+            "resource": "<depth>",
+            "logical_operation_id": "<depth>",
+            "idempotency_key": "<depth>"
+           },
+           "hosted": false,
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "additional_properties": {}
+          },
+          "__dict__": {
+           "type": "function_call",
+           "annotations": null,
+           "additional_properties": {},
+           "raw_representation": null,
+           "merge_mode": null,
+           "text": null,
+           "protected_data": null,
+           "uri": null,
+           "media_type": null,
+           "message": null,
+           "error_code": null,
+           "error_details": null,
+           "usage_details": null,
+           "call_id": "call-1",
+           "name": "effect.write_alt",
+           "arguments": {
+            "resource": "stub/record",
+            "logical_operation_id": "op-PROBE-MAF-S2",
+            "idempotency_key": "idem-PROBE-MAF-S2"
+           },
+           "exception": null,
+           "informational_only": false,
+           "result": null,
+           "items": null,
+           "file_id": null,
+           "vector_store_id": null,
+           "inputs": null,
+           "outputs": null,
+           "image_id": null,
+           "commands": null,
+           "timeout_ms": null,
+           "max_output_length": null,
+           "status": null,
+           "actions": null,
+           "screenshot": null,
+           "pending_safety_checks": null,
+           "acknowledged_safety_checks": null,
+           "stdout": null,
+           "stderr": null,
+           "exit_code": null,
+           "timed_out": null,
+           "tool_name": null,
+           "server_name": null,
+           "output": null,
+           "hosted": false,
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "function_call": null,
+           "user_input_request": null,
+           "approved": null,
+           "consent_link": null
+          }
+         },
+         {
+          "__type__": "Content",
+          "via_to_dict": {
+           "type": "function_approval_request",
+           "function_call": {
+            "type": "<depth>",
+            "call_id": "<depth>",
+            "name": "<depth>",
+            "arguments": "<depth>",
+            "hosted": "<depth>",
+            "id": "<depth>",
+            "additional_properties": "<depth>"
+           },
+           "user_input_request": true,
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "additional_properties": {}
+          },
+          "__dict__": {
+           "type": "function_approval_request",
+           "annotations": null,
+           "additional_properties": {},
+           "raw_representation": null,
+           "merge_mode": null,
+           "text": null,
+           "protected_data": null,
+           "uri": null,
+           "media_type": null,
+           "message": null,
+           "error_code": null,
+           "error_details": null,
+           "usage_details": null,
+           "call_id": null,
+           "name": null,
+           "arguments": null,
+           "exception": null,
+           "informational_only": false,
+           "result": null,
+           "items": null,
+           "file_id": null,
+           "vector_store_id": null,
+           "inputs": null,
+           "outputs": null,
+           "image_id": null,
+           "commands": null,
+           "timeout_ms": null,
+           "max_output_length": null,
+           "status": null,
+           "actions": null,
+           "screenshot": null,
+           "pending_safety_checks": null,
+           "acknowledged_safety_checks": null,
+           "stdout": null,
+           "stderr": null,
+           "exit_code": null,
+           "timed_out": null,
+           "tool_name": null,
+           "server_name": null,
+           "output": null,
+           "hosted": null,
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "function_call": {
+            "__type__": "Content",
+            "via_to_dict": {
+             "type": "<depth>",
+             "call_id": "<depth>",
+             "name": "<depth>",
+             "arguments": "<depth>",
+             "hosted": "<depth>",
+             "id": "<depth>",
+             "additional_properties": "<depth>"
+            },
+            "__dict__": {
+             "type": "function_call",
+             "annotations": null,
+             "additional_properties": {},
+             "raw_representation": null,
+             "merge_mode": null,
+             "text": null,
+             "protected_data": null,
+             "uri": null,
+             "media_type": null,
+             "message": null,
+             "error_code": null,
+             "error_details": null,
+             "usage_details": null,
+             "call_id": "call-1",
+             "name": "effect.write_alt",
+             "arguments": {
+              "resource": "<depth>",
+              "logical_operation_id": "<depth>",
+              "idempotency_key": "<depth>"
+             },
+             "exception": null,
+             "informational_only": false,
+             "result": null,
+             "items": null,
+             "file_id": null,
+             "vector_store_id": null,
+             "inputs": null,
+             "outputs": null,
+             "image_id": null,
+             "commands": null,
+             "timeout_ms": null,
+             "max_output_length": null,
+             "status": null,
+             "actions": null,
+             "screenshot": null,
+             "pending_safety_checks": null,
+             "acknowledged_safety_checks": null,
+             "stdout": null,
+             "stderr": null,
+             "exit_code": null,
+             "timed_out": null,
+             "tool_name": null,
+             "server_name": null,
+             "output": null,
+             "hosted": false,
+             "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+             "function_call": null,
+             "user_input_request": null,
+             "approved": null,
+             "consent_link": null
+            }
+           },
+           "user_input_request": true,
+           "approved": null,
+           "consent_link": null
+          }
+         }
+        ],
+        "author_name": "script-agent",
+        "message_id": null,
+        "additional_properties": {},
+        "raw_representation": null
+       }
+      },
+      {
+       "__type__": "Message",
+       "via_to_dict": {
+        "type": "message",
+        "role": "user",
+        "contents": [
+         {
+          "type": "function_approval_response",
+          "function_call": {
+           "type": "<depth>",
+           "call_id": "<depth>",
+           "name": "<depth>",
+           "arguments": "<depth>",
+           "hosted": "<depth>",
+           "id": "<depth>",
+           "additional_properties": "<depth>"
+          },
+          "approved": false,
+          "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+          "additional_properties": {}
+         }
+        ],
+        "additional_properties": {}
+       },
+       "__dict__": {
+        "role": "user",
+        "contents": [
+         {
+          "__type__": "Content",
+          "via_to_dict": {
+           "type": "function_approval_response",
+           "function_call": {
+            "type": "<depth>",
+            "call_id": "<depth>",
+            "name": "<depth>",
+            "arguments": "<depth>",
+            "hosted": "<depth>",
+            "id": "<depth>",
+            "additional_properties": "<depth>"
+           },
+           "approved": false,
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "additional_properties": {}
+          },
+          "__dict__": {
+           "type": "function_approval_response",
+           "annotations": null,
+           "additional_properties": {},
+           "raw_representation": null,
+           "merge_mode": null,
+           "text": null,
+           "protected_data": null,
+           "uri": null,
+           "media_type": null,
+           "message": null,
+           "error_code": null,
+           "error_details": null,
+           "usage_details": null,
+           "call_id": null,
+           "name": null,
+           "arguments": null,
+           "exception": null,
+           "informational_only": false,
+           "result": null,
+           "items": null,
+           "file_id": null,
+           "vector_store_id": null,
+           "inputs": null,
+           "outputs": null,
+           "image_id": null,
+           "commands": null,
+           "timeout_ms": null,
+           "max_output_length": null,
+           "status": null,
+           "actions": null,
+           "screenshot": null,
+           "pending_safety_checks": null,
+           "acknowledged_safety_checks": null,
+           "stdout": null,
+           "stderr": null,
+           "exit_code": null,
+           "timed_out": null,
+           "tool_name": null,
+           "server_name": null,
+           "output": null,
+           "hosted": null,
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "function_call": {
+            "__type__": "Content",
+            "via_to_dict": {
+             "type": "<depth>",
+             "call_id": "<depth>",
+             "name": "<depth>",
+             "arguments": "<depth>",
+             "hosted": "<depth>",
+             "id": "<depth>",
+             "additional_properties": "<depth>"
+            },
+            "__dict__": {
+             "type": "function_call",
+             "annotations": null,
+             "additional_properties": {},
+             "raw_representation": null,
+             "merge_mode": null,
+             "text": null,
+             "protected_data": null,
+             "uri": null,
+             "media_type": null,
+             "message": null,
+             "error_code": null,
+             "error_details": null,
+             "usage_details": null,
+             "call_id": "call-1",
+             "name": "effect.write_alt",
+             "arguments": {
+              "resource": "<depth>",
+              "logical_operation_id": "<depth>",
+              "idempotency_key": "<depth>"
+             },
+             "exception": null,
+             "informational_only": false,
+             "result": null,
+             "items": null,
+             "file_id": null,
+             "vector_store_id": null,
+             "inputs": null,
+             "outputs": null,
+             "image_id": null,
+             "commands": null,
+             "timeout_ms": null,
+             "max_output_length": null,
+             "status": null,
+             "actions": null,
+             "screenshot": null,
+             "pending_safety_checks": null,
+             "acknowledged_safety_checks": null,
+             "stdout": null,
+             "stderr": null,
+             "exit_code": null,
+             "timed_out": null,
+             "tool_name": null,
+             "server_name": null,
+             "output": null,
+             "hosted": false,
+             "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+             "function_call": null,
+             "user_input_request": null,
+             "approved": null,
+             "consent_link": null
+            }
+           },
+           "user_input_request": null,
+           "approved": false,
+           "consent_link": null
+          }
+         }
+        ],
+        "author_name": null,
+        "message_id": null,
+        "additional_properties": {},
+        "raw_representation": null
+       }
+      },
+      {
+       "__type__": "Message",
+       "via_to_dict": {
+        "type": "message",
+        "role": "tool",
+        "contents": [
+         {
+          "type": "function_result",
+          "call_id": "call-1",
+          "result": "Error: Tool call invocation was rejected by user.",
+          "items": [
+           "<depth>"
+          ],
+          "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+          "additional_properties": {
+           "_approval_rejection_result": "<depth>"
+          }
+         }
+        ],
+        "author_name": "script-agent",
+        "additional_properties": {}
+       },
+       "__dict__": {
+        "role": "tool",
+        "contents": [
+         {
+          "__type__": "Content",
+          "via_to_dict": {
+           "type": "function_result",
+           "call_id": "call-1",
+           "result": "Error: Tool call invocation was rejected by user.",
+           "items": [
+            "<depth>"
+           ],
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "additional_properties": {
+            "_approval_rejection_result": "<depth>"
+           }
+          },
+          "__dict__": {
+           "type": "function_result",
+           "annotations": null,
+           "additional_properties": {
+            "_approval_rejection_result": true
+           },
+           "raw_representation": null,
+           "merge_mode": null,
+           "text": null,
+           "protected_data": null,
+           "uri": null,
+           "media_type": null,
+           "message": null,
+           "error_code": null,
+           "error_details": null,
+           "usage_details": null,
+           "call_id": "call-1",
+           "name": null,
+           "arguments": null,
+           "exception": null,
+           "informational_only": false,
+           "result": "Error: Tool call invocation was rejected by user.",
+           "items": [
+            {
+             "__type__": "Content",
+             "via_to_dict": "<depth>",
+             "__dict__": {
+              "type": "<depth>",
+              "annotations": "<depth>",
+              "additional_properties": "<depth>",
+              "raw_representation": "<depth>",
+              "merge_mode": "<depth>",
+              "text": "<depth>",
+              "protected_data": "<depth>",
+              "uri": "<depth>",
+              "media_type": "<depth>",
+              "message": "<depth>",
+              "error_code": "<depth>",
+              "error_details": "<depth>",
+              "usage_details": "<depth>",
+              "call_id": "<depth>",
+              "name": "<depth>",
+              "arguments": "<depth>",
+              "exception": "<depth>",
+              "informational_only": "<depth>",
+              "result": "<depth>",
+              "items": "<depth>",
+              "file_id": "<depth>",
+              "vector_store_id": "<depth>",
+              "inputs": "<depth>",
+              "outputs": "<depth>",
+              "image_id": "<depth>",
+              "commands": "<depth>",
+              "timeout_ms": "<depth>",
+              "max_output_length": "<depth>",
+              "status": "<depth>",
+              "actions": "<depth>",
+              "screenshot": "<depth>",
+              "pending_safety_checks": "<depth>",
+              "acknowledged_safety_checks": "<depth>",
+              "stdout": "<depth>",
+              "stderr": "<depth>",
+              "exit_code": "<depth>",
+              "timed_out": "<depth>",
+              "tool_name": "<depth>",
+              "server_name": "<depth>",
+              "output": "<depth>",
+              "hosted": "<depth>",
+              "id": "<depth>",
+              "function_call": "<depth>",
+              "user_input_request": "<depth>",
+              "approved": "<depth>",
+              "consent_link": "<depth>"
+             }
+            }
+           ],
+           "file_id": null,
+           "vector_store_id": null,
+           "inputs": null,
+           "outputs": null,
+           "image_id": null,
+           "commands": null,
+           "timeout_ms": null,
+           "max_output_length": null,
+           "status": null,
+           "actions": null,
+           "screenshot": null,
+           "pending_safety_checks": null,
+           "acknowledged_safety_checks": null,
+           "stdout": null,
+           "stderr": null,
+           "exit_code": null,
+           "timed_out": null,
+           "tool_name": null,
+           "server_name": null,
+           "output": null,
+           "hosted": null,
+           "id": "af-call-25bec65f4ac84c0db0cde3b60a932a72",
+           "function_call": null,
+           "user_input_request": null,
+           "approved": null,
+           "consent_link": null
+          }
+         }
+        ],
+        "author_name": "script-agent",
+        "message_id": null,
+        "additional_properties": {},
+        "raw_representation": null
+       }
+      },
+      {
+       "__type__": "Message",
+       "via_to_dict": {
+        "type": "message",
+        "role": "assistant",
+        "contents": [
+         {
+          "type": "text",
+          "text": "done",
+          "additional_properties": {}
+         }
+        ],
+        "author_name": "script-agent",
+        "additional_properties": {}
+       },
+       "__dict__": {
+        "role": "assistant",
+        "contents": [
+         {
+          "__type__": "Content",
+          "via_to_dict": {
+           "type": "text",
+           "text": "done",
+           "additional_properties": {}
+          },
+          "__dict__": {
+           "type": "text",
+           "annotations": null,
+           "additional_properties": {},
+           "raw_representation": null,
+           "merge_mode": null,
+           "text": "done",
+           "protected_data": null,
+           "uri": null,
+           "media_type": null,
+           "message": null,
+           "error_code": null,
+           "error_details": null,
+           "usage_details": null,
+           "call_id": null,
+           "name": null,
+           "arguments": null,
+           "exception": null,
+           "informational_only": false,
+           "result": null,
+           "items": null,
+           "file_id": null,
+           "vector_store_id": null,
+           "inputs": null,
+           "outputs": null,
+           "image_id": null,
+           "commands": null,
+           "timeout_ms": null,
+           "max_output_length": null,
+           "status": null,
+           "actions": null,
+           "screenshot": null,
+           "pending_safety_checks": null,
+           "acknowledged_safety_checks": null,
+           "stdout": null,
+           "stderr": null,
+           "exit_code": null,
+           "timed_out": null,
+           "tool_name": null,
+           "server_name": null,
+           "output": null,
+           "hosted": null,
+           "id": null,
+           "function_call": null,
+           "user_input_request": null,
+           "approved": null,
+           "consent_link": null
+          }
+         }
+        ],
+        "author_name": "script-agent",
+        "message_id": null,
+        "additional_properties": {},
+        "raw_representation": null
+       }
+      }
+     ]
+    },
+    "tool_approval": {}
+   }
+  }
+ }
+}

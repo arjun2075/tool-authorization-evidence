@@ -1,0 +1,5 @@
+{"id": 1, "tool_id": "880b7923de2346628e975b9d21495333", "timestamp": "2026-11-27 17:48:58.806489", "response_time": 0.07152416999997513, "is_success": 1, "error_message": null, "_cf_table": "tool_metrics"}
+{"id": 2, "tool_id": "880b7923de2346628e975b9d21495333", "timestamp": "2026-11-27 17:49:03.474984", "response_time": 0.0501394220000293, "is_success": 1, "error_message": null, "_cf_table": "tool_metrics"}
+{"id": 3, "tool_id": "ede43302acda4bfe8b6c9ced87c0e2cb", "timestamp": "2026-11-27 17:49:08.901844", "response_time": 0.04779572999996162, "is_success": 1, "error_message": null, "_cf_table": "tool_metrics"}
+{"id": 4, "tool_id": "880b7923de2346628e975b9d21495333", "timestamp": "2026-11-27 17:49:14.409263", "response_time": 0.06156940100026986, "is_success": 0, "error_message": null, "_cf_table": "tool_metrics"}
+{"id": 5, "tool_id": "880b7923de2346628e975b9d21495333", "timestamp": "2026-11-27 17:49:14.517525", "response_time": 0.04640721899977507, "is_success": 1, "error_message": null, "_cf_table": "tool_metrics"}

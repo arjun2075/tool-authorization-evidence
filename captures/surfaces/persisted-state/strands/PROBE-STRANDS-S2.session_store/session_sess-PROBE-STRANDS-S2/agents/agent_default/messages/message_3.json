@@ -1,0 +1,33 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": [
+      {
+        "toolUse": {
+          "toolUseId": "call-retry-1",
+          "name": "effect_write_alt",
+          "input": {
+            "resource": "stub/record",
+            "logical_operation_id": "op-PROBE-STRANDS-S2",
+            "idempotency_key": "idem-PROBE-STRANDS-S2"
+          }
+        }
+      }
+    ],
+    "metadata": {
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2
+      },
+      "metrics": {
+        "latencyMs": 1
+      }
+    },
+    "tracking_id": "7bf073b7-c499-47de-94a7-a546d42f8555"
+  },
+  "message_id": 3,
+  "redact_message": null,
+  "created_at": "2026-11-28T01:13:58.224066+00:00",
+  "updated_at": "2026-11-28T01:13:58.224070+00:00"
+}

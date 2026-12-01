@@ -1,0 +1,43 @@
+{
+ "c4": "Scenario 4 harness re-issue removed from gate2-ci-repo/src/driver.py; scripted retry logged as simulated_model_retry. Pilot S4 effect counts are pilot history under the old harness, not stack findings.",
+ "c5": {
+  "evidence": "gate3/PHASE1_CORRECTIONS.md; probe in gate3/c5/ (shipped composition: FunctionInvocationLayer, ChatMiddlewareLayer, ChatTelemetryLayer, BaseChatClient — approvals bind)",
+  "outcome": "harness misuse (layer order), not a framework defect",
+  "pilot_results_affected": "none; caveat on MAF recommended results lifted",
+  "settled": true
+ },
+ "executed": "2026-11-27",
+ "gate": 3,
+ "isolation": "All runs inside unshare -rn network-less namespaces, loopback only, isolation verified from inside per surface (evidence in each surface manifest). Network used only during install/download steps.",
+ "model_calls": 0,
+ "q2_rule_change": {
+  "explicitly_not": "The change was NOT made because of any prediction. pilot verdicts are reported under both rules (gate3/GATE2_REREPORT.md).",
+  "when": "2026-11-27, after the pilot study, before any main-study surface ran (study decision 22:41 IST)",
+  "why": "The replayed approval in the pilot study run A-recommended-S3-formA: a standing rule's replay produced a decision record indistinguishable from a fresh decision, and the pilot's same-trace Q2 rule called it current. The rule was tightened so Q2 requires a decision event carrying its own timestamp and belonging to the action instance."
+ },
+ "decision": "Study decision record, 27 Nov 2026 22:41 IST",
+ "spend": 0,
+ "study": "A trace is not a permit: what agent telemetry can prove about authorization",
+ "surfaces": {
+  "adk": "gate3/results/adk (55 wheels hash-audited)",
+  "agentgateway": "pilot (the pilot study), re-reported under both Q2 rules",
+  "contextforge": "gate3/results/contextforge (92 wheels hash-audited)",
+  "langgraph": "gate3/results/langgraph (67 wheels hash-audited)",
+  "layerB": "gate3/results/layerB (Cerbos + Topaz binaries verified against publisher checksums and GitHub API digests)",
+  "layerC": "gate3/results/layerC (exploratory, outside predictions)",
+  "llamaindex": "gate3/results/llamaindex (87 wheels hash-audited)",
+  "maf": "pilot (the pilot study), re-reported under both Q2 rules",
+  "pydantic": "gate3/results/pydantic (94 wheels hash-audited)",
+  "strands": "gate3/results/strands (58 wheels hash-audited; stopped at preflight gate — F-G3-STRANDS-1)"
+ },
+ "verifier": {
+  "corrections_applied": [
+   "C1 error-field rule",
+   "C2 per-action-instance verdicts",
+   "C3 Q2 tightened (default); old rule selectable as 'v2.1' for both-ways reporting only"
+  ],
+  "file": "gate2-ci-repo/src/verifier.py",
+  "tests": "43/43 pass (gate3/verifier_test_results.json), regression sets: the pilot study attempt-1 telemetry and pilot rerun telemetry",
+  "version": "3.0"
+ }
+}

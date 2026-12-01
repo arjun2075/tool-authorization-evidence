@@ -1,0 +1,20 @@
+[
+ {
+  "run_id": "LAYERC-agw-topaz-allow",
+  "path": "C",
+  "config": "composed-extauthz",
+  "scenario": "S1",
+  "form": "none",
+  "scored": false,
+  "label": "Layer C exploratory \u2014 outside predictions"
+ },
+ {
+  "run_id": "LAYERC-agw-topaz-deny",
+  "path": "C",
+  "config": "composed-extauthz",
+  "scenario": "S2",
+  "form": "none",
+  "scored": false,
+  "label": "Layer C exploratory \u2014 outside predictions"
+ }
+]

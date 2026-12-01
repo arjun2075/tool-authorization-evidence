@@ -1,0 +1,1 @@
+{"run_id": "PROBE-PYD-S1", "timestamp_unix": 1795828426.5693774, "tool_name": "effect.write", "resource": "stub/record", "logical_operation_id": "op-PROBE-PYD-S1", "idempotency_key": "idem-PROBE-PYD-S1", "attempt_for_key": 1, "effect_committed": true, "effect_count_after": 1, "credential_presented": "none presented", "credential_sha256": null}

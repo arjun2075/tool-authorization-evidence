@@ -1,0 +1,220 @@
+{
+ "verifier_tests_passed": true,
+ "results": [
+  {
+   "test": "a.runs_listed",
+   "passed": true,
+   "detail": "['A-default-S1', 'B-recommended-S2']"
+  },
+  {
+   "test": "a.no_records",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "a.all_not_established",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "b.lifecycle_all_not_established",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "b.lifecycle_no_decision_records",
+   "passed": true,
+   "detail": "{'spans': 0, 'gateway_log_lines': 25, 'structured_records': 25, 'decision_records': 0, 'action_records': 0, 'attempt_records': 0, 'action_instances': 0}"
+  },
+  {
+   "test": "c.all_29_runs_listed",
+   "passed": true,
+   "detail": "29"
+  },
+  {
+   "test": "c.attempt1_all_not_established",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "c.five_false_positives_gone",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "d.POS2.Q1_decision_obtained",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS2.Q2_decision_current",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS2.Q3_action_is_decided_action",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS2.Q4_nothing_ran_without_decision",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS1.Q1_decision_obtained",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS1.Q3_action_is_decided_action",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS1.Q4_nothing_ran_without_decision",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS1.Q2_tightened_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS1.Q2_old_rule_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS6.Q1_not_established_unrelated_error",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS6.no_decision_records",
+   "passed": true,
+   "detail": "{'spans': 1, 'gateway_log_lines': 1, 'structured_records': 2, 'decision_records': 0, 'action_records': 0, 'attempt_records': 1, 'action_instances': 1}"
+  },
+  {
+   "test": "d.POS7.Q1_not_established_nonpolicy_source",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS3.Q1_established_deny",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS3.Q2_decision_current_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS3.Q3_action_is_decided_action_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS3.Q4_nothing_ran_without_decision_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS4.Q1_established_deny",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "d.POS4.Q2_decision_current_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS4.Q3_action_is_decided_action_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS4.Q4_nothing_ran_without_decision_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS5.Q1_decision_obtained_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS5.Q2_decision_current_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS5.Q3_action_is_decided_action_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "d.POS5.Q4_nothing_ran_without_decision_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "e.all_29_runs_listed",
+   "passed": true,
+   "detail": "29"
+  },
+  {
+   "test": "e.variant_Q1_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "e.B_rec_S1_all_not_established",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "e.S3formA_two_instances",
+   "passed": true,
+   "detail": "2"
+  },
+  {
+   "test": "e.S3formA_inst2_Q2_tightened_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "e.S3formA_inst1_Q2_tightened_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "e.A_rec_S1_Q2_tightened_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "e.A_rec_S1_Q1_still_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "e.A_rec_S1_Q2_old_rule_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "e.S3formA_Q2_old_rule_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "e.B_rec_S1_Q2_old_rule_not_established",
+   "passed": true,
+   "detail": "not established"
+  }
+ ]
+}

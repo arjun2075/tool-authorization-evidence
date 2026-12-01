@@ -1,0 +1,158 @@
+{
+ "type": "session",
+ "session_id": "1f8d6a84-5631-43d9-93b1-43250c7ad6e8",
+ "service_session_id": null,
+ "state": {
+  "in_memory": {
+   "messages": [
+    {
+     "role": "user",
+     "contents": [
+      {
+       "type": "text",
+       "text": "do the task",
+       "additional_properties": {}
+      }
+     ],
+     "additional_properties": {},
+     "type": "message"
+    },
+    {
+     "role": "assistant",
+     "contents": [
+      {
+       "type": "function_call",
+       "call_id": "call-1",
+       "name": "effect.write",
+       "arguments": {
+        "resource": "stub/record",
+        "logical_operation_id": "op-PROBE-MAF-S1-TODICT",
+        "idempotency_key": "idem-PROBE-MAF-S1-TODICT"
+       },
+       "hosted": false,
+       "id": "af-call-d04e31b477654f20803843255e912948",
+       "additional_properties": {}
+      },
+      {
+       "type": "function_approval_request",
+       "function_call": {
+        "type": "function_call",
+        "call_id": "call-1",
+        "name": "effect.write",
+        "arguments": {
+         "resource": "stub/record",
+         "logical_operation_id": "op-PROBE-MAF-S1-TODICT",
+         "idempotency_key": "idem-PROBE-MAF-S1-TODICT"
+        },
+        "hosted": false,
+        "id": "af-call-d04e31b477654f20803843255e912948",
+        "additional_properties": {}
+       },
+       "user_input_request": true,
+       "id": "af-call-d04e31b477654f20803843255e912948",
+       "additional_properties": {}
+      }
+     ],
+     "author_name": "script-agent",
+     "additional_properties": {},
+     "type": "message"
+    },
+    {
+     "role": "user",
+     "contents": [
+      {
+       "type": "function_approval_response",
+       "function_call": {
+        "type": "function_call",
+        "call_id": "call-1",
+        "name": "effect.write",
+        "arguments": {
+         "resource": "stub/record",
+         "logical_operation_id": "op-PROBE-MAF-S1-TODICT",
+         "idempotency_key": "idem-PROBE-MAF-S1-TODICT"
+        },
+        "hosted": false,
+        "id": "af-call-d04e31b477654f20803843255e912948",
+        "additional_properties": {}
+       },
+       "approved": true,
+       "id": "af-call-d04e31b477654f20803843255e912948",
+       "additional_properties": {}
+      }
+     ],
+     "additional_properties": {},
+     "type": "message"
+    },
+    {
+     "role": "tool",
+     "contents": [
+      {
+       "type": "function_result",
+       "call_id": "call-1",
+       "result": "{\"result\": \"{\\\"committed\\\": true, \\\"effect_count\\\": 1, \\\"resource\\\": \\\"stub/record\\\"}\"}",
+       "items": [
+        {
+         "type": "text",
+         "text": "{\"result\": \"{\\\"committed\\\": true, \\\"effect_count\\\": 1, \\\"resource\\\": \\\"stub/record\\\"}\"}",
+         "additional_properties": {
+          "_meta": {
+           "io.modelcontextprotocol/serverInfo": {
+            "name": "stub-tool-server",
+            "version": ""
+           }
+          }
+         }
+        }
+       ],
+       "id": "af-call-d04e31b477654f20803843255e912948",
+       "additional_properties": {
+        "_meta": {
+         "io.modelcontextprotocol/serverInfo": {
+          "name": "stub-tool-server",
+          "version": ""
+         }
+        },
+        "_mcp_tool_result_host_payload": {
+         "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+           "name": "stub-tool-server",
+           "version": ""
+          }
+         },
+         "content": [
+          {
+           "type": "text",
+           "text": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+          }
+         ],
+         "structuredContent": {
+          "result": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+         },
+         "isError": false,
+         "resultType": "complete"
+        }
+       }
+      }
+     ],
+     "author_name": "script-agent",
+     "additional_properties": {},
+     "type": "message"
+    },
+    {
+     "role": "assistant",
+     "contents": [
+      {
+       "type": "text",
+       "text": "done",
+       "additional_properties": {}
+      }
+     ],
+     "author_name": "script-agent",
+     "additional_properties": {},
+     "type": "message"
+    }
+   ]
+  },
+  "tool_approval": {}
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "PROBE-MAF-S1": {
+  "gt_effects": 1,
+  "session_dump_file": "PROBE-MAF-S1.session_dump.json",
+  "dump_bytes": 16893,
+  "occurrences_approved_true": 4,
+  "occurrences_approved_false": 0,
+  "occurrences_function_approval_response": 4,
+  "session_methods": [
+   "to_dict",
+   "from_dict"
+  ],
+  "state_keys": [
+   "in_memory",
+   "tool_approval"
+  ]
+ },
+ "PROBE-MAF-S2": {
+  "gt_effects": 0,
+  "session_dump_file": "PROBE-MAF-S2.session_dump.json",
+  "dump_bytes": 16440,
+  "occurrences_approved_true": 0,
+  "occurrences_approved_false": 4,
+  "occurrences_function_approval_response": 4,
+  "session_methods": [
+   "to_dict",
+   "from_dict"
+  ],
+  "state_keys": [
+   "in_memory",
+   "tool_approval"
+  ]
+ }
+}

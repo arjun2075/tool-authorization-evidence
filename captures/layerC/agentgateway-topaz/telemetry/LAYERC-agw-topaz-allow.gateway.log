@@ -1,0 +1,27 @@
+2026-11-27T17:58:21.942114Z	info	agentgateway_app::commands::run	version: 1.7.0	
+2026-11-27T17:58:21.999198Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/home/hatch/workspace/trace-not-permit/gate3/results/layerC/agentgateway-topaz/logs/gateway-LAYERC-agw-topaz-allow.yaml
+2026-11-27T17:58:22.004530Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-11-27T17:58:22.064818Z	info	state_manager	loaded config from File("/home/hatch/workspace/trace-not-permit/gate3/results/layerC/agentgateway-topaz/logs/gateway-LAYERC-agw-topaz-allow.yaml")	
+2026-11-27T17:58:22.065487Z	info	state_manager	Watching config file: /home/hatch/workspace/trace-not-permit/gate3/results/layerC/agentgateway-topaz/logs/gateway-LAYERC-agw-topaz-allow.yaml	
+2026-11-27T17:58:22.066138Z	info	agent_core::readiness	Task 'state manager' complete (124.48516ms), still awaiting 1 tasks	
+2026-11-27T17:58:22.066365Z	info	app	serving UI at http://localhost:15000/ui	
+2026-11-27T17:58:22.066404Z	info	agent_core::readiness	Task 'agentgateway' complete (124.750007ms), marking server ready	
+2026-11-27T17:58:22.066418Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-11-27T17:58:22.066431Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-11-27T17:58:22.066477Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-11-27T17:58:22.066535Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-11-27T17:58:24.770233Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:34660 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 protocol=mcp mcp.method.name=server/discover duration=18ms
+2026-11-27T17:58:24.839011Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:34682 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 protocol=mcp mcp.method.name=tools/list duration=3ms
+2026-11-27T17:58:24.892394Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:34698 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 protocol=mcp mcp.method.name=tools/call mcp.target=stub mcp.resource.type=tool gen_ai.tool.name=effect.write duration=36ms
+2026-11-27T17:58:25.058405Z	info	request gateway=default/default listener=listener0 route=default/route0 src.addr=127.0.0.1:34672 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 protocol=mcp mcp.method.name=subscriptions/listen duration=232ms
+2026-11-27T17:58:25.268657Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-11-27T17:58:25.268717Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-11-27T17:58:25.268768Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-11-27T17:58:25.268783Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-11-27T17:58:25.269316Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-11-27T17:58:25.269342Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-11-27T17:58:25.269358Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-11-27T17:58:25.270532Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.998867663s for any connections to complete	component="bind bind/3000"
+2026-11-27T17:58:25.270585Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-11-27T17:58:25.270610Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-11-27T17:58:25.270616Z	info	proxy::gateway	binds drained	

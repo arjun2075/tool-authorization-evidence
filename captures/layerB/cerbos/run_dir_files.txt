@@ -1,0 +1,5 @@
+/home/hatch/workspace/trace-not-permit/gate3/results/layerB/cerbos/run/policies/document.yaml
+total 0
+drwxrws--- 1 root nogroup  16 Nov 27 17:21 .
+drwxrws--- 1 root nogroup 242 Nov 27 17:22 ..
+drwxrws--- 1 root nogroup  26 Nov 27 17:21 policies
