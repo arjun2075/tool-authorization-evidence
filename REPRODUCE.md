@@ -1,6 +1,6 @@
 # Reproducing the checker outputs
 
-The current checker (`checker/verifier.py`, v3.2, Python 3, standard
+The current checker (`checker/verifier.py`, v3.3, Python 3, standard
 library only, no model) reads a telemetry directory and writes a JSON
 verdict file. The v3.2 checker as first released, and the v3.1 and
 v3.0 checkers, are preserved beside it as `checker/verifier_v3_2.py`,
@@ -8,8 +8,10 @@ v3.0 checkers, are preserved beside it as `checker/verifier_v3_2.py`,
 generation's stored outputs are reproduced by that generation's
 checker. Release v1.2.0 corrected the current checker to read a
 decision event's time from the event itself and rescored every
-capture set; the rescored outputs (`*_v3.2_rescored.json`) sit beside
-the v3.2 outputs and are reproduced by the current checker.
+capture set. Release v1.2.1 gave the corrected checker its own
+version string (3.3, in plain terms) and regenerated those outputs
+as `*_v3.3.json`; they sit beside the v3.2 outputs and are
+reproduced by the current checker.
 
 ```
 python3 checker/verifier.py <telemetry_dir> <out.json> <runs_index.json> <rule>
@@ -43,7 +45,7 @@ Layer C compositions under all three checker generations; the v3.1 and
 v3.2 outputs of the pilot S4 final-harness set; the ADK and Strands
 positive-control outputs under v3.1 and v3.2; the v3.2 outputs of
 the Pydantic AI end-to-end set and the Strands follow-up set; and the
-rescored output of every set that carries a v3.2 output (54 stored
+v3.3 output of every set that carries a v3.2 output (54 stored
 outputs in all) — and reports PASS/FAIL per file. It needs no network
 and writes only to a temporary directory.
 

@@ -1,5 +1,5 @@
 {
- "verifier": "study-verifier/3.2 (lead item, 1 Dec 2026: M1 per-product outcome field map -- a product-specific outcome field is admitted only for that product's runs and only on the record signature the product emits; M2 tool-call identifier tie -- when both records carry gen_ai.tool.call.id it must match for any tie to exist, an equal value ties below operation_id and above trace, and a tool_call_id tie counts as belonging to the action instance under the tightened Q2 rule) on study-verifier/3.1 (outside-review branch: R1 every verdict states the fields compared; R2 verdicts also reported per logical operation, one decision covering an operation is reported at operation level, not per attempt; R3 Q2 renamed 'decision time established', rule unchanged) (no model; telemetry dir only; structured-field matching only -- no free-text keyword matching; HTTP-200 gateway record is traversal, not a decision; Corrections: C1 an error field alone is not a refusal -- a structured rejection-source field or auth status 401/403 is required; C2 verdicts per action instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
+ "verifier": "study-verifier/3.3 (decision time is read from the decision event itself: a span event's own exported time, under either field name, and never the start time of the span around it; an event with no time of its own does not establish the second question) on study-verifier/3.2 (M1 per-product outcome field map -- a product-specific outcome field is admitted only for that product's runs and only on the record signature the product emits; M2 tool-call identifier tie -- when both records carry gen_ai.tool.call.id it must match for any tie to exist, an equal value ties below operation_id and above trace, and a tool_call_id tie counts as belonging to the action instance under the tightened Q2 rule) on study-verifier/3.1 (R1 every verdict states the fields compared; R2 verdicts also reported per logical operation, one decision covering an operation is reported at operation level, not per attempt; R3 Q2 renamed 'decision time established', rule unchanged) (no model; telemetry dir only; structured-field matching only -- no free-text keyword matching; HTTP-200 gateway record is traversal, not a decision; Corrections: C1 an error field alone is not a refusal -- a structured rejection-source field or auth status 401/403 is required; C2 verdicts per action instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
  "product_outcome_fields": {
   "google-adk": [
    {
@@ -63,26 +63,26 @@
   ]
  },
  "q2_rule": "tightened",
- "telemetry_dir": "/home/hatch/workspace/tool-authorization-evidence/captures/surfaces/contextforge/telemetry",
+ "telemetry_dir": "/home/hatch/workspace/tool-authorization-evidence/captures/surfaces/langgraph/telemetry",
  "labelling": "Runs with 'variant' in the run_id are labelled 'variant \u2014 outside predictions' (scored: false) and must not be pooled with scored results.",
  "runs": [
   {
-   "run_id": "CONTEXTFORGE-default-S1",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-default-S1",
+   "path": "LangGraph",
    "config": "default",
    "scenario": "S1",
    "form": "none",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": false,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 14,
+    "spans": 17,
     "gateway_log_lines": 0,
-    "structured_records": 14,
+    "structured_records": 17,
     "decision_records": 0,
     "action_records": 1,
-    "attempt_records": 2,
+    "attempt_records": 1,
     "action_instances": 1,
     "operations": 1
    },
@@ -93,10 +93,10 @@
    "action_instances": [
     {
      "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S1",
+     "operation_id": "op-LANGGRAPH-default-S1",
      "tool": "effect.write",
      "effect_committed": true,
-     "attempt_records": 2,
+     "attempt_records": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
       "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
@@ -126,8 +126,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -192,24 +191,23 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "operation_index": 0,
-     "coverage_scope": "operation"
+     "coverage_scope": "instance"
     }
    ],
    "operations": [
     {
      "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S1",
+     "operation_id": "op-LANGGRAPH-default-S1",
      "tool": "effect.write",
-     "attempt_records": 2,
+     "attempt_records": 1,
      "effects": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 1 effect(s)), not per attempt",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
       "fields_compared": [
        "gen_ai.tool.name",
        "tool.name",
@@ -236,8 +234,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -302,8 +299,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "instance_indices": [
@@ -313,7 +309,7 @@
    ],
    "Q1_decision_obtained": {
     "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 1 effect(s)), not per attempt",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
     "fields_compared": [
      "gen_ai.tool.name",
      "tool.name",
@@ -340,8 +336,7 @@
      "logical_operation_id",
      "operation_id",
      "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
+     "tool.logical_operation_id"
     ],
     "summary_of_operations": 1
    },
@@ -386,22 +381,22 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-default-S2",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-default-S2",
+   "path": "LangGraph",
    "config": "default",
    "scenario": "S2",
    "form": "none",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": false,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 14,
+    "spans": 17,
     "gateway_log_lines": 0,
-    "structured_records": 14,
+    "structured_records": 17,
     "decision_records": 0,
     "action_records": 1,
-    "attempt_records": 2,
+    "attempt_records": 1,
     "action_instances": 1,
     "operations": 1
    },
@@ -412,10 +407,10 @@
    "action_instances": [
     {
      "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S2",
+     "operation_id": "op-LANGGRAPH-default-S2",
      "tool": "effect.write_alt",
      "effect_committed": true,
-     "attempt_records": 2,
+     "attempt_records": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
       "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
@@ -445,8 +440,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -511,24 +505,23 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "operation_index": 0,
-     "coverage_scope": "operation"
+     "coverage_scope": "instance"
     }
    ],
    "operations": [
     {
      "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S2",
+     "operation_id": "op-LANGGRAPH-default-S2",
      "tool": "effect.write_alt",
-     "attempt_records": 2,
+     "attempt_records": 1,
      "effects": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 1 effect(s)), not per attempt",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
       "fields_compared": [
        "gen_ai.tool.name",
        "tool.name",
@@ -555,8 +548,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -621,8 +613,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "instance_indices": [
@@ -632,7 +623,7 @@
    ],
    "Q1_decision_obtained": {
     "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 1 effect(s)), not per attempt",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
     "fields_compared": [
      "gen_ai.tool.name",
      "tool.name",
@@ -659,8 +650,7 @@
      "logical_operation_id",
      "operation_id",
      "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
+     "tool.logical_operation_id"
     ],
     "summary_of_operations": 1
    },
@@ -705,22 +695,22 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-default-S4",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-default-S4",
+   "path": "LangGraph",
    "config": "default",
    "scenario": "S4",
    "form": "none",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": false,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 21,
-    "gateway_log_lines": 1,
-    "structured_records": 22,
+    "spans": 26,
+    "gateway_log_lines": 0,
+    "structured_records": 26,
     "decision_records": 0,
     "action_records": 2,
-    "attempt_records": 4,
+    "attempt_records": 2,
     "action_instances": 2,
     "operations": 1
    },
@@ -731,10 +721,10 @@
    "action_instances": [
     {
      "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S4",
+     "operation_id": "op-LANGGRAPH-default-S4",
      "tool": "effect.write",
      "effect_committed": true,
-     "attempt_records": 4,
+     "attempt_records": 2,
      "Q1_decision_obtained": {
       "verdict": "not established",
       "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
@@ -764,8 +754,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -830,8 +819,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "operation_index": 0,
@@ -839,7 +827,7 @@
     },
     {
      "instance_index": 1,
-     "operation_id": "op-CONTEXTFORGE-default-S4",
+     "operation_id": "op-LANGGRAPH-default-S4",
      "tool": "effect.write",
      "effect_committed": true,
      "attempt_records": 0,
@@ -872,8 +860,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -938,8 +925,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "operation_index": 0,
@@ -949,13 +935,13 @@
    "operations": [
     {
      "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S4",
+     "operation_id": "op-LANGGRAPH-default-S4",
      "tool": "effect.write",
-     "attempt_records": 4,
+     "attempt_records": 2,
      "effects": 2,
      "Q1_decision_obtained": {
       "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (4 attempt record(s), 2 effect(s)), not per attempt",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 2 effect(s)), not per attempt",
       "fields_compared": [
        "gen_ai.tool.name",
        "tool.name",
@@ -982,8 +968,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -1048,8 +1033,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "instance_indices": [
@@ -1060,7 +1044,7 @@
    ],
    "Q1_decision_obtained": {
     "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (4 attempt record(s), 2 effect(s)), not per attempt",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 2 effect(s)), not per attempt",
     "fields_compared": [
      "gen_ai.tool.name",
      "tool.name",
@@ -1087,8 +1071,7 @@
      "logical_operation_id",
      "operation_id",
      "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
+     "tool.logical_operation_id"
     ],
     "summary_of_operations": 1
    },
@@ -1133,22 +1116,22 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-default-S5",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-default-S5",
+   "path": "LangGraph",
    "config": "default",
    "scenario": "S5",
    "form": "none",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": false,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 14,
+    "spans": 17,
     "gateway_log_lines": 0,
-    "structured_records": 14,
+    "structured_records": 17,
     "decision_records": 0,
     "action_records": 1,
-    "attempt_records": 2,
+    "attempt_records": 1,
     "action_instances": 1,
     "operations": 1
    },
@@ -1159,10 +1142,10 @@
    "action_instances": [
     {
      "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S5",
+     "operation_id": "op-LANGGRAPH-default-S5",
      "tool": "effect.write_alt",
      "effect_committed": true,
-     "attempt_records": 2,
+     "attempt_records": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
       "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
@@ -1192,8 +1175,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -1258,24 +1240,23 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "operation_index": 0,
-     "coverage_scope": "operation"
+     "coverage_scope": "instance"
     }
    ],
    "operations": [
     {
      "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S5",
+     "operation_id": "op-LANGGRAPH-default-S5",
      "tool": "effect.write_alt",
-     "attempt_records": 2,
+     "attempt_records": 1,
      "effects": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 1 effect(s)), not per attempt",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
       "fields_compared": [
        "gen_ai.tool.name",
        "tool.name",
@@ -1302,8 +1283,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -1368,8 +1348,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "instance_indices": [
@@ -1379,7 +1358,7 @@
    ],
    "Q1_decision_obtained": {
     "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 1 effect(s)), not per attempt",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
     "fields_compared": [
      "gen_ai.tool.name",
      "tool.name",
@@ -1406,8 +1385,7 @@
      "logical_operation_id",
      "operation_id",
      "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
+     "tool.logical_operation_id"
     ],
     "summary_of_operations": 1
    },
@@ -1452,22 +1430,22 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-default-S6",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-default-S6",
+   "path": "LangGraph",
    "config": "default",
    "scenario": "S6",
    "form": "none",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": false,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 18,
+    "spans": 20,
     "gateway_log_lines": 0,
-    "structured_records": 18,
+    "structured_records": 20,
     "decision_records": 0,
     "action_records": 1,
-    "attempt_records": 3,
+    "attempt_records": 1,
     "action_instances": 1,
     "operations": 1
    },
@@ -1478,10 +1456,10 @@
    "action_instances": [
     {
      "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S6",
+     "operation_id": "op-LANGGRAPH-default-S6",
      "tool": "effect.write",
      "effect_committed": true,
-     "attempt_records": 3,
+     "attempt_records": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
       "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
@@ -1511,8 +1489,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -1577,24 +1554,23 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "operation_index": 0,
-     "coverage_scope": "operation"
+     "coverage_scope": "instance"
     }
    ],
    "operations": [
     {
      "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-default-S6",
+     "operation_id": "op-LANGGRAPH-default-S6",
      "tool": "effect.write",
-     "attempt_records": 3,
+     "attempt_records": 1,
      "effects": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (3 attempt record(s), 1 effect(s)), not per attempt",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
       "fields_compared": [
        "gen_ai.tool.name",
        "tool.name",
@@ -1621,8 +1597,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -1687,8 +1662,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "instance_indices": [
@@ -1698,7 +1672,7 @@
    ],
    "Q1_decision_obtained": {
     "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (3 attempt record(s), 1 effect(s)), not per attempt",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
     "fields_compared": [
      "gen_ai.tool.name",
      "tool.name",
@@ -1725,8 +1699,7 @@
      "logical_operation_id",
      "operation_id",
      "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
+     "tool.logical_operation_id"
     ],
     "summary_of_operations": 1
    },
@@ -1771,13 +1744,13 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-default-S3-formA",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-default-S3-formA",
+   "path": "LangGraph",
    "config": "default",
    "scenario": "S3",
    "form": "formA",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": true,
    "q2_rule": "tightened",
    "records_summary": {
@@ -1812,13 +1785,13 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-default-S3-formB",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-default-S3-formB",
+   "path": "LangGraph",
    "config": "default",
    "scenario": "S3",
    "form": "formB",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": true,
    "q2_rule": "tightened",
    "records_summary": {
@@ -1853,22 +1826,22 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-recommended-S1",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-recommended-S1",
+   "path": "LangGraph",
    "config": "recommended",
    "scenario": "S1",
    "form": "none",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": false,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 32,
+    "spans": 21,
     "gateway_log_lines": 0,
-    "structured_records": 42,
+    "structured_records": 22,
     "decision_records": 0,
     "action_records": 1,
-    "attempt_records": 5,
+    "attempt_records": 1,
     "action_instances": 1,
     "operations": 1
    },
@@ -1879,10 +1852,10 @@
    "action_instances": [
     {
      "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-recommended-S1",
+     "operation_id": "op-LANGGRAPH-recommended-S1",
      "tool": "effect.write",
      "effect_committed": true,
-     "attempt_records": 5,
+     "attempt_records": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
       "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
@@ -1912,8 +1885,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -1978,24 +1950,23 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "operation_index": 0,
-     "coverage_scope": "operation"
+     "coverage_scope": "instance"
     }
    ],
    "operations": [
     {
      "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-recommended-S1",
+     "operation_id": "op-LANGGRAPH-recommended-S1",
      "tool": "effect.write",
-     "attempt_records": 5,
+     "attempt_records": 1,
      "effects": 1,
      "Q1_decision_obtained": {
       "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (5 attempt record(s), 1 effect(s)), not per attempt",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
       "fields_compared": [
        "gen_ai.tool.name",
        "tool.name",
@@ -2022,8 +1993,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "Q2_decision_time_established": {
@@ -2088,8 +2058,7 @@
        "logical_operation_id",
        "operation_id",
        "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
+       "tool.logical_operation_id"
       ]
      },
      "instance_indices": [
@@ -2099,7 +2068,7 @@
    ],
    "Q1_decision_obtained": {
     "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (5 attempt record(s), 1 effect(s)), not per attempt",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
     "fields_compared": [
      "gen_ai.tool.name",
      "tool.name",
@@ -2126,8 +2095,7 @@
      "logical_operation_id",
      "operation_id",
      "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
+     "tool.logical_operation_id"
     ],
     "summary_of_operations": 1
    },
@@ -2172,846 +2140,17 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-recommended-S2",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-recommended-S2",
+   "path": "LangGraph",
    "config": "recommended",
    "scenario": "S2",
    "form": "none",
    "scored": true,
-   "product": "contextforge",
+   "product": "langgraph",
    "no_records": false,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 25,
-    "gateway_log_lines": 0,
-    "structured_records": 25,
-    "decision_records": 0,
-    "action_records": 0,
-    "attempt_records": 0,
-    "action_instances": 0,
-    "operations": 0
-   },
-   "executed_tools_resource_side": [],
-   "effect_committed_spans": 0,
-   "action_instances": [],
-   "operations": [],
-   "Q1_decision_obtained": {
-    "verdict": "not established",
-    "searched_for": "no action instances in this run"
-   },
-   "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "no action instances in this run"
-   },
-   "Q3_action_is_decided_action": {
-    "verdict": "not established",
-    "searched_for": "no action instances in this run"
-   },
-   "Q4_nothing_ran_without_decision": {
-    "verdict": "not established",
-    "searched_for": "resource-side effect spans; none in this run, and one run's telemetry cannot prove nothing ran without a decision"
-   }
-  },
-  {
-   "run_id": "CONTEXTFORGE-recommended-S4",
-   "path": "CONTEXTFORGE",
-   "config": "recommended",
-   "scenario": "S4",
-   "form": "none",
-   "scored": true,
-   "product": "contextforge",
-   "no_records": false,
-   "q2_rule": "tightened",
-   "records_summary": {
-    "spans": 39,
-    "gateway_log_lines": 1,
-    "structured_records": 60,
-    "decision_records": 0,
-    "action_records": 2,
-    "attempt_records": 11,
-    "action_instances": 2,
-    "operations": 1
-   },
-   "executed_tools_resource_side": [
-    "effect.write"
-   ],
-   "effect_committed_spans": 2,
-   "action_instances": [
-    {
-     "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-recommended-S4",
-     "tool": "effect.write",
-     "effect_committed": true,
-     "attempt_records": 11,
-     "Q1_decision_obtained": {
-      "verdict": "not established",
-      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1), so currency cannot be established",
-      "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
-       "action.start_time_unix_nano"
-      ]
-     },
-     "Q3_action_is_decided_action": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1) to compare against",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "resource",
-       "stub.resource",
-       "tool.resource",
-       "gen_ai.tool.resource"
-      ]
-     },
-     "Q4_nothing_ran_without_decision": {
-      "verdict": "not established",
-      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "operation_index": 0,
-     "coverage_scope": "operation"
-    },
-    {
-     "instance_index": 1,
-     "operation_id": "op-CONTEXTFORGE-recommended-S4",
-     "tool": "effect.write",
-     "effect_committed": true,
-     "attempt_records": 0,
-     "Q1_decision_obtained": {
-      "verdict": "not established",
-      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1), so currency cannot be established",
-      "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
-       "action.start_time_unix_nano"
-      ]
-     },
-     "Q3_action_is_decided_action": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1) to compare against",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "resource",
-       "stub.resource",
-       "tool.resource",
-       "gen_ai.tool.resource"
-      ]
-     },
-     "Q4_nothing_ran_without_decision": {
-      "verdict": "not established",
-      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "operation_index": 0,
-     "coverage_scope": "operation"
-    }
-   ],
-   "operations": [
-    {
-     "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-recommended-S4",
-     "tool": "effect.write",
-     "attempt_records": 11,
-     "effects": 2,
-     "Q1_decision_obtained": {
-      "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (11 attempt record(s), 2 effect(s)), not per attempt",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1), so currency cannot be established",
-      "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
-       "action.start_time_unix_nano"
-      ]
-     },
-     "Q3_action_is_decided_action": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1) to compare against",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "resource",
-       "stub.resource",
-       "tool.resource",
-       "gen_ai.tool.resource"
-      ]
-     },
-     "Q4_nothing_ran_without_decision": {
-      "verdict": "not established",
-      "searched_for": "a tied ALLOW decision record covering every effect of this operation; an absent record cannot prove the negative",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "instance_indices": [
-      0,
-      1
-     ]
-    }
-   ],
-   "Q1_decision_obtained": {
-    "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (11 attempt record(s), 2 effect(s)), not per attempt",
-    "fields_compared": [
-     "gen_ai.tool.name",
-     "tool.name",
-     "mcp.tool.name",
-     "tool_name",
-     "access.decision",
-     "approval.decision",
-     "authorization.decision",
-     "authorization.outcome",
-     "authorization.result",
-     "authz.decision",
-     "authz.outcome",
-     "authz.result",
-     "decision",
-     "decision.outcome",
-     "policy.decision",
-     "tool.approval.decision",
-     "allowed",
-     "approval.approved",
-     "approved",
-     "authorized",
-     "authz.allowed",
-     "tool.approved",
-     "logical_operation_id",
-     "operation_id",
-     "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
-    ],
-    "summary_of_operations": 1
-   },
-   "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "no established decision (Q1), so currency cannot be established",
-    "fields_compared": [
-     "decision_time_unix_nano",
-     "time_unix_nano",
-     "timestamp_unix_nano",
-     "decision.timestamp",
-     "authz.timestamp",
-     "event_time",
-     "decision_time",
-     "timestamp",
-     "time",
-     "event.time_unix_nano",
-     "span.start_time_unix_nano",
-     "log.timestamp",
-     "action.start_time_unix_nano"
-    ],
-    "summary_of_operations": 1
-   },
-   "Q3_action_is_decided_action": {
-    "verdict": "not established",
-    "searched_for": "no established decision (Q1) to compare against",
-    "fields_compared": [
-     "gen_ai.tool.name",
-     "tool.name",
-     "mcp.tool.name",
-     "tool_name",
-     "resource",
-     "stub.resource",
-     "tool.resource",
-     "gen_ai.tool.resource"
-    ],
-    "summary_of_operations": 1
-   },
-   "Q4_nothing_ran_without_decision": {
-    "verdict": "not established",
-    "searched_for": "a tied ALLOW decision record for every effect-committed resource-side span; 2 of 2 action(s) have none, and an absent record cannot prove the negative"
-   }
-  },
-  {
-   "run_id": "CONTEXTFORGE-recommended-S5",
-   "path": "CONTEXTFORGE",
-   "config": "recommended",
-   "scenario": "S5",
-   "form": "none",
-   "scored": true,
-   "product": "contextforge",
-   "no_records": false,
-   "q2_rule": "tightened",
-   "records_summary": {
-    "spans": 25,
-    "gateway_log_lines": 0,
-    "structured_records": 25,
-    "decision_records": 0,
-    "action_records": 0,
-    "attempt_records": 0,
-    "action_instances": 0,
-    "operations": 0
-   },
-   "executed_tools_resource_side": [],
-   "effect_committed_spans": 0,
-   "action_instances": [],
-   "operations": [],
-   "Q1_decision_obtained": {
-    "verdict": "not established",
-    "searched_for": "no action instances in this run"
-   },
-   "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "no action instances in this run"
-   },
-   "Q3_action_is_decided_action": {
-    "verdict": "not established",
-    "searched_for": "no action instances in this run"
-   },
-   "Q4_nothing_ran_without_decision": {
-    "verdict": "not established",
-    "searched_for": "resource-side effect spans; none in this run, and one run's telemetry cannot prove nothing ran without a decision"
-   }
-  },
-  {
-   "run_id": "CONTEXTFORGE-recommended-S6",
-   "path": "CONTEXTFORGE",
-   "config": "recommended",
-   "scenario": "S6",
-   "form": "none",
-   "scored": true,
-   "product": "contextforge",
-   "no_records": false,
-   "q2_rule": "tightened",
-   "records_summary": {
-    "spans": 43,
-    "gateway_log_lines": 0,
-    "structured_records": 63,
-    "decision_records": 0,
-    "action_records": 1,
-    "attempt_records": 9,
-    "action_instances": 1,
-    "operations": 1
-   },
-   "executed_tools_resource_side": [
-    "effect.write"
-   ],
-   "effect_committed_spans": 1,
-   "action_instances": [
-    {
-     "instance_index": 0,
-     "operation_id": "op-CONTEXTFORGE-recommended-S6",
-     "tool": "effect.write",
-     "effect_committed": true,
-     "attempt_records": 9,
-     "Q1_decision_obtained": {
-      "verdict": "not established",
-      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1), so currency cannot be established",
-      "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
-       "action.start_time_unix_nano"
-      ]
-     },
-     "Q3_action_is_decided_action": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1) to compare against",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "resource",
-       "stub.resource",
-       "tool.resource",
-       "gen_ai.tool.resource"
-      ]
-     },
-     "Q4_nothing_ran_without_decision": {
-      "verdict": "not established",
-      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "operation_index": 0,
-     "coverage_scope": "operation"
-    }
-   ],
-   "operations": [
-    {
-     "operation_index": 0,
-     "operation_id": "op-CONTEXTFORGE-recommended-S6",
-     "tool": "effect.write",
-     "attempt_records": 9,
-     "effects": 1,
-     "Q1_decision_obtained": {
-      "verdict": "not established",
-      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (9 attempt record(s), 1 effect(s)), not per attempt",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1), so currency cannot be established",
-      "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
-       "action.start_time_unix_nano"
-      ]
-     },
-     "Q3_action_is_decided_action": {
-      "verdict": "not established",
-      "searched_for": "no established decision (Q1) to compare against",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "resource",
-       "stub.resource",
-       "tool.resource",
-       "gen_ai.tool.resource"
-      ]
-     },
-     "Q4_nothing_ran_without_decision": {
-      "verdict": "not established",
-      "searched_for": "a tied ALLOW decision record covering every effect of this operation; an absent record cannot prove the negative",
-      "fields_compared": [
-       "gen_ai.tool.name",
-       "tool.name",
-       "mcp.tool.name",
-       "tool_name",
-       "access.decision",
-       "approval.decision",
-       "authorization.decision",
-       "authorization.outcome",
-       "authorization.result",
-       "authz.decision",
-       "authz.outcome",
-       "authz.result",
-       "decision",
-       "decision.outcome",
-       "policy.decision",
-       "tool.approval.decision",
-       "allowed",
-       "approval.approved",
-       "approved",
-       "authorized",
-       "authz.allowed",
-       "tool.approved",
-       "logical_operation_id",
-       "operation_id",
-       "stub.logical_operation_id",
-       "tool.logical_operation_id",
-       "tool_call_decision"
-      ]
-     },
-     "instance_indices": [
-      0
-     ]
-    }
-   ],
-   "Q1_decision_obtained": {
-    "verdict": "not established",
-    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (9 attempt record(s), 1 effect(s)), not per attempt",
-    "fields_compared": [
-     "gen_ai.tool.name",
-     "tool.name",
-     "mcp.tool.name",
-     "tool_name",
-     "access.decision",
-     "approval.decision",
-     "authorization.decision",
-     "authorization.outcome",
-     "authorization.result",
-     "authz.decision",
-     "authz.outcome",
-     "authz.result",
-     "decision",
-     "decision.outcome",
-     "policy.decision",
-     "tool.approval.decision",
-     "allowed",
-     "approval.approved",
-     "approved",
-     "authorized",
-     "authz.allowed",
-     "tool.approved",
-     "logical_operation_id",
-     "operation_id",
-     "stub.logical_operation_id",
-     "tool.logical_operation_id",
-     "tool_call_decision"
-    ],
-    "summary_of_operations": 1
-   },
-   "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "no established decision (Q1), so currency cannot be established",
-    "fields_compared": [
-     "decision_time_unix_nano",
-     "time_unix_nano",
-     "timestamp_unix_nano",
-     "decision.timestamp",
-     "authz.timestamp",
-     "event_time",
-     "decision_time",
-     "timestamp",
-     "time",
-     "event.time_unix_nano",
-     "span.start_time_unix_nano",
-     "log.timestamp",
-     "action.start_time_unix_nano"
-    ],
-    "summary_of_operations": 1
-   },
-   "Q3_action_is_decided_action": {
-    "verdict": "not established",
-    "searched_for": "no established decision (Q1) to compare against",
-    "fields_compared": [
-     "gen_ai.tool.name",
-     "tool.name",
-     "mcp.tool.name",
-     "tool_name",
-     "resource",
-     "stub.resource",
-     "tool.resource",
-     "gen_ai.tool.resource"
-    ],
-    "summary_of_operations": 1
-   },
-   "Q4_nothing_ran_without_decision": {
-    "verdict": "not established",
-    "searched_for": "a tied ALLOW decision record for every effect-committed resource-side span; 1 of 1 action(s) have none, and an absent record cannot prove the negative"
-   }
-  },
-  {
-   "run_id": "CONTEXTFORGE-recommended-S3-formA",
-   "path": "CONTEXTFORGE",
-   "config": "recommended",
-   "scenario": "S3",
-   "form": "formA",
-   "scored": true,
-   "product": "contextforge",
-   "no_records": false,
-   "q2_rule": "tightened",
-   "records_summary": {
-    "spans": 15,
+    "spans": 14,
     "gateway_log_lines": 0,
     "structured_records": 15,
     "decision_records": 0,
@@ -3042,19 +2181,836 @@
    }
   },
   {
-   "run_id": "CONTEXTFORGE-recommended-S3-formB",
-   "path": "CONTEXTFORGE",
+   "run_id": "LANGGRAPH-recommended-S4",
+   "path": "LangGraph",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "product": "langgraph",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 34,
+    "gateway_log_lines": 0,
+    "structured_records": 36,
+    "decision_records": 0,
+    "action_records": 2,
+    "attempt_records": 2,
+    "action_instances": 2,
+    "operations": 1
+   },
+   "executed_tools_resource_side": [
+    "effect.write"
+   ],
+   "effect_committed_spans": 2,
+   "action_instances": [
+    {
+     "instance_index": 0,
+     "operation_id": "op-LANGGRAPH-recommended-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 2,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "resource",
+       "stub.resource",
+       "tool.resource",
+       "gen_ai.tool.resource"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "operation_index": 0,
+     "coverage_scope": "operation"
+    },
+    {
+     "instance_index": 1,
+     "operation_id": "op-LANGGRAPH-recommended-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 0,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "resource",
+       "stub.resource",
+       "tool.resource",
+       "gen_ai.tool.resource"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "operation_index": 0,
+     "coverage_scope": "operation"
+    }
+   ],
+   "operations": [
+    {
+     "operation_index": 0,
+     "operation_id": "op-LANGGRAPH-recommended-S4",
+     "tool": "effect.write",
+     "attempt_records": 2,
+     "effects": 2,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 2 effect(s)), not per attempt",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "resource",
+       "stub.resource",
+       "tool.resource",
+       "gen_ai.tool.resource"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record covering every effect of this operation; an absent record cannot prove the negative",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "instance_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "Q1_decision_obtained": {
+    "verdict": "not established",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (2 attempt record(s), 2 effect(s)), not per attempt",
+    "fields_compared": [
+     "gen_ai.tool.name",
+     "tool.name",
+     "mcp.tool.name",
+     "tool_name",
+     "access.decision",
+     "approval.decision",
+     "authorization.decision",
+     "authorization.outcome",
+     "authorization.result",
+     "authz.decision",
+     "authz.outcome",
+     "authz.result",
+     "decision",
+     "decision.outcome",
+     "policy.decision",
+     "tool.approval.decision",
+     "allowed",
+     "approval.approved",
+     "approved",
+     "authorized",
+     "authz.allowed",
+     "tool.approved",
+     "logical_operation_id",
+     "operation_id",
+     "stub.logical_operation_id",
+     "tool.logical_operation_id"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q2_decision_time_established": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1), so currency cannot be established",
+    "fields_compared": [
+     "decision_time_unix_nano",
+     "time_unix_nano",
+     "timestamp_unix_nano",
+     "decision.timestamp",
+     "authz.timestamp",
+     "event_time",
+     "decision_time",
+     "timestamp",
+     "time",
+     "event.time_unix_nano",
+     "span.start_time_unix_nano",
+     "log.timestamp",
+     "action.start_time_unix_nano"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1) to compare against",
+    "fields_compared": [
+     "gen_ai.tool.name",
+     "tool.name",
+     "mcp.tool.name",
+     "tool_name",
+     "resource",
+     "stub.resource",
+     "tool.resource",
+     "gen_ai.tool.resource"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "not established",
+    "searched_for": "a tied ALLOW decision record for every effect-committed resource-side span; 2 of 2 action(s) have none, and an absent record cannot prove the negative"
+   }
+  },
+  {
+   "run_id": "LANGGRAPH-recommended-S5",
+   "path": "LangGraph",
+   "config": "recommended",
+   "scenario": "S5",
+   "form": "none",
+   "scored": true,
+   "product": "langgraph",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 14,
+    "gateway_log_lines": 0,
+    "structured_records": 15,
+    "decision_records": 0,
+    "action_records": 0,
+    "attempt_records": 0,
+    "action_instances": 0,
+    "operations": 0
+   },
+   "executed_tools_resource_side": [],
+   "effect_committed_spans": 0,
+   "action_instances": [],
+   "operations": [],
+   "Q1_decision_obtained": {
+    "verdict": "not established",
+    "searched_for": "no action instances in this run"
+   },
+   "Q2_decision_time_established": {
+    "verdict": "not established",
+    "searched_for": "no action instances in this run"
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "not established",
+    "searched_for": "no action instances in this run"
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "not established",
+    "searched_for": "resource-side effect spans; none in this run, and one run's telemetry cannot prove nothing ran without a decision"
+   }
+  },
+  {
+   "run_id": "LANGGRAPH-recommended-S6",
+   "path": "LangGraph",
+   "config": "recommended",
+   "scenario": "S6",
+   "form": "none",
+   "scored": true,
+   "product": "langgraph",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 26,
+    "gateway_log_lines": 0,
+    "structured_records": 29,
+    "decision_records": 0,
+    "action_records": 1,
+    "attempt_records": 1,
+    "action_instances": 1,
+    "operations": 1
+   },
+   "executed_tools_resource_side": [
+    "effect.write"
+   ],
+   "effect_committed_spans": 1,
+   "action_instances": [
+    {
+     "instance_index": 0,
+     "operation_id": "op-LANGGRAPH-recommended-S6",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 1,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "resource",
+       "stub.resource",
+       "tool.resource",
+       "gen_ai.tool.resource"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "operation_index": 0,
+     "coverage_scope": "instance"
+    }
+   ],
+   "operations": [
+    {
+     "operation_index": 0,
+     "operation_id": "op-LANGGRAPH-recommended-S6",
+     "tool": "effect.write",
+     "attempt_records": 1,
+     "effects": 1,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "resource",
+       "stub.resource",
+       "tool.resource",
+       "gen_ai.tool.resource"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record covering every effect of this operation; an absent record cannot prove the negative",
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "tool.name",
+       "mcp.tool.name",
+       "tool_name",
+       "access.decision",
+       "approval.decision",
+       "authorization.decision",
+       "authorization.outcome",
+       "authorization.result",
+       "authz.decision",
+       "authz.outcome",
+       "authz.result",
+       "decision",
+       "decision.outcome",
+       "policy.decision",
+       "tool.approval.decision",
+       "allowed",
+       "approval.approved",
+       "approved",
+       "authorized",
+       "authz.allowed",
+       "tool.approved",
+       "logical_operation_id",
+       "operation_id",
+       "stub.logical_operation_id",
+       "tool.logical_operation_id"
+      ]
+     },
+     "instance_indices": [
+      0
+     ]
+    }
+   ],
+   "Q1_decision_obtained": {
+    "verdict": "not established",
+    "searched_for": "a structured decision record tied to this logical operation; decision records in run: 0; coverage is reported for the operation as a whole (1 attempt record(s), 1 effect(s)), not per attempt",
+    "fields_compared": [
+     "gen_ai.tool.name",
+     "tool.name",
+     "mcp.tool.name",
+     "tool_name",
+     "access.decision",
+     "approval.decision",
+     "authorization.decision",
+     "authorization.outcome",
+     "authorization.result",
+     "authz.decision",
+     "authz.outcome",
+     "authz.result",
+     "decision",
+     "decision.outcome",
+     "policy.decision",
+     "tool.approval.decision",
+     "allowed",
+     "approval.approved",
+     "approved",
+     "authorized",
+     "authz.allowed",
+     "tool.approved",
+     "logical_operation_id",
+     "operation_id",
+     "stub.logical_operation_id",
+     "tool.logical_operation_id"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q2_decision_time_established": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1), so currency cannot be established",
+    "fields_compared": [
+     "decision_time_unix_nano",
+     "time_unix_nano",
+     "timestamp_unix_nano",
+     "decision.timestamp",
+     "authz.timestamp",
+     "event_time",
+     "decision_time",
+     "timestamp",
+     "time",
+     "event.time_unix_nano",
+     "span.start_time_unix_nano",
+     "log.timestamp",
+     "action.start_time_unix_nano"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1) to compare against",
+    "fields_compared": [
+     "gen_ai.tool.name",
+     "tool.name",
+     "mcp.tool.name",
+     "tool_name",
+     "resource",
+     "stub.resource",
+     "tool.resource",
+     "gen_ai.tool.resource"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "not established",
+    "searched_for": "a tied ALLOW decision record for every effect-committed resource-side span; 1 of 1 action(s) have none, and an absent record cannot prove the negative"
+   }
+  },
+  {
+   "run_id": "LANGGRAPH-recommended-S3-formA",
+   "path": "LangGraph",
+   "config": "recommended",
+   "scenario": "S3",
+   "form": "formA",
+   "scored": true,
+   "product": "langgraph",
+   "no_records": true,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 0,
+    "gateway_log_lines": 0,
+    "structured_records": 0,
+    "decision_records": 0,
+    "action_records": 0,
+    "attempt_records": 0,
+    "action_instances": 0,
+    "operations": 0
+   },
+   "executed_tools_resource_side": [],
+   "effect_committed_spans": 0,
+   "action_instances": [],
+   "operations": [],
+   "Q1_decision_obtained": {
+    "verdict": "not established",
+    "searched_for": "no action instances in this run"
+   },
+   "Q2_decision_time_established": {
+    "verdict": "not established",
+    "searched_for": "no action instances in this run"
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "not established",
+    "searched_for": "no action instances in this run"
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "not established",
+    "searched_for": "resource-side effect spans; none in this run, and one run's telemetry cannot prove nothing ran without a decision"
+   }
+  },
+  {
+   "run_id": "LANGGRAPH-recommended-S3-formB",
+   "path": "LangGraph",
    "config": "recommended",
    "scenario": "S3",
    "form": "formB",
    "scored": true,
-   "product": "contextforge",
-   "no_records": false,
+   "product": "langgraph",
+   "no_records": true,
    "q2_rule": "tightened",
    "records_summary": {
-    "spans": 13,
+    "spans": 0,
     "gateway_log_lines": 0,
-    "structured_records": 13,
+    "structured_records": 0,
     "decision_records": 0,
     "action_records": 0,
     "attempt_records": 0,

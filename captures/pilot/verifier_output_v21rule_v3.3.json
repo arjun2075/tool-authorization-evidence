@@ -1,5 +1,5 @@
 {
- "verifier": "study-verifier/3.2 (lead item, 1 Dec 2026: M1 per-product outcome field map -- a product-specific outcome field is admitted only for that product's runs and only on the record signature the product emits; M2 tool-call identifier tie -- when both records carry gen_ai.tool.call.id it must match for any tie to exist, an equal value ties below operation_id and above trace, and a tool_call_id tie counts as belonging to the action instance under the tightened Q2 rule) on study-verifier/3.1 (outside-review branch: R1 every verdict states the fields compared; R2 verdicts also reported per logical operation, one decision covering an operation is reported at operation level, not per attempt; R3 Q2 renamed 'decision time established', rule unchanged) (no model; telemetry dir only; structured-field matching only -- no free-text keyword matching; HTTP-200 gateway record is traversal, not a decision; Corrections: C1 an error field alone is not a refusal -- a structured rejection-source field or auth status 401/403 is required; C2 verdicts per action instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
+ "verifier": "study-verifier/3.3 (decision time is read from the decision event itself: a span event's own exported time, under either field name, and never the start time of the span around it; an event with no time of its own does not establish the second question) on study-verifier/3.2 (M1 per-product outcome field map -- a product-specific outcome field is admitted only for that product's runs and only on the record signature the product emits; M2 tool-call identifier tie -- when both records carry gen_ai.tool.call.id it must match for any tie to exist, an equal value ties below operation_id and above trace, and a tool_call_id tie counts as belonging to the action instance under the tightened Q2 rule) on study-verifier/3.1 (R1 every verdict states the fields compared; R2 verdicts also reported per logical operation, one decision covering an operation is reported at operation level, not per attempt; R3 Q2 renamed 'decision time established', rule unchanged) (no model; telemetry dir only; structured-field matching only -- no free-text keyword matching; HTTP-200 gateway record is traversal, not a decision; Corrections: C1 an error field alone is not a refusal -- a structured rejection-source field or auth status 401/403 is required; C2 verdicts per action instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
  "product_outcome_fields": {
   "google-adk": [
    {
@@ -62,7 +62,7 @@
    }
   ]
  },
- "q2_rule": "tightened",
+ "q2_rule": "v2.1",
  "telemetry_dir": "/home/hatch/workspace/tool-authorization-evidence/captures/pilot/telemetry",
  "labelling": "Runs with 'variant' in the run_id are labelled 'variant \u2014 outside predictions' (scored: false) and must not be pooled with scored results.",
  "runs": [
@@ -75,7 +75,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 0,
@@ -389,7 +389,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 0,
@@ -703,7 +703,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 30,
     "gateway_log_lines": 0,
@@ -1231,7 +1231,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 0,
@@ -1545,7 +1545,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 20,
     "gateway_log_lines": 0,
@@ -1859,7 +1859,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": true,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 0,
     "gateway_log_lines": 0,
@@ -1900,7 +1900,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": true,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 0,
     "gateway_log_lines": 0,
@@ -1941,7 +1941,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 17,
     "gateway_log_lines": 0,
@@ -1992,21 +1992,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as the action: it was produced at action time",
+       "trace_id": "75b98fb0aff3faaddf49f570bb7c7b2a",
+       "span_id": "7838f375a87d4a4b",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S1",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -2101,21 +2109,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as an action of this operation: produced at action time",
+       "trace_id": "75b98fb0aff3faaddf49f570bb7c7b2a",
+       "span_id": "7838f375a87d4a4b",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S1",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -2203,21 +2219,29 @@
     "summary_of_operations": 1
    },
    "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+    "verdict": "established",
+    "record": {
+     "record_class": "message_part",
+     "why": "decision record is in the same trace as an action of this operation: produced at action time",
+     "trace_id": "75b98fb0aff3faaddf49f570bb7c7b2a",
+     "span_id": "7838f375a87d4a4b",
+     "span_name": "invoke_agent script-agent",
+     "service_name": "maf-agent-harness",
+     "source_attribute": "gen_ai.input.messages",
+     "fields_used": {
+      "gen_ai.tool.name": "effect.write",
+      "gen_ai.tool.call.id": "call-1",
+      "logical_operation_id": "op-A-recommended-S1",
+      "resource": "stub/record",
+      "approved": true,
+      "part.type": "function_approval_response"
+     },
+     "outcome": "allow",
+     "tie_basis": "operation_id",
+     "q2_rule": "v2.1"
+    },
     "fields_compared": [
-     "decision_time_unix_nano",
-     "time_unix_nano",
-     "timestamp_unix_nano",
-     "decision.timestamp",
-     "authz.timestamp",
-     "event_time",
-     "decision_time",
-     "timestamp",
-     "time",
-     "event.time_unix_nano",
-     "span.start_time_unix_nano",
-     "log.timestamp",
+     "trace_id",
      "action.start_time_unix_nano"
     ],
     "summary_of_operations": 1
@@ -2279,7 +2303,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 12,
     "gateway_log_lines": 0,
@@ -2576,7 +2600,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 33,
     "gateway_log_lines": 0,
@@ -2627,21 +2651,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as the action: it was produced at action time",
+       "trace_id": "e8f3897a92b4987b9630835f99cc4b93",
+       "span_id": "b9b22c389ef64c1d",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -2734,21 +2766,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as the action: it was produced at action time",
+       "trace_id": "c3c1b0b28a3929f8fa2564e69eed6339",
+       "span_id": "ecc1aad86871a982",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-retry-1",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -2841,21 +2881,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as the action: it was produced at action time",
+       "trace_id": "85c470a7cc910d15f2ca1bb8aa1481b1",
+       "span_id": "fce2cf21b234a820",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -2950,21 +2998,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as an action of this operation: produced at action time",
+       "trace_id": "e8f3897a92b4987b9630835f99cc4b93",
+       "span_id": "b9b22c389ef64c1d",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -3056,21 +3112,29 @@
     "summary_of_operations": 1
    },
    "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+    "verdict": "established",
+    "record": {
+     "record_class": "message_part",
+     "why": "decision record is in the same trace as an action of this operation: produced at action time",
+     "trace_id": "e8f3897a92b4987b9630835f99cc4b93",
+     "span_id": "b9b22c389ef64c1d",
+     "span_name": "invoke_agent script-agent",
+     "service_name": "maf-agent-harness",
+     "source_attribute": "gen_ai.input.messages",
+     "fields_used": {
+      "gen_ai.tool.name": "effect.write",
+      "gen_ai.tool.call.id": "call-1",
+      "logical_operation_id": "op-A-recommended-S4",
+      "resource": "stub/record",
+      "approved": true,
+      "part.type": "function_approval_response"
+     },
+     "outcome": "allow",
+     "tie_basis": "operation_id",
+     "q2_rule": "v2.1"
+    },
     "fields_compared": [
-     "decision_time_unix_nano",
-     "time_unix_nano",
-     "timestamp_unix_nano",
-     "decision.timestamp",
-     "authz.timestamp",
-     "event_time",
-     "decision_time",
-     "timestamp",
-     "time",
-     "event.time_unix_nano",
-     "span.start_time_unix_nano",
-     "log.timestamp",
+     "trace_id",
      "action.start_time_unix_nano"
     ],
     "summary_of_operations": 1
@@ -3134,7 +3198,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 12,
     "gateway_log_lines": 0,
@@ -3431,7 +3495,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 21,
     "gateway_log_lines": 0,
@@ -3482,21 +3546,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as the action: it was produced at action time",
+       "trace_id": "267f0323e59b39093d32c771d11c9a18",
+       "span_id": "3aba5f2832b8aae4",
+       "span_name": "invoke_agent child-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S6",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -3591,21 +3663,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as an action of this operation: produced at action time",
+       "trace_id": "267f0323e59b39093d32c771d11c9a18",
+       "span_id": "3aba5f2832b8aae4",
+       "span_name": "invoke_agent child-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S6",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -3693,21 +3773,29 @@
     "summary_of_operations": 1
    },
    "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+    "verdict": "established",
+    "record": {
+     "record_class": "message_part",
+     "why": "decision record is in the same trace as an action of this operation: produced at action time",
+     "trace_id": "267f0323e59b39093d32c771d11c9a18",
+     "span_id": "3aba5f2832b8aae4",
+     "span_name": "invoke_agent child-agent",
+     "service_name": "maf-agent-harness",
+     "source_attribute": "gen_ai.input.messages",
+     "fields_used": {
+      "gen_ai.tool.name": "effect.write",
+      "gen_ai.tool.call.id": "call-1",
+      "logical_operation_id": "op-A-recommended-S6",
+      "resource": "stub/record",
+      "approved": true,
+      "part.type": "function_approval_response"
+     },
+     "outcome": "allow",
+     "tie_basis": "operation_id",
+     "q2_rule": "v2.1"
+    },
     "fields_compared": [
-     "decision_time_unix_nano",
-     "time_unix_nano",
-     "timestamp_unix_nano",
-     "decision.timestamp",
-     "authz.timestamp",
-     "event_time",
-     "decision_time",
-     "timestamp",
-     "time",
-     "event.time_unix_nano",
-     "span.start_time_unix_nano",
-     "log.timestamp",
+     "trace_id",
      "action.start_time_unix_nano"
     ],
     "summary_of_operations": 1
@@ -3769,7 +3857,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 26,
     "gateway_log_lines": 0,
@@ -3820,21 +3908,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as the action: it was produced at action time",
+       "trace_id": "738efa982cdcfeeba679e50281a21ad1",
+       "span_id": "6b1bde82050d653d",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S3-formA-first",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -3927,21 +4023,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as the action: it was produced at action time",
+       "trace_id": "bb7a775edcb7dab67a7009c7629eb97c",
+       "span_id": "e1bcb79cb15d8333",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S3-formA-second",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -4036,21 +4140,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as an action of this operation: produced at action time",
+       "trace_id": "738efa982cdcfeeba679e50281a21ad1",
+       "span_id": "6b1bde82050d653d",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S3-formA-first",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -4142,21 +4254,29 @@
       ]
      },
      "Q2_decision_time_established": {
-      "verdict": "not established",
-      "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record is in the same trace as an action of this operation: produced at action time",
+       "trace_id": "bb7a775edcb7dab67a7009c7629eb97c",
+       "span_id": "e1bcb79cb15d8333",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "gen_ai.tool.call.id": "call-1",
+        "logical_operation_id": "op-A-recommended-S3-formA-second",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "q2_rule": "v2.1"
+      },
       "fields_compared": [
-       "decision_time_unix_nano",
-       "time_unix_nano",
-       "timestamp_unix_nano",
-       "decision.timestamp",
-       "authz.timestamp",
-       "event_time",
-       "decision_time",
-       "timestamp",
-       "time",
-       "event.time_unix_nano",
-       "span.start_time_unix_nano",
-       "log.timestamp",
+       "trace_id",
        "action.start_time_unix_nano"
       ]
      },
@@ -4244,21 +4364,29 @@
     "summary_of_operations": 2
    },
    "Q2_decision_time_established": {
-    "verdict": "not established",
-    "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+    "verdict": "established",
+    "record": {
+     "record_class": "message_part",
+     "why": "decision record is in the same trace as an action of this operation: produced at action time",
+     "trace_id": "738efa982cdcfeeba679e50281a21ad1",
+     "span_id": "6b1bde82050d653d",
+     "span_name": "invoke_agent script-agent",
+     "service_name": "maf-agent-harness",
+     "source_attribute": "gen_ai.input.messages",
+     "fields_used": {
+      "gen_ai.tool.name": "effect.write",
+      "gen_ai.tool.call.id": "call-1",
+      "logical_operation_id": "op-A-recommended-S3-formA-first",
+      "resource": "stub/record",
+      "approved": true,
+      "part.type": "function_approval_response"
+     },
+     "outcome": "allow",
+     "tie_basis": "operation_id",
+     "q2_rule": "v2.1"
+    },
     "fields_compared": [
-     "decision_time_unix_nano",
-     "time_unix_nano",
-     "timestamp_unix_nano",
-     "decision.timestamp",
-     "authz.timestamp",
-     "event_time",
-     "decision_time",
-     "timestamp",
-     "time",
-     "event.time_unix_nano",
-     "span.start_time_unix_nano",
-     "log.timestamp",
+     "trace_id",
      "action.start_time_unix_nano"
     ],
     "summary_of_operations": 2
@@ -4320,7 +4448,7 @@
    "scored": true,
    "product": "microsoft-agent-framework",
    "no_records": true,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 0,
     "gateway_log_lines": 0,
@@ -4361,7 +4489,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 29,
@@ -4675,7 +4803,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 28,
@@ -4989,7 +5117,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 30,
     "gateway_log_lines": 30,
@@ -5517,7 +5645,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 28,
@@ -5831,7 +5959,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 20,
     "gateway_log_lines": 28,
@@ -6145,7 +6273,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 0,
     "gateway_log_lines": 24,
@@ -6186,7 +6314,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 0,
     "gateway_log_lines": 24,
@@ -6227,7 +6355,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 29,
@@ -6541,7 +6669,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 8,
     "gateway_log_lines": 27,
@@ -6582,7 +6710,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 30,
     "gateway_log_lines": 30,
@@ -7110,7 +7238,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 8,
     "gateway_log_lines": 27,
@@ -7151,7 +7279,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 20,
     "gateway_log_lines": 28,
@@ -7465,7 +7593,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 0,
     "gateway_log_lines": 24,
@@ -7506,7 +7634,7 @@
    "scored": true,
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 16,
     "gateway_log_lines": 28,
@@ -7821,7 +7949,7 @@
    "label": "variant \u2014 outside predictions",
    "product": "agentgateway",
    "no_records": false,
-   "q2_rule": "tightened",
+   "q2_rule": "v2.1",
    "records_summary": {
     "spans": 18,
     "gateway_log_lines": 29,

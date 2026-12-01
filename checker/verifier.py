@@ -154,7 +154,7 @@ a run produced no records at all.
 Labelling (pilot-study prep decision): B-recommended-S2-variant-guardrail is a
 variant, outside the predictions: "scored": false + label, never pooled.
 
-VERSION 3.2 (lead item, 1 Dec 2026) -- two changes, both field-exact:
+VERSION 3.2 (1 Dec 2026) -- two changes, both field-exact:
   M1. PER-PRODUCT OUTCOME FIELD MAP (PRODUCT_OUTCOME_FIELDS below). A
       product-specific outcome field is admitted ONLY for runs of that
       product, and only on the record signature the product actually emits
@@ -175,6 +175,13 @@ VERSION 3.2 (lead item, 1 Dec 2026) -- two changes, both field-exact:
       action instance's own attempt (execute_tool) records -- counts as
       "belongs to this action instance", alongside the operation-id tie
       and the gateway's per-request record.
+
+VERSION 3.3 (1 Dec 2026) -- one change from 3.2:
+  T1. DECISION-EVENT TIME. For a decision record that is a span event,
+      the decision time is the event's own exported time, read under
+      either field name (time_unix_nano or timestamp), and never the
+      start time of the span around the event. An event that carries
+      no time of its own does not establish the second question.
 """
 import json
 import os
@@ -1364,15 +1371,18 @@ def main():
     else:
         for rid in sorted(runs):
             results.append(evaluate(rid, runs[rid], meta_for(rid, None), q2_rule))
-    doc = {"verifier": "study-verifier/3.2 (lead item, 1 Dec 2026: M1 per-product outcome "
+    doc = {"verifier": "study-verifier/3.3 (decision time is read from the decision "
+                       "event itself: a span event's own exported time, under either "
+                       "field name, and never the start time of the span around it; an "
+                       "event with no time of its own does not establish the second "
+                       "question) on study-verifier/3.2 (M1 per-product outcome "
                        "field map -- a product-specific outcome field is admitted only "
                        "for that product's runs and only on the record signature the "
                        "product emits; M2 tool-call identifier tie -- when both records "
                        "carry gen_ai.tool.call.id it must match for any tie to exist, "
                        "an equal value ties below operation_id and above trace, and a "
                        "tool_call_id tie counts as belonging to the action instance "
-                       "under the tightened Q2 rule) on study-verifier/3.1 (outside-review "
-                       "branch: R1 every verdict states "
+                       "under the tightened Q2 rule) on study-verifier/3.1 (R1 every verdict states "
                        "the fields compared; R2 verdicts also reported per logical "
                        "operation, one decision covering an operation is reported at "
                        "operation level, not per attempt; R3 Q2 renamed 'decision time "

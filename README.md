@@ -87,6 +87,10 @@ in the captures and manifests is as recorded, and the checker's outputs
 were regenerated with the released checker and are unchanged in every
 verdict (see `REPRODUCE.md`). The checker's version string, which
 appears in stored outputs, names the working branch it was revised on.
+The labels of the earlier checker versions carry working names too.
+Version 3.3 supersedes 3.2 because 3.2 took a decision event's time
+from the span around it; version 3.3 reads the time from the event
+itself, and its version string is in plain terms.
 
 ## What is not here
 

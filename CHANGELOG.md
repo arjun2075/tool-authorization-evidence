@@ -5,7 +5,61 @@ release dates. No verdict, count, hash or recorded value has changed
 in any release after the one that first published it. Release v1.2.0
 is the one exception, and it is stated in its section: it adds
 rescored checker outputs beside the earlier ones, which are
-themselves unchanged.
+themselves unchanged. Release v1.2.1 replaces those rescored outputs
+with regenerated ones under the corrected checker's own version
+string; every verdict is unchanged, as its section states.
+
+## v1.2.1 — 1 December 2026
+
+The corrected checker gets its own version number, and the Strands
+positive-control captures gain a build record.
+
+### Checker version 3.3
+
+The decision-event time correction of release v1.2.0 was released
+under the 3.2 version string, which is written into the stored
+outputs it produced. The corrected checker is now version 3.3, with
+a version string in plain terms: it states that decision time is
+read from the decision event itself — a span event's own exported
+time, under either field name, and never the start time of the span
+around it — and that an event with no time of its own does not
+establish the second question. Version 3.3 supersedes 3.2 because
+3.2 took an event's time from the span around it. No checking rule
+changed in this release: the 3.3 checker is the corrected checker of
+v1.2.0 under its own string.
+
+### Regenerated outputs
+
+Every capture set that carried a rescored output was regenerated
+with the 3.3 checker. The new outputs (`*_v3.3.json`) sit beside the
+earlier ones, and the `*_v3.2_rescored.json` files of release v1.2.0
+are removed: the 3.3 outputs supersede them. The 3.3 outputs are
+identical to the outputs they replace in every verdict, at run,
+operation and instance level; only the version string written into
+them differs. `checker/verifier_v3_2.py` and every stored 3.2, 3.1
+and 3.0 output are unchanged, byte for byte. `verify_reproduction.py`
+covers the 3.3 outputs as it covered the rescored ones: 54 stored
+outputs in all, each reproduced by its own checker. The checker's
+suite still passes 72 of 72 checks.
+
+### Strands build record
+
+The Strands positive-control capture set was released without a run
+manifest, and no build was recorded with its captures. A manifest
+(`captures/strands-positive-control/run_manifest.json`) now states
+the build from the study's working records: the capture ran on
+commit `50e867fbf6b188e6dd360f417619927ec90f1ecf` of
+strands-agents/harness-sdk — upstream main
+`19be7a25cc4e990ada8f309fe0130c0df094c297` plus the patch proposed
+in pull request #6642, so the pull request's change was applied;
+the capture verified the patched code was the code it imported.
+The manifest says the facts come from the working records; nothing
+in the captures was changed.
+
+### Citation
+
+`CITATION.cff` names this version, and its abstract now gives the
+stored-output count as it stands: 54.
 
 ## v1.2.0 — 1 December 2026
 
