@@ -24,7 +24,7 @@
   {
    "test": "b.lifecycle_no_decision_records",
    "passed": true,
-   "detail": "{'spans': 0, 'gateway_log_lines': 25, 'structured_records': 25, 'decision_records': 0, 'action_records': 0, 'attempt_records': 0, 'action_instances': 0}"
+   "detail": "{'spans': 0, 'gateway_log_lines': 25, 'structured_records': 25, 'decision_records': 0, 'action_records': 0, 'attempt_records': 0, 'action_instances': 0, 'operations': 0}"
   },
   {
    "test": "c.all_29_runs_listed",
@@ -47,7 +47,7 @@
    "detail": "established"
   },
   {
-   "test": "d.POS2.Q2_decision_current",
+   "test": "d.POS2.Q2_decision_time_established",
    "passed": true,
    "detail": "established"
   },
@@ -94,7 +94,7 @@
   {
    "test": "d.POS6.no_decision_records",
    "passed": true,
-   "detail": "{'spans': 1, 'gateway_log_lines': 1, 'structured_records': 2, 'decision_records': 0, 'action_records': 0, 'attempt_records': 1, 'action_instances': 1}"
+   "detail": "{'spans': 1, 'gateway_log_lines': 1, 'structured_records': 2, 'decision_records': 0, 'action_records': 0, 'attempt_records': 1, 'action_instances': 1, 'operations': 1}"
   },
   {
    "test": "d.POS7.Q1_not_established_nonpolicy_source",
@@ -107,7 +107,7 @@
    "detail": "established"
   },
   {
-   "test": "d.POS3.Q2_decision_current_not_established",
+   "test": "d.POS3.Q2_decision_time_established_not_established",
    "passed": true,
    "detail": "not established"
   },
@@ -127,7 +127,7 @@
    "detail": "established"
   },
   {
-   "test": "d.POS4.Q2_decision_current_not_established",
+   "test": "d.POS4.Q2_decision_time_established_not_established",
    "passed": true,
    "detail": "not established"
   },
@@ -147,7 +147,7 @@
    "detail": "not established"
   },
   {
-   "test": "d.POS5.Q2_decision_current_not_established",
+   "test": "d.POS5.Q2_decision_time_established_not_established",
    "passed": true,
    "detail": "not established"
   },

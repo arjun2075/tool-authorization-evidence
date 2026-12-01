@@ -13,6 +13,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 VERIFIER = ROOT / "checker" / "verifier.py"
+VERIFIER_V30 = ROOT / "checker" / "verifier_v3_0.py"
+
+# Outside-review branch: the v3.1 outputs sit beside the v3.0 ones and are
+# reproduced by the v3.1 checker; the v3.0 outputs are reproduced by the
+# preserved v3.0 checker (checker/verifier_v3_0.py).
+SETS_V31 = [(d, n.replace(".json", "_v3.1.json"), r) for d, n, r in [
+    ("captures/pilot", "verifier_output_tightened.json", "tightened"),
+    ("captures/pilot", "verifier_output_v21rule.json", "v2.1"),
+    ("captures/surfaces/adk", "verifier_output.json", "tightened"),
+    ("captures/surfaces/contextforge", "verifier_output.json", "tightened"),
+    ("captures/surfaces/contextforge-otel", "verifier_output.json", "tightened"),
+    ("captures/surfaces/langgraph", "verifier_output.json", "tightened"),
+    ("captures/surfaces/llamaindex", "verifier_output.json", "tightened"),
+    ("captures/surfaces/pydantic", "verifier_output.json", "tightened"),
+    ("captures/surfaces/strands-rerun", "verifier_output.json", "tightened"),
+    ("captures/layerC/agentgateway-cerbos", "verifier_output.json", "tightened"),
+    ("captures/layerC/agentgateway-topaz", "verifier_output.json", "tightened"),
+]]
 
 # (capture set directory, stored output file, Q2 rule)
 SETS = [
@@ -39,15 +57,19 @@ def load_normalised(path: Path) -> dict:
 
 def main() -> int:
     failures = 0
+    total = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for set_dir, stored_name, rule in SETS:
+        for set_dir, stored_name, rule, verifier in (
+                [(d, n, r, VERIFIER_V30) for d, n, r in SETS]
+                + [(d, n, r, VERIFIER) for d, n, r in SETS_V31]):
+            total += 1
             base = ROOT / set_dir
             stored = base / stored_name
             fresh = Path(tmp) / f"{set_dir.replace('/', '_')}_{stored_name}"
             proc = subprocess.run(
                 [
                     sys.executable,
-                    str(VERIFIER),
+                    str(verifier),
                     str(base / "telemetry"),
                     str(fresh),
                     str(base / "runs_index.json"),
@@ -65,7 +87,7 @@ def main() -> int:
             else:
                 print(f"FAIL {set_dir}/{stored_name}: fresh output differs from stored output")
                 failures += 1
-    print(f"\n{len(SETS) - failures}/{len(SETS)} stored outputs reproduced")
+    print(f"\n{total - failures}/{total} stored outputs reproduced")
     return 1 if failures else 0
 
 

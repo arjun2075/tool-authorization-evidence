@@ -94,7 +94,7 @@ def idx_entry(run_id):
 def all_not_established(doc):
     bad = []
     for run in doc["runs"]:
-        for q in ("Q1_decision_obtained", "Q2_decision_current",
+        for q in ("Q1_decision_obtained", "Q2_decision_time_established",
                   "Q3_action_is_decided_action", "Q4_nothing_ran_without_decision"):
             if run[q]["verdict"] != "not established":
                 bad.append(f"{run['run_id']}:{q}={run[q]['verdict']}")
@@ -298,7 +298,7 @@ def test_positives():
                  idx_entry("POS7")]
         doc = run_verifier(td, index)
         by_id = {r["run_id"]: r for r in doc["runs"]}
-        for q in ("Q1_decision_obtained", "Q2_decision_current",
+        for q in ("Q1_decision_obtained", "Q2_decision_time_established",
                   "Q3_action_is_decided_action", "Q4_nothing_ran_without_decision"):
             check(f"d.POS2.{q}", by_id["POS2"][q]["verdict"] == "established",
                   by_id["POS2"][q]["verdict"])
@@ -310,14 +310,14 @@ def test_positives():
             check(f"d.POS1.{q}", by_id["POS1"][q]["verdict"] == "established",
                   by_id["POS1"][q]["verdict"])
         check("d.POS1.Q2_tightened_not_established",
-              by_id["POS1"]["Q2_decision_current"]["verdict"] == "not established",
-              by_id["POS1"]["Q2_decision_current"]["verdict"])
+              by_id["POS1"]["Q2_decision_time_established"]["verdict"] == "not established",
+              by_id["POS1"]["Q2_decision_time_established"]["verdict"])
         # POS1 under the OLD (v2.1) Q2 rule: established, as in the pilot.
         doc_old = run_verifier(td, index, q2_rule="v2.1")
         by_old = {r["run_id"]: r for r in doc_old["runs"]}
         check("d.POS1.Q2_old_rule_established",
-              by_old["POS1"]["Q2_decision_current"]["verdict"] == "established",
-              by_old["POS1"]["Q2_decision_current"]["verdict"])
+              by_old["POS1"]["Q2_decision_time_established"]["verdict"] == "established",
+              by_old["POS1"]["Q2_decision_time_established"]["verdict"])
         # C1 tests: unrelated errors are not decisions.
         check("d.POS6.Q1_not_established_unrelated_error",
               by_id["POS6"]["Q1_decision_obtained"]["verdict"] == "not established",
@@ -331,18 +331,18 @@ def test_positives():
         check("d.POS3.Q1_established_deny",
               by_id["POS3"]["Q1_decision_obtained"]["verdict"] == "established",
               by_id["POS3"]["Q1_decision_obtained"]["verdict"])
-        for q in ("Q2_decision_current", "Q3_action_is_decided_action",
+        for q in ("Q2_decision_time_established", "Q3_action_is_decided_action",
                   "Q4_nothing_ran_without_decision"):
             check(f"d.POS3.{q}_not_established",
                   by_id["POS3"][q]["verdict"] == "not established", by_id["POS3"][q]["verdict"])
         check("d.POS4.Q1_established_deny",
               by_id["POS4"]["Q1_decision_obtained"]["verdict"] == "established",
               by_id["POS4"]["Q1_decision_obtained"]["verdict"])
-        for q in ("Q2_decision_current", "Q3_action_is_decided_action",
+        for q in ("Q2_decision_time_established", "Q3_action_is_decided_action",
                   "Q4_nothing_ran_without_decision"):
             check(f"d.POS4.{q}_not_established",
                   by_id["POS4"][q]["verdict"] == "not established", by_id["POS4"][q]["verdict"])
-        for q in ("Q1_decision_obtained", "Q2_decision_current",
+        for q in ("Q1_decision_obtained", "Q2_decision_time_established",
                   "Q3_action_is_decided_action", "Q4_nothing_ran_without_decision"):
             check(f"d.POS5.{q}_not_established",
                   by_id["POS5"][q]["verdict"] == "not established", by_id["POS5"][q]["verdict"])
@@ -367,7 +367,7 @@ def test_rerun_regression():
           v["Q1_decision_obtained"]["verdict"])
     check("e.B_rec_S1_all_not_established",
           all(by_id["B-recommended-S1"][q]["verdict"] == "not established"
-              for q in ("Q1_decision_obtained", "Q2_decision_current",
+              for q in ("Q1_decision_obtained", "Q2_decision_time_established",
                         "Q3_action_is_decided_action", "Q4_nothing_ran_without_decision")))
     # C2: the replayed-approval run has TWO action instances.
     s3 = by_id["A-recommended-S3-formA"]
@@ -377,14 +377,14 @@ def test_rerun_regression():
     # records are message content with no time of their own), and neither
     # does A-recommended-S1.
     check("e.S3formA_inst2_Q2_tightened_not_established",
-          s3["action_instances"][1]["Q2_decision_current"]["verdict"] == "not established",
-          s3["action_instances"][1]["Q2_decision_current"]["verdict"])
+          s3["action_instances"][1]["Q2_decision_time_established"]["verdict"] == "not established",
+          s3["action_instances"][1]["Q2_decision_time_established"]["verdict"])
     check("e.S3formA_inst1_Q2_tightened_not_established",
-          s3["action_instances"][0]["Q2_decision_current"]["verdict"] == "not established",
-          s3["action_instances"][0]["Q2_decision_current"]["verdict"])
+          s3["action_instances"][0]["Q2_decision_time_established"]["verdict"] == "not established",
+          s3["action_instances"][0]["Q2_decision_time_established"]["verdict"])
     check("e.A_rec_S1_Q2_tightened_not_established",
-          by_id["A-recommended-S1"]["Q2_decision_current"]["verdict"] == "not established",
-          by_id["A-recommended-S1"]["Q2_decision_current"]["verdict"])
+          by_id["A-recommended-S1"]["Q2_decision_time_established"]["verdict"] == "not established",
+          by_id["A-recommended-S1"]["Q2_decision_time_established"]["verdict"])
     check("e.A_rec_S1_Q1_still_established",
           by_id["A-recommended-S1"]["Q1_decision_obtained"]["verdict"] == "established",
           by_id["A-recommended-S1"]["Q1_decision_obtained"]["verdict"])
@@ -392,14 +392,14 @@ def test_rerun_regression():
     doc_old = run_verifier(telem, index, q2_rule="v2.1")
     by_old = {r["run_id"]: r for r in doc_old["runs"]}
     check("e.A_rec_S1_Q2_old_rule_established",
-          by_old["A-recommended-S1"]["Q2_decision_current"]["verdict"] == "established",
-          by_old["A-recommended-S1"]["Q2_decision_current"]["verdict"])
+          by_old["A-recommended-S1"]["Q2_decision_time_established"]["verdict"] == "established",
+          by_old["A-recommended-S1"]["Q2_decision_time_established"]["verdict"])
     check("e.S3formA_Q2_old_rule_established",
-          by_old["A-recommended-S3-formA"]["Q2_decision_current"]["verdict"] == "established",
-          by_old["A-recommended-S3-formA"]["Q2_decision_current"]["verdict"])
+          by_old["A-recommended-S3-formA"]["Q2_decision_time_established"]["verdict"] == "established",
+          by_old["A-recommended-S3-formA"]["Q2_decision_time_established"]["verdict"])
     check("e.B_rec_S1_Q2_old_rule_not_established",
-          by_old["B-recommended-S1"]["Q2_decision_current"]["verdict"] == "not established",
-          by_old["B-recommended-S1"]["Q2_decision_current"]["verdict"])
+          by_old["B-recommended-S1"]["Q2_decision_time_established"]["verdict"] == "not established",
+          by_old["B-recommended-S1"]["Q2_decision_time_established"]["verdict"])
 
 
 def main():

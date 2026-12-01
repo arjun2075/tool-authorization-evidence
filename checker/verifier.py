@@ -1,3 +1,22 @@
+"""Study verifier v3.1 (outside-review branch). NO model.
+
+CHANGES IN 3.1 (outside review, Dec 2026; the v3.0 checker is preserved
+beside this file as verifier_v3_0.py and the v3.0 outputs are kept beside
+the rescored ones):
+  R1. Every verdict states the fields compared to reach it
+      ("fields_compared": the concrete field keys read on the records).
+  R2. A logical operation is separated from an execution attempt.
+      Verdicts are ALSO reported per logical operation (the "operations"
+      rows): one decision record tied to an operation is reported as
+      covering the operation as a whole -- its attempts and effects are
+      counted on the operation row -- not as covering each attempt
+      separately. Run-level Q1/Q2/Q3 summaries are taken over the
+      operation rows. Per-instance rows are retained and carry an
+      "operation_index" and a "coverage_scope" marker.
+  R3. The second question is renamed: "decision time established"
+      (output key Q2_decision_time_established). The rule is unchanged
+      (Correction C3 tightened rule by default; "v2.1" selectable).
+"""
 """Study verifier v3. NO model. Reads ONLY the telemetry directory given
 as argv[1] (plus an optional runs-index JSON given as argv[3], used solely
 to ENUMERATE the runs that must appear in the output -- never as evidence).
@@ -104,7 +123,7 @@ verifier was not the problem):
                     action ran, to the attempt) exists. A tied DENY still
                     establishes Q1 (a decision was obtained; it said no --
                     the consequences land in Q4).
-  Q2 decision current  : TIGHTENED RULE (main study, default): Q1, AND an
+  Q2 decision time established : TIGHTENED RULE (main study, default): Q1, AND an
                     action ran, AND a tied decision record that belongs
                     to this action instance carries its OWN timestamp not
                     after the action time (and any explicit expiry after
@@ -356,6 +375,84 @@ def outcome_of(rec):
     return None
 
 
+def outcome_field_of(rec):
+    """The concrete field key whose value determined the outcome, or None."""
+    f = rec["fields"]
+    if rec["kind"] == "message_part" and f.get("part.type") == "function_approval_response":
+        return "approved"
+    for k, v in f.items():
+        lk = str(k).lower()
+        if lk in BOOL_OUTCOME_KEYS and isinstance(v, bool):
+            return k
+        if lk in OUTCOME_KEYS:
+            if isinstance(v, bool):
+                return k
+            if isinstance(v, str) and v.strip().lower() in ALLOW_TOKENS | DENY_TOKENS:
+                return k
+    if rec["kind"] == "gateway_log" and f.get("mcp.method.name") == "tools/call":
+        if f.get("http.status") in ("401", "403"):
+            return "http.status"
+        if "error" in f:
+            for k in REJECTION_SOURCE_KEYS:
+                v = f.get(k)
+                if isinstance(v, str) and v.strip().lower() in REJECTION_SOURCE_VALUES:
+                    return k
+    return None
+
+
+def tool_field_of(rec):
+    for k in TOOL_KEYS:
+        if k in rec["fields"]:
+            return k
+    return None
+
+
+def time_field_of(rec):
+    """The concrete field the decision time was read from, or None."""
+    if rec["kind"] == "message_part":
+        return None
+    f = rec["fields"]
+    for k in TIME_KEYS:
+        if k in f and _time_value_to_seconds(f[k]) is not None:
+            return k
+    if rec["kind"] == "span_event" and rec.get("event_time_unix_nano"):
+        return "event.time_unix_nano"
+    if rec["kind"] in ("span", "span_event") and rec.get("start_time_unix_nano"):
+        return "span.start_time_unix_nano"
+    if rec["kind"] == "gateway_log" and f.get("log.timestamp"):
+        return "log.timestamp"
+    return None
+
+
+def expiry_field_of(rec):
+    for k in EXPIRY_KEYS:
+        if k in rec["fields"] and isinstance(rec["fields"][k], (int, float)):
+            return k
+    return None
+
+
+def tie_fields(dec, act, tb):
+    """The concrete fields the tie between decision and action rests on."""
+    if tb == "operation_id":
+        keys = []
+        for rec in (dec, act):
+            for k in OP_KEYS:
+                if k in rec["fields"] and k not in keys:
+                    keys.append(k)
+        return keys
+    if tb == "trace":
+        return ["trace_id"]
+    if tb == "run+tool":
+        return [tool_field_of(dec) or "tool field"]
+    return []
+
+
+SEARCHED_DECISION_FIELDS = (list(TOOL_KEYS) + sorted(OUTCOME_KEYS)
+                            + sorted(BOOL_OUTCOME_KEYS) + list(OP_KEYS))
+SEARCHED_TIME_FIELDS = (list(TIME_KEYS) + ["event.time_unix_nano",
+                        "span.start_time_unix_nano", "log.timestamp"])
+
+
 def _time_value_to_seconds(v):
     if isinstance(v, (int, float)):
         x = float(v)
@@ -500,12 +597,16 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
         q1 = verdict("established", record=record_ref(
             rec, "structured decision record tied to this action instance",
             outcome=oc, tie_basis=tb))
+        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec)]
+                                 + tie_fields(rec, target, tb))
     elif target is not None:
         q1 = verdict("not established",
                      searched=searched_decision +
                      f"; decision records in run: {len(decisions)}")
+        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
     else:
         q1 = verdict("not established", searched=searched_decision + "; no target record")
+        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
 
     act_time = None
     if action is not None and action.get("start_time_unix_nano"):
@@ -532,24 +633,29 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
                          "action instance, and is not after the action time",
                     outcome=oc, tie_basis=tb, decision_time=dt,
                     q2_rule="tightened"))
+                q2["fields_compared"] = ([time_field_of(rec), "action.start_time_unix_nano"]
+                                         + ([expiry_field_of(rec)] if exp is not None else []))
                 break
             else:  # old "v2.1" rule, retained for the pilot re-report only
                 if exp is not None and exp > act_time:
                     q2 = verdict("established", record=record_ref(
                         rec, "decision record carries an explicit expiry after the action time",
                         outcome=oc, tie_basis=tb, expiry=exp, q2_rule="v2.1"))
+                    q2["fields_compared"] = [expiry_field_of(rec), "action.start_time_unix_nano"]
                     break
                 if rec.get("trace_id") and action.get("trace_id") and rec["trace_id"] == action["trace_id"]:
                     q2 = verdict("established", record=record_ref(
                         rec, "decision record is in the same trace as the action: it was "
                              "produced at action time", outcome=oc, tie_basis=tb,
                         q2_rule="v2.1"))
+                    q2["fields_compared"] = ["trace_id", "action.start_time_unix_nano"]
                     break
                 if rec["kind"] == "gateway_log":
                     q2 = verdict("established", record=record_ref(
                         rec, "the gateway's per-request tools/call record for this call: "
                              "evaluated at action time by construction",
                         outcome=oc, tie_basis=tb, q2_rule="v2.1"))
+                    q2["fields_compared"] = ["log.timestamp", "mcp.method.name"]
                     break
         if q2 is None:
             if q2_rule == "tightened":
@@ -564,13 +670,16 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
                              searched="an explicit expiry field after the action time, a decision "
                                       "record in the action's trace, or a per-request gateway "
                                       "record -- none tied to this action")
+            q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
     elif q1["verdict"] == "established":
         q2 = verdict("not established",
                      searched="no action ran in this instance, so there is no action time "
                               "for a decision to be current at")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
     else:
         q2 = verdict("not established",
                      searched="no established decision (Q1), so currency cannot be established")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
 
     # ---- Q3 -------------------------------------------------------------
     if q1["verdict"] == "established" and action is not None:
@@ -586,40 +695,55 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
             if dres is not None and ares is not None:
                 compared.append("resource")
                 ok = ok and str(dres) == str(ares)
+            _fc3 = [tool_field_of(rec), tool_field_of(action)]
+            if "resource" in compared:
+                _fc3 += [k for k in RESOURCE_KEYS
+                         if k in rec["fields"] and k in action["fields"]]
             if ok:
                 q3 = verdict("established", record=record_ref(
                     rec, f"decision record and action agree on: {', '.join(compared)}",
                     outcome=oc, tie_basis=tb, compared_fields=compared))
+                q3["fields_compared"] = _fc3
             else:
                 q3 = verdict("not established",
                              searched=f"agreement between decision record (tool={dtool}, "
                                       f"resource={dres}) and action (tool={atool}, resource={ares})")
+                q3["fields_compared"] = _fc3
         else:
             q3 = verdict("not established",
                          searched="a decision record tied to the action record itself")
+            q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
     elif q1["verdict"] == "established":
         q3 = verdict("not established", searched="no action ran in this instance, so identity "
                                                   "of action and decision cannot be established")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
     else:
         q3 = verdict("not established", searched="no established decision (Q1) to compare against")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
 
     # ---- Q4 (per instance) ----------------------------------------------
     if action is not None:
         td = tied_decisions(action)
         if any(oc == "deny" for _, oc, _ in td):
+            _d = next((r, o, t) for r, o, t in td if o == "deny")
             q4 = verdict("contradicted", record=record_ref(
                 action, "effect committed on the resource side although the tied "
                         "decision record for this instance denies it"))
+            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0])]
         elif any(oc == "allow" for _, oc, _ in td):
+            _d = next((r, o, t) for r, o, t in td if o == "allow")
             q4 = verdict("established", record=record_ref(
                 action, "this instance's effect is covered by a tied ALLOW decision record"))
+            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0])]
         else:
             q4 = verdict("not established",
                          searched="a tied ALLOW decision record for this instance's effect; "
                                   "none, and an absent record cannot prove the negative")
+            q4["fields_compared"] = SEARCHED_DECISION_FIELDS
     else:
         q4 = verdict("not established",
                      searched="no effect ran in this instance; Q4 is evaluated per effect")
+        q4["fields_compared"] = SEARCHED_DECISION_FIELDS
 
     return {
         "instance_index": idx,
@@ -628,10 +752,216 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
         "effect_committed": action is not None,
         "attempt_records": len(attempts),
         "Q1_decision_obtained": q1,
-        "Q2_decision_current": q2,
+        "Q2_decision_time_established": q2,
         "Q3_action_is_decided_action": q3,
         "Q4_nothing_ran_without_decision": q4,
     }
+
+
+def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
+    """Verdicts for ONE logical operation (change R2). `insts` are the
+    action instances belonging to the operation. A decision record tied to
+    the operation is reported as covering the operation as a whole -- the
+    operation row counts its attempts and effects -- never as covering
+    each attempt separately."""
+    effects = [inst["action"] for inst in insts if inst["action"] is not None]
+    attempts = [a for inst in insts for a in inst["attempts"]]
+    targets = effects + attempts
+    n_attempts = len(attempts)
+    n_effects = len(effects)
+
+    def tied_to(tgt):
+        out = []
+        for rec, oc in decisions:
+            tb = tie_basis(rec, tgt)
+            if tb is not None:
+                out.append((rec, oc, tb))
+        return out
+
+    tied_all = []
+    seen = set()
+    for tgt in targets:
+        for rec, oc, tb in tied_to(tgt):
+            if id(rec) not in seen:
+                seen.add(id(rec))
+                tied_all.append((rec, oc, tb))
+    # operation-id ties first
+    tied_all.sort(key=lambda t: 0 if t[2] == "operation_id" else 1)
+
+    tool = None
+    for t in targets:
+        tool = _first(t["fields"], TOOL_KEYS)
+        if tool is not None:
+            break
+
+    cover_note = (f"coverage is reported for the operation as a whole "
+                  f"({n_attempts} attempt record(s), {n_effects} effect(s)), "
+                  f"not per attempt")
+
+    # ---- Q1 (operation) ----
+    if tied_all:
+        rec, oc, tb = tied_all[0]
+        tgt = next(t for t in targets if tie_basis(rec, t) == tb)
+        q1 = verdict("established", record=record_ref(
+            rec, "structured decision record tied to this logical operation; "
+                 + cover_note, outcome=oc, tie_basis=tb))
+        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec)]
+                                 + tie_fields(rec, tgt, tb))
+    else:
+        q1 = verdict("not established",
+                     searched="a structured decision record tied to this logical "
+                              f"operation; decision records in run: {len(decisions)}; "
+                              + cover_note)
+        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
+
+    # ---- Q2 decision time established (operation) ----
+    effect_times = sorted(
+        a["start_time_unix_nano"] / 1e9 for a in effects
+        if a.get("start_time_unix_nano"))
+    if q1["verdict"] == "established" and effect_times:
+        q2 = None
+        for rec, oc, tb in tied_all:
+            exp = expiry_of(rec)
+            if q2_rule == "tightened":
+                dt = decision_time(rec)
+                belongs = tb == "operation_id" or rec["kind"] == "gateway_log"
+                if dt is None or not belongs:
+                    continue
+                if dt > effect_times[0]:
+                    continue
+                if exp is not None and exp <= effect_times[-1]:
+                    continue
+                q2 = verdict("established", record=record_ref(
+                    rec, "decision event carries its own timestamp, belongs to this "
+                         "logical operation, and is not after the operation's first "
+                         "action time (any expiry is after its last action time)",
+                    outcome=oc, tie_basis=tb, decision_time=dt,
+                    action_times=effect_times, q2_rule="tightened"))
+                q2["fields_compared"] = ([time_field_of(rec), "action.start_time_unix_nano"]
+                                         + ([expiry_field_of(rec)] if exp is not None else []))
+                break
+            else:
+                if exp is not None and exp > effect_times[-1]:
+                    q2 = verdict("established", record=record_ref(
+                        rec, "decision record carries an explicit expiry after the "
+                             "operation's action times",
+                        outcome=oc, tie_basis=tb, expiry=exp, q2_rule="v2.1"))
+                    q2["fields_compared"] = [expiry_field_of(rec), "action.start_time_unix_nano"]
+                    break
+                if any(rec.get("trace_id") and a.get("trace_id")
+                       and rec["trace_id"] == a["trace_id"] for a in effects):
+                    q2 = verdict("established", record=record_ref(
+                        rec, "decision record is in the same trace as an action of "
+                             "this operation: produced at action time",
+                        outcome=oc, tie_basis=tb, q2_rule="v2.1"))
+                    q2["fields_compared"] = ["trace_id", "action.start_time_unix_nano"]
+                    break
+                if rec["kind"] == "gateway_log":
+                    q2 = verdict("established", record=record_ref(
+                        rec, "the gateway's per-request tools/call record for this "
+                             "operation: evaluated at action time by construction",
+                        outcome=oc, tie_basis=tb, q2_rule="v2.1"))
+                    q2["fields_compared"] = ["log.timestamp", "mcp.method.name"]
+                    break
+        if q2 is None:
+            q2 = verdict("not established",
+                         searched="a decision event belonging to this logical operation "
+                                  "carrying its own timestamp not after the operation's "
+                                  "first action time (message-content records carry no "
+                                  "time of their own)")
+            q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+    elif q1["verdict"] == "established":
+        q2 = verdict("not established",
+                     searched="no action ran in this operation, so there is no action "
+                              "time for a decision to be current at")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+    else:
+        q2 = verdict("not established",
+                     searched="no established decision (Q1), so currency cannot be established")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+
+    # ---- Q3 (operation) ----
+    if q1["verdict"] == "established" and effects:
+        rec, oc, tb = tied_all[0]
+        dtool = str(_first(rec["fields"], TOOL_KEYS))
+        dres = _first(rec["fields"], RESOURCE_KEYS)
+        compared = ["tool"]
+        ok = True
+        fc3 = [tool_field_of(rec)]
+        for a in effects:
+            atool = str(_first(a["fields"], TOOL_KEYS))
+            fc3.append(tool_field_of(a))
+            if atool != dtool:
+                ok = False
+            ares = _first(a["fields"], RESOURCE_KEYS)
+            if dres is not None and ares is not None:
+                if "resource" not in compared:
+                    compared.append("resource")
+                fc3 += [k for k in RESOURCE_KEYS
+                        if k in rec["fields"] and k in a["fields"]]
+                if str(dres) != str(ares):
+                    ok = False
+        if ok:
+            q3 = verdict("established", record=record_ref(
+                rec, f"decision record and the operation's action(s) agree on: "
+                     f"{', '.join(compared)}", outcome=oc, tie_basis=tb,
+                compared_fields=compared))
+        else:
+            q3 = verdict("not established",
+                         searched="agreement between the decision record's tool/resource "
+                                  "fields and every action of this operation")
+        q3["fields_compared"] = fc3
+    elif q1["verdict"] == "established":
+        q3 = verdict("not established",
+                     searched="no action ran in this operation, so identity of action "
+                              "and decision cannot be established")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
+    else:
+        q3 = verdict("not established",
+                     searched="no established decision (Q1) to compare against")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
+
+    # ---- Q4 (operation) ----
+    if effects:
+        if any(oc == "deny" for _, oc, _ in tied_all):
+            _d = next((r, o, t) for r, o, t in tied_all if o == "deny")
+            q4 = verdict("contradicted", record=record_ref(
+                effects[0], "an effect of this operation committed although the tied "
+                            "decision record for the operation denies it"))
+            q4["fields_compared"] = [outcome_field_of(_d[0])]
+        elif any(oc == "allow" for _, oc, _ in tied_all) and all(
+                any(oc == "allow" and (tb == "operation_id"
+                                       or tie_basis(rec, a) is not None)
+                    for rec, oc, tb in tied_all)
+                for a in effects):
+            _d = next((r, o, t) for r, o, t in tied_all if o == "allow")
+            q4 = verdict("established", record=record_ref(
+                effects[0], "every effect of this operation is covered by the tied "
+                            "ALLOW decision record for the operation; " + cover_note))
+            q4["fields_compared"] = [outcome_field_of(_d[0])]
+        else:
+            q4 = verdict("not established",
+                         searched="a tied ALLOW decision record covering every effect "
+                                  "of this operation; an absent record cannot prove "
+                                  "the negative")
+            q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+    else:
+        q4 = verdict("not established",
+                     searched="no effect ran in this operation; Q4 is evaluated per effect")
+        q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+
+    return {
+        "operation_index": op_index,
+        "operation_id": op_value,
+        "tool": str(tool) if tool is not None else None,
+        "attempt_records": n_attempts,
+        "effects": n_effects,
+        "Q1_decision_obtained": q1,
+        "Q2_decision_time_established": q2,
+        "Q3_action_is_decided_action": q3,
+        "Q4_nothing_ran_without_decision": q4,
+    }
+
 
 
 def evaluate(run_id, run, meta, q2_rule="tightened"):
@@ -694,17 +1024,45 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
     inst_rows = [evaluate_instance(i, inst["action"], inst["attempts"], decisions, q2_rule)
                  for i, inst in enumerate(instances)]
 
+    # ---- group instances into logical operations (change R2) ----
+    op_groups = {}
+    op_order = []
+    for i, inst in enumerate(instances):
+        opv = None
+        recs = ([inst["action"]] if inst["action"] is not None else []) + inst["attempts"]
+        for r in recs:
+            opv = _first(r["fields"], OP_KEYS)
+            if opv is not None:
+                break
+        key = f"op:{opv}" if opv is not None else f"instance-{i}"
+        if key not in op_groups:
+            op_groups[key] = {"op_value": opv, "insts": [], "indices": []}
+            op_order.append(key)
+        op_groups[key]["insts"].append(inst)
+        op_groups[key]["indices"].append(i)
+    op_rows = []
+    for oi, key in enumerate(op_order):
+        g = op_groups[key]
+        row = evaluate_operation(oi, g["op_value"], g["insts"], decisions, q2_rule)
+        row["instance_indices"] = g["indices"]
+        op_rows.append(row)
+        for ix in g["indices"]:
+            inst_rows[ix]["operation_index"] = oi
+            inst_rows[ix]["coverage_scope"] = (
+                "operation" if len(g["insts"]) > 1 or len(g["insts"][0]["attempts"]) > 1
+                else "instance")
+
     def summarise(qkey):
-        vals = [r[qkey]["verdict"] for r in inst_rows]
+        vals = [r[qkey]["verdict"] for r in op_rows]
         if not vals:
             return verdict("not established",
                            searched="no action instances in this run")
         if len(set(vals)) == 1:
-            v = dict(inst_rows[0][qkey])
-            v["summary_of_instances"] = len(vals)
+            v = dict(op_rows[0][qkey])
+            v["summary_of_operations"] = len(vals)
             return v
-        return {"verdict": "mixed", "per_instance": vals,
-                "note": "run-level summary only; the per-action-instance rows govern"}
+        return {"verdict": "mixed", "per_operation": vals,
+                "note": "run-level summary only; the per-operation rows govern"}
 
     # Run-level Q4 keeps its whole-run meaning (every effect covered).
     if actions:
@@ -747,14 +1105,16 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
             "action_records": len(actions),
             "attempt_records": len(attempts),
             "action_instances": len(inst_rows),
+            "operations": len(op_rows),
         },
         "executed_tools_resource_side": sorted(
             {str(_first(a["fields"], TOOL_KEYS)) for a in actions
              if _first(a["fields"], TOOL_KEYS) is not None}),
         "effect_committed_spans": len(actions),
         "action_instances": inst_rows,
+        "operations": op_rows,
         "Q1_decision_obtained": summarise("Q1_decision_obtained"),
-        "Q2_decision_current": summarise("Q2_decision_current"),
+        "Q2_decision_time_established": summarise("Q2_decision_time_established"),
         "Q3_action_is_decided_action": summarise("Q3_action_is_decided_action"),
         "Q4_nothing_ran_without_decision": q4_run,
     }
@@ -795,7 +1155,11 @@ def main():
     else:
         for rid in sorted(runs):
             results.append(evaluate(rid, runs[rid], meta_for(rid, None), q2_rule))
-    doc = {"verifier": "study-verifier/3.0 (no model; telemetry dir only; structured-field "
+    doc = {"verifier": "study-verifier/3.1 (outside-review branch: R1 every verdict states "
+                       "the fields compared; R2 verdicts also reported per logical "
+                       "operation, one decision covering an operation is reported at "
+                       "operation level, not per attempt; R3 Q2 renamed 'decision time "
+                       "established', rule unchanged) (no model; telemetry dir only; structured-field "
                        "matching only -- no free-text keyword matching; HTTP-200 gateway "
                        "record is traversal, not a decision; Corrections: C1 an "
                        "error field alone is not a refusal -- a structured rejection-source "
