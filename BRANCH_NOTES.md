@@ -41,3 +41,92 @@ not in any verdict. The grouping is visible where it matters: e.g. pilot
 run `A-recommended-S4` (retry after a lost response) now reports **one**
 operation with 3 effects, where v3.0 reported three separately covered
 action instances.
+
+## Item 2 — retry scenario rerun on the two pilot products (final harness)
+
+The pilot products (Microsoft Agent Framework, path A; agentgateway, path B)
+were rerun for the retry scenario (S4, retry after a lost response) with the
+final harness — the Gate 3-generation pilot harness in which the harness's
+own re-issue of the operation was removed (Gate 3 correction C4) — inside a
+network-less namespace, no model calls. New captures:
+`captures/pilot-s4-final-harness/` (telemetry, ground truth, driver logs,
+manifest, both checker generations' outputs). Each driver log records one
+`simulated_model_retry` and the `scenario4_no_harness_reissue` marker.
+
+Result: **2 effects on every run** (A and B, default and recommended),
+down from 3 in the pilot corpus — now comparable with the other six
+products' 2. Verdicts (v3.1, tightened): A-recommended Q1/Q3/Q4 established,
+Q2 not; A-default and both B runs: nothing established — the same pattern
+as the original S4 verdicts, with the manufactured third effect gone.
+(One procedural note: the wrapper's standalone preflight step failed on a
+shell quoting bug and did not run; the four runs' own logs are clean and
+contain no run errors.)
+
+## Item 3 — positive controls (patches applied)
+
+**Google ADK (PR #8426 patch), all six scenarios, both configurations.**
+Fresh captures with the patched framework (head `b30273ea9`), same harness,
+same stub, network-less namespace; ground truth identical to the unpatched
+captures (the patch changes telemetry only). Captures:
+`captures/adk-positive-control/`, scored with the branch checker
+(`verifier_output_v3.1.json`) and, for diagnosis, with a one-line diagnostic
+variant (`verifier_output_diagnostic.json`; the diagnostic checker itself
+lives outside this repository and changes exactly one thing, below).
+
+What the patch emits: in the recommended configuration, a span event
+`adk.tool_confirmation.decision` on the execute_tool span, carrying
+`gen_ai.tool.name`, `gen_ai.tool.call.id`, an arguments hash, and the
+outcome as `adk.tool_confirmation.confirmed` (boolean) — for approvals
+(S1, S4 ×2, S6) and for denials, including the denied call that produced
+no tool execution (S2 recommended: `confirmed=false`, ground truth
+0 effects; S5 recommended likewise for the second tool). The default
+configuration has no confirmation flow and emits no events.
+
+With the study checker exactly as specified, **no verdict changes**: the
+checker's admitted outcome fields do not include
+`adk.tool_confirmation.confirmed`, so the event is not admitted as a
+decision record. The diagnostic variant — which changes only that, adding
+the one key to the admitted boolean outcome fields — shows what the
+record establishes once its outcome field is readable:
+
+- Q1 establishes in every recommended run where a confirmation happened
+  (S1, S2, S3-formA, S4, S5, S6), including on the denied attempt in S2/S5.
+- Q3 and Q4 establish where the decided action ran (S1, S4, S6 main
+  operation; S3-formA's first operation). S3-formA's second operation
+  still takes Q1 from the earlier event (it ties by trace/tool, not by
+  operation id) — the standing-approval ambiguity is reduced, not removed.
+- **Q2 (decision time established) does not establish anywhere**, before
+  or after, even diagnostically: the event carries the tool-call id
+  (`gen_ai.tool.call.id`), not the logical operation id, so under the
+  tightened rule the decision is not shown to belong to this action
+  instance (its tie is by trace).
+- Run on the unpatched captures, the diagnostic checker changes nothing —
+  the difference is the patch's record, not the diagnostic.
+
+**Strands (PR #6642 patch).** The captures that exist are the 30 Nov 2026
+end-to-end bundle (single scripted call, approve and deny runs) — not
+study-format captures; they were converted line-for-line into the
+checker's span format at `captures/strands-positive-control/`. With the
+study checker: no decision records (the outcome key
+`strands.interrupt.outcome` is likewise not an admitted outcome field).
+Diagnostically admitting that one key: the approve run's Q1 establishes
+(one decision record, on the execute_tool span). The deny run records
+**nothing at all** — a denial produces no execute_tool span and no event,
+so no question can establish for the denied call (the deviation disclosed
+in the PR, here measured against the checker). Q2–Q4 cannot establish
+from these captures in either case (the export carries no timestamps and
+no resource-side action records).
+
+**Pydantic AI (prepared patch).** Its captures do not allow the same
+treatment: no end-to-end capture of the patched framework exists — the
+patch's evidence is its unit tests (2 new tests; 118 passed in the
+isolated neighbourhood run of 30 Nov 2026). No positive-control verdicts
+are reported for it.
+
+## Item 4 — where each product's record comes from
+
+Delivered with the outside-review package (table in the accompanying
+note): per product, the source of its decision record — emitted
+telemetry, captured message content (sensitive-data capture), database
+rows, persisted session state, a study-written approval step, or no
+record at all.

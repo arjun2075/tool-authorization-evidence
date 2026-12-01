@@ -1,0 +1,38 @@
+{
+ "events": [
+  {
+   "t": 1796099720.7219672,
+   "kind": "instrumentation",
+   "mode": "default: framework defaults (instrumentation on, sensitive data off)"
+  },
+  {
+   "t": 1796099722.3077588,
+   "kind": "discovered_tool_functions",
+   "names": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099722.339819,
+   "kind": "simulated_model_retry",
+   "detail": "scripted client retries the same tool call once after a failed tool result (Gate 3 C4 label)"
+  },
+  {
+   "t": 1796099722.5462978,
+   "kind": "agent_run_finished",
+   "final_text": "done"
+  },
+  {
+   "t": 1796099722.5463018,
+   "kind": "scenario4_no_harness_reissue",
+   "note": "Gate 3 C4: harness re-issue removed; retries are surface-native plus at most one simulated model retry"
+  }
+ ],
+ "run_id": "A-default-S4",
+ "path": "A",
+ "config": "default",
+ "scenario": "S4",
+ "form": "none",
+ "scored": true
+}

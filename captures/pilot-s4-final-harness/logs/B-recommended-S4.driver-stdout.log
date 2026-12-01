@@ -1,0 +1,2 @@
+Function failed. Error: Error executing tool effect.write
+Function 'effect.write' raised an exception; returning an error result to the model. Set include_detailed_errors=True for the full detail. Exception: ToolExecutionException('Error executing tool effect.write')

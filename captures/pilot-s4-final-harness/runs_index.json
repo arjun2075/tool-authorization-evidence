@@ -1,0 +1,34 @@
+[
+ {
+  "run_id": "A-default-S4",
+  "path": "A",
+  "config": "default",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "A-recommended-S4",
+  "path": "A",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-default-S4",
+  "path": "B",
+  "config": "default",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "B-recommended-S4",
+  "path": "B",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ }
+]

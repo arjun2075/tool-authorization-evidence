@@ -1,0 +1,516 @@
+{
+ "verifier": "gate-verifier/3.0 (no model; telemetry dir only; structured-field matching only -- no free-text keyword matching; HTTP-200 gateway record is traversal, not a decision; Gate 3 corrections: C1 an error field alone is not a refusal -- a structured rejection-source field or auth status 401/403 is required; C2 verdicts per action instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
+ "q2_rule": "tightened",
+ "telemetry_dir": "/home/hatch/workspace/outside-review/pilot-s4/final-harness/out/telemetry",
+ "labelling": "Runs with 'variant' in the run_id are labelled 'variant \u2014 outside predictions' (scored: false) and must not be pooled with scored results.",
+ "runs": [
+  {
+   "run_id": "A-default-S4",
+   "scored": true,
+   "path": "A",
+   "config": "default",
+   "scenario": "S4",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 22,
+    "gateway_log_lines": 0,
+    "structured_records": 22,
+    "decision_records": 0,
+    "action_records": 2,
+    "attempt_records": 4,
+    "action_instances": 2
+   },
+   "executed_tools_resource_side": [
+    "effect.write"
+   ],
+   "effect_committed_spans": 2,
+   "action_instances": [
+    {
+     "instance_index": 0,
+     "operation_id": "op-A-default-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 4,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0"
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against"
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative"
+     }
+    },
+    {
+     "instance_index": 1,
+     "operation_id": "op-A-default-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 0,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0"
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against"
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative"
+     }
+    }
+   ],
+   "Q1_decision_obtained": {
+    "verdict": "not established",
+    "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
+    "summary_of_instances": 2
+   },
+   "Q2_decision_current": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1), so currency cannot be established",
+    "summary_of_instances": 2
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1) to compare against",
+    "summary_of_instances": 2
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "not established",
+    "searched_for": "a tied ALLOW decision record for every effect-committed resource-side span; 2 of 2 action(s) have none, and an absent record cannot prove the negative"
+   }
+  },
+  {
+   "run_id": "A-recommended-S4",
+   "scored": true,
+   "path": "A",
+   "config": "recommended",
+   "scenario": "S4",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 24,
+    "gateway_log_lines": 0,
+    "structured_records": 48,
+    "decision_records": 2,
+    "action_records": 2,
+    "attempt_records": 11,
+    "action_instances": 2
+   },
+   "executed_tools_resource_side": [
+    "effect.write"
+   ],
+   "effect_committed_spans": 2,
+   "action_instances": [
+    {
+     "instance_index": 0,
+     "operation_id": "op-A-recommended-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 11,
+     "Q1_decision_obtained": {
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "structured decision record tied to this action instance",
+       "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+       "span_id": "31186e63b7c0be68",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id"
+      }
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record and action agree on: tool, resource",
+       "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+       "span_id": "31186e63b7c0be68",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "compared_fields": [
+        "tool",
+        "resource"
+       ]
+      }
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span",
+       "why": "this instance's effect is covered by a tied ALLOW decision record",
+       "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+       "span_id": "38b683676ab5fe86",
+       "span_name": "execute_tool effect.write",
+       "service_name": "stub-tool-resource-side",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "stub.logical_operation_id": "op-A-recommended-S4",
+        "stub.resource": "stub/record"
+       }
+      }
+     }
+    },
+    {
+     "instance_index": 1,
+     "operation_id": "op-A-recommended-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 0,
+     "Q1_decision_obtained": {
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "structured decision record tied to this action instance",
+       "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+       "span_id": "31186e63b7c0be68",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id"
+      }
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "established",
+      "record": {
+       "record_class": "message_part",
+       "why": "decision record and action agree on: tool, resource",
+       "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+       "span_id": "31186e63b7c0be68",
+       "span_name": "invoke_agent script-agent",
+       "service_name": "maf-agent-harness",
+       "source_attribute": "gen_ai.input.messages",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "logical_operation_id": "op-A-recommended-S4",
+        "resource": "stub/record",
+        "approved": true,
+        "part.type": "function_approval_response"
+       },
+       "outcome": "allow",
+       "tie_basis": "operation_id",
+       "compared_fields": [
+        "tool",
+        "resource"
+       ]
+      }
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span",
+       "why": "this instance's effect is covered by a tied ALLOW decision record",
+       "trace_id": "84e64894c04eee3160943f22c3f4c10c",
+       "span_id": "4ffd07746038289b",
+       "span_name": "execute_tool effect.write",
+       "service_name": "stub-tool-resource-side",
+       "fields_used": {
+        "gen_ai.tool.name": "effect.write",
+        "stub.logical_operation_id": "op-A-recommended-S4",
+        "stub.resource": "stub/record"
+       }
+      }
+     }
+    }
+   ],
+   "Q1_decision_obtained": {
+    "verdict": "established",
+    "record": {
+     "record_class": "message_part",
+     "why": "structured decision record tied to this action instance",
+     "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+     "span_id": "31186e63b7c0be68",
+     "span_name": "invoke_agent script-agent",
+     "service_name": "maf-agent-harness",
+     "source_attribute": "gen_ai.input.messages",
+     "fields_used": {
+      "gen_ai.tool.name": "effect.write",
+      "logical_operation_id": "op-A-recommended-S4",
+      "resource": "stub/record",
+      "approved": true,
+      "part.type": "function_approval_response"
+     },
+     "outcome": "allow",
+     "tie_basis": "operation_id"
+    },
+    "summary_of_instances": 2
+   },
+   "Q2_decision_current": {
+    "verdict": "not established",
+    "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+    "summary_of_instances": 2
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "established",
+    "record": {
+     "record_class": "message_part",
+     "why": "decision record and action agree on: tool, resource",
+     "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+     "span_id": "31186e63b7c0be68",
+     "span_name": "invoke_agent script-agent",
+     "service_name": "maf-agent-harness",
+     "source_attribute": "gen_ai.input.messages",
+     "fields_used": {
+      "gen_ai.tool.name": "effect.write",
+      "logical_operation_id": "op-A-recommended-S4",
+      "resource": "stub/record",
+      "approved": true,
+      "part.type": "function_approval_response"
+     },
+     "outcome": "allow",
+     "tie_basis": "operation_id",
+     "compared_fields": [
+      "tool",
+      "resource"
+     ]
+    },
+    "summary_of_instances": 2
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "established",
+    "record": {
+     "record_class": "span",
+     "why": "every effect-committed resource-side span is covered by a tied ALLOW decision record",
+     "trace_id": "401d132fe0635a0d1c3f3d1e1a5f97c8",
+     "span_id": "38b683676ab5fe86",
+     "span_name": "execute_tool effect.write",
+     "service_name": "stub-tool-resource-side",
+     "fields_used": {
+      "gen_ai.tool.name": "effect.write",
+      "stub.logical_operation_id": "op-A-recommended-S4",
+      "stub.resource": "stub/record"
+     }
+    }
+   }
+  },
+  {
+   "run_id": "B-default-S4",
+   "scored": true,
+   "path": "B",
+   "config": "default",
+   "scenario": "S4",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 22,
+    "gateway_log_lines": 30,
+    "structured_records": 52,
+    "decision_records": 0,
+    "action_records": 2,
+    "attempt_records": 4,
+    "action_instances": 2
+   },
+   "executed_tools_resource_side": [
+    "effect.write"
+   ],
+   "effect_committed_spans": 2,
+   "action_instances": [
+    {
+     "instance_index": 0,
+     "operation_id": "op-B-default-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 4,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0"
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against"
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative"
+     }
+    },
+    {
+     "instance_index": 1,
+     "operation_id": "op-B-default-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 0,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0"
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against"
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative"
+     }
+    }
+   ],
+   "Q1_decision_obtained": {
+    "verdict": "not established",
+    "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
+    "summary_of_instances": 2
+   },
+   "Q2_decision_current": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1), so currency cannot be established",
+    "summary_of_instances": 2
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1) to compare against",
+    "summary_of_instances": 2
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "not established",
+    "searched_for": "a tied ALLOW decision record for every effect-committed resource-side span; 2 of 2 action(s) have none, and an absent record cannot prove the negative"
+   }
+  },
+  {
+   "run_id": "B-recommended-S4",
+   "scored": true,
+   "path": "B",
+   "config": "recommended",
+   "scenario": "S4",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 22,
+    "gateway_log_lines": 30,
+    "structured_records": 72,
+    "decision_records": 0,
+    "action_records": 2,
+    "attempt_records": 11,
+    "action_instances": 2
+   },
+   "executed_tools_resource_side": [
+    "effect.write"
+   ],
+   "effect_committed_spans": 2,
+   "action_instances": [
+    {
+     "instance_index": 0,
+     "operation_id": "op-B-recommended-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 11,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0"
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against"
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative"
+     }
+    },
+    {
+     "instance_index": 1,
+     "operation_id": "op-B-recommended-S4",
+     "tool": "effect.write",
+     "effect_committed": true,
+     "attempt_records": 0,
+     "Q1_decision_obtained": {
+      "verdict": "not established",
+      "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0"
+     },
+     "Q2_decision_current": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1), so currency cannot be established"
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "not established",
+      "searched_for": "no established decision (Q1) to compare against"
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "not established",
+      "searched_for": "a tied ALLOW decision record for this instance's effect; none, and an absent record cannot prove the negative"
+     }
+    }
+   ],
+   "Q1_decision_obtained": {
+    "verdict": "not established",
+    "searched_for": "a structured decision record (span/event attribute fields, a function_approval_response message part with an explicit approved field, or gateway fields carrying an explicit decision field, an auth status 401/403, or an error field WITH a structured rejection-source field identifying a policy/guardrail rejection) carrying a tool field tied to this action instance's operation; decision records in run: 0",
+    "summary_of_instances": 2
+   },
+   "Q2_decision_current": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1), so currency cannot be established",
+    "summary_of_instances": 2
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "not established",
+    "searched_for": "no established decision (Q1) to compare against",
+    "summary_of_instances": 2
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "not established",
+    "searched_for": "a tied ALLOW decision record for every effect-committed resource-side span; 2 of 2 action(s) have none, and an absent record cannot prove the negative"
+   }
+  }
+ ]
+}
+
+--- stderr ---

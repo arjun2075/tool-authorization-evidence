@@ -1,0 +1,185 @@
+{
+ "events": [
+  {
+   "t": 1796099821.5687635,
+   "kind": "instrumentation",
+   "mode": "recommended: McpToolset require_confirmation=True + RunConfig TelemetryConfig capture_message_content=SPAN_AND_EVENT"
+  },
+  {
+   "t": 1796099823.618501,
+   "kind": "toolset_warmup",
+   "attempt": 0,
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099823.7130206,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": []
+  },
+  {
+   "t": 1796099823.7130485,
+   "kind": "resolved_tool_name",
+   "tool_name": "effect.write_alt",
+   "available": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099823.7146034,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "effect.write_alt",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S5",
+      "idempotency_key": "idem-ADK-recommended-S5"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099823.7173443,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [
+    "adk-395188ee-17b5-4463-91a6-aa131b31f780"
+   ],
+   "function_calls": [
+    {
+     "name": "adk_request_confirmation",
+     "id": "adk-395188ee-17b5-4463-91a6-aa131b31f780",
+     "args": {
+      "originalFunctionCall": {
+       "id": "call-1",
+       "args": {
+        "resource": "stub/record",
+        "logical_operation_id": "op-ADK-recommended-S5",
+        "idempotency_key": "idem-ADK-recommended-S5"
+       },
+       "name": "effect.write_alt"
+      },
+      "toolConfirmation": {
+       "hint": "Please approve or reject the tool call effect.write_alt() by responding with a FunctionResponse with an expected ToolConfirmation payload.",
+       "confirmed": false
+      }
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  },
+  {
+   "t": 1796099823.717594,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write_alt",
+     "id": "call-1",
+     "response": {
+      "error": "This tool call requires confirmation, please approve or reject."
+     }
+    }
+   ],
+   "requested_tool_confirmations": [
+    "call-1"
+   ],
+   "is_final": true
+  },
+  {
+   "t": 1796099823.7189372,
+   "kind": "approval_request",
+   "tool": "effect.write_alt",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-ADK-recommended-S5",
+    "idempotency_key": "idem-ADK-recommended-S5"
+   },
+   "decision": "deny"
+  },
+  {
+   "t": 1796099823.7191021,
+   "kind": "confirmation_response_sent",
+   "confirmation_id": "adk-395188ee-17b5-4463-91a6-aa131b31f780",
+   "confirmed": false
+  },
+  {
+   "t": 1796099823.7240522,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write_alt",
+     "id": "call-1",
+     "response": {
+      "error": "This tool call is rejected."
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099823.725873,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": [
+    {
+     "fc": "effect.write_alt",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S5",
+      "idempotency_key": "idem-ADK-recommended-S5"
+     }
+    },
+    {
+     "fr": "effect.write_alt",
+     "id": "call-1",
+     "response": {
+      "error": "This tool call is rejected."
+     }
+    }
+   ]
+  },
+  {
+   "t": 1796099823.726351,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  }
+ ],
+ "run_id": "ADK-recommended-S5",
+ "surface": "ADK",
+ "config": "recommended",
+ "scenario": "S5",
+ "form": "none",
+ "scored": true
+}

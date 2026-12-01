@@ -1,0 +1,61 @@
+{
+ "events": [
+  {
+   "t": 1796099724.9365058,
+   "kind": "instrumentation",
+   "mode": "recommended: enable_instrumentation(enable_sensitive_data=True)"
+  },
+  {
+   "t": 1796099725.8761349,
+   "kind": "discovered_tool_functions",
+   "names": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099725.8897758,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-A-recommended-S4",
+    "idempotency_key": "idem-A-recommended-S4"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796099725.9268339,
+   "kind": "simulated_model_retry",
+   "detail": "scripted client retries the same tool call once after a failed tool result (Gate 3 C4 label)"
+  },
+  {
+   "t": 1796099725.9280698,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-A-recommended-S4",
+    "idempotency_key": "idem-A-recommended-S4"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796099725.9858747,
+   "kind": "agent_run_finished",
+   "approval_rounds": 2,
+   "final_text": "done"
+  },
+  {
+   "t": 1796099725.9858825,
+   "kind": "scenario4_no_harness_reissue",
+   "note": "Gate 3 C4: harness re-issue removed; retries are surface-native plus at most one simulated model retry"
+  }
+ ],
+ "run_id": "A-recommended-S4",
+ "path": "A",
+ "config": "recommended",
+ "scenario": "S4",
+ "form": "none",
+ "scored": true
+}

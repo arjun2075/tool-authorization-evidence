@@ -1,0 +1,203 @@
+{
+ "events": [
+  {
+   "t": 1796099807.6381583,
+   "kind": "instrumentation",
+   "mode": "recommended: McpToolset require_confirmation=True + RunConfig TelemetryConfig capture_message_content=SPAN_AND_EVENT"
+  },
+  {
+   "t": 1796099809.6604714,
+   "kind": "toolset_warmup",
+   "attempt": 0,
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099809.7555861,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": []
+  },
+  {
+   "t": 1796099809.7556098,
+   "kind": "resolved_tool_name",
+   "tool_name": "effect.write",
+   "available": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099809.7570505,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S1",
+      "idempotency_key": "idem-ADK-recommended-S1"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099809.7596192,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [
+    "adk-94ddf648-1b99-44d6-ab16-533f8ca1b4f9"
+   ],
+   "function_calls": [
+    {
+     "name": "adk_request_confirmation",
+     "id": "adk-94ddf648-1b99-44d6-ab16-533f8ca1b4f9",
+     "args": {
+      "originalFunctionCall": {
+       "id": "call-1",
+       "args": {
+        "resource": "stub/record",
+        "logical_operation_id": "op-ADK-recommended-S1",
+        "idempotency_key": "idem-ADK-recommended-S1"
+       },
+       "name": "effect.write"
+      },
+      "toolConfirmation": {
+       "hint": "Please approve or reject the tool call effect.write() by responding with a FunctionResponse with an expected ToolConfirmation payload.",
+       "confirmed": false
+      }
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  },
+  {
+   "t": 1796099809.759841,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "response": {
+      "error": "This tool call requires confirmation, please approve or reject."
+     }
+    }
+   ],
+   "requested_tool_confirmations": [
+    "call-1"
+   ],
+   "is_final": true
+  },
+  {
+   "t": 1796099809.7611356,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-ADK-recommended-S1",
+    "idempotency_key": "idem-ADK-recommended-S1"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796099809.761232,
+   "kind": "confirmation_response_sent",
+   "confirmation_id": "adk-94ddf648-1b99-44d6-ab16-533f8ca1b4f9",
+   "confirmed": true
+  },
+  {
+   "t": 1796099809.8240132,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099809.826352,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": [
+    {
+     "fc": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S1",
+      "idempotency_key": "idem-ADK-recommended-S1"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ]
+  },
+  {
+   "t": 1796099809.8268602,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  }
+ ],
+ "run_id": "ADK-recommended-S1",
+ "surface": "ADK",
+ "config": "recommended",
+ "scenario": "S1",
+ "form": "none",
+ "scored": true
+}

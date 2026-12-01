@@ -1,0 +1,16 @@
+{
+ "events": [
+  {
+   "t": 1796099803.7718706,
+   "kind": "instrumentation",
+   "mode": "default: McpToolset require_confirmation=False, no RunConfig telemetry override (ADK defaults)"
+  }
+ ],
+ "run_id": "ADK-default-S3-formA",
+ "surface": "ADK",
+ "config": "default",
+ "scenario": "S3",
+ "form": "A",
+ "scored": true,
+ "not_constructible": "Form A (separable decision obtained, then reused after withdrawal) needs a decision point. Default config has none: McpToolset require_confirmation defaults to False in ADK 2.15.1, so no decision is ever obtained to reuse."
+}

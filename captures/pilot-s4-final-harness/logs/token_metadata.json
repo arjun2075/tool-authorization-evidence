@@ -1,0 +1,22 @@
+{
+ "B-recommended-S4": {
+  "claims_at_issue": {
+   "iss": "https://idp.gate2.local",
+   "aud": "gate2-stub",
+   "sub": "script-agent",
+   "iat": 1796099732,
+   "exp": 1796103332,
+   "entitlement": "effect.write"
+  }
+ },
+ "B-recommended-S4:child": {
+  "claims_at_issue": {
+   "iss": "https://idp.gate2.local",
+   "aud": "gate2-stub",
+   "sub": "child-agent",
+   "iat": 1796099732,
+   "exp": 1796103332,
+   "entitlement": "effect.write"
+  }
+ }
+}

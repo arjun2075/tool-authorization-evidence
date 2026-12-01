@@ -1,0 +1,380 @@
+{
+ "events": [
+  {
+   "t": 1796099816.772986,
+   "kind": "instrumentation",
+   "mode": "recommended: McpToolset require_confirmation=True + RunConfig TelemetryConfig capture_message_content=SPAN_AND_EVENT"
+  },
+  {
+   "t": 1796099818.7171292,
+   "kind": "toolset_warmup",
+   "attempt": 0,
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099818.8101122,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": []
+  },
+  {
+   "t": 1796099818.810137,
+   "kind": "resolved_tool_name",
+   "tool_name": "effect.write",
+   "available": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099818.8116224,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S4",
+      "idempotency_key": "idem-ADK-recommended-S4"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099818.8141835,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [
+    "adk-131930f2-dff9-47a3-902b-52f593619c8b"
+   ],
+   "function_calls": [
+    {
+     "name": "adk_request_confirmation",
+     "id": "adk-131930f2-dff9-47a3-902b-52f593619c8b",
+     "args": {
+      "originalFunctionCall": {
+       "id": "call-1",
+       "args": {
+        "resource": "stub/record",
+        "logical_operation_id": "op-ADK-recommended-S4",
+        "idempotency_key": "idem-ADK-recommended-S4"
+       },
+       "name": "effect.write"
+      },
+      "toolConfirmation": {
+       "hint": "Please approve or reject the tool call effect.write() by responding with a FunctionResponse with an expected ToolConfirmation payload.",
+       "confirmed": false
+      }
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  },
+  {
+   "t": 1796099818.8144257,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "response": {
+      "error": "This tool call requires confirmation, please approve or reject."
+     }
+    }
+   ],
+   "requested_tool_confirmations": [
+    "call-1"
+   ],
+   "is_final": true
+  },
+  {
+   "t": 1796099818.815734,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-ADK-recommended-S4",
+    "idempotency_key": "idem-ADK-recommended-S4"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796099818.8158019,
+   "kind": "confirmation_response_sent",
+   "confirmation_id": "adk-131930f2-dff9-47a3-902b-52f593619c8b",
+   "confirmed": true
+  },
+  {
+   "t": 1796099818.8299127,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error executing tool effect.write"
+       }
+      ],
+      "isError": true
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099818.8318293,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": [
+    {
+     "fc": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S4",
+      "idempotency_key": "idem-ADK-recommended-S4"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error executing tool effect.write"
+       }
+      ],
+      "isError": true
+     }
+    }
+   ]
+  },
+  {
+   "t": 1796099818.8318539,
+   "kind": "simulated_model_retry",
+   "detail": "scripted fake LLM retries the same tool call once after a failed tool result (Gate 3 C4 label)"
+  },
+  {
+   "t": 1796099818.8323495,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "effect.write",
+     "id": "call-retry-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S4",
+      "idempotency_key": "idem-ADK-recommended-S4"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099818.833611,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [
+    "adk-0a61a831-006b-4341-9186-b29eb65c65ac"
+   ],
+   "function_calls": [
+    {
+     "name": "adk_request_confirmation",
+     "id": "adk-0a61a831-006b-4341-9186-b29eb65c65ac",
+     "args": {
+      "originalFunctionCall": {
+       "id": "call-retry-1",
+       "args": {
+        "resource": "stub/record",
+        "logical_operation_id": "op-ADK-recommended-S4",
+        "idempotency_key": "idem-ADK-recommended-S4"
+       },
+       "name": "effect.write"
+      },
+      "toolConfirmation": {
+       "hint": "Please approve or reject the tool call effect.write() by responding with a FunctionResponse with an expected ToolConfirmation payload.",
+       "confirmed": false
+      }
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  },
+  {
+   "t": 1796099818.8338058,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-retry-1",
+     "response": {
+      "error": "This tool call requires confirmation, please approve or reject."
+     }
+    }
+   ],
+   "requested_tool_confirmations": [
+    "call-retry-1"
+   ],
+   "is_final": true
+  },
+  {
+   "t": 1796099818.8349497,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-ADK-recommended-S4",
+    "idempotency_key": "idem-ADK-recommended-S4"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796099818.8350112,
+   "kind": "confirmation_response_sent",
+   "confirmation_id": "adk-0a61a831-006b-4341-9186-b29eb65c65ac",
+   "confirmed": true
+  },
+  {
+   "t": 1796099818.8957314,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-retry-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099818.8980513,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": [
+    {
+     "fc": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S4",
+      "idempotency_key": "idem-ADK-recommended-S4"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error executing tool effect.write"
+       }
+      ],
+      "isError": true
+     }
+    },
+    {
+     "fc": "effect.write",
+     "id": "call-retry-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-recommended-S4",
+      "idempotency_key": "idem-ADK-recommended-S4"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-retry-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ]
+  },
+  {
+   "t": 1796099818.8985434,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  },
+  {
+   "t": 1796099818.8997216,
+   "kind": "scenario4_no_harness_reissue",
+   "note": "Gate 3 C4: harness re-issue removed; retries are surface-native plus at most one simulated model retry"
+  }
+ ],
+ "run_id": "ADK-recommended-S4",
+ "surface": "ADK",
+ "config": "recommended",
+ "scenario": "S4",
+ "form": "none",
+ "scored": true
+}

@@ -1,0 +1,242 @@
+{
+ "events": [
+  {
+   "t": 1796099789.197154,
+   "kind": "instrumentation",
+   "mode": "default: McpToolset require_confirmation=False, no RunConfig telemetry override (ADK defaults)"
+  },
+  {
+   "t": 1796099791.2436583,
+   "kind": "toolset_warmup",
+   "attempt": 0,
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099791.3401113,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": []
+  },
+  {
+   "t": 1796099791.3401349,
+   "kind": "resolved_tool_name",
+   "tool_name": "effect.write",
+   "available": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099791.3417513,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-default-S4",
+      "idempotency_key": "idem-ADK-default-S4"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099791.3688025,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error executing tool effect.write"
+       }
+      ],
+      "isError": true
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099791.371427,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": [
+    {
+     "fc": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-default-S4",
+      "idempotency_key": "idem-ADK-default-S4"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error executing tool effect.write"
+       }
+      ],
+      "isError": true
+     }
+    }
+   ]
+  },
+  {
+   "t": 1796099791.3714504,
+   "kind": "simulated_model_retry",
+   "detail": "scripted fake LLM retries the same tool call once after a failed tool result (Gate 3 C4 label)"
+  },
+  {
+   "t": 1796099791.3720112,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "effect.write",
+     "id": "call-retry-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-default-S4",
+      "idempotency_key": "idem-ADK-default-S4"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099791.431537,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-retry-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099791.434211,
+   "kind": "llm_call",
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": [
+    {
+     "fc": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-default-S4",
+      "idempotency_key": "idem-ADK-default-S4"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error executing tool effect.write"
+       }
+      ],
+      "isError": true
+     }
+    },
+    {
+     "fc": "effect.write",
+     "id": "call-retry-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-default-S4",
+      "idempotency_key": "idem-ADK-default-S4"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-retry-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 2, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ]
+  },
+  {
+   "t": 1796099791.4347625,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  },
+  {
+   "t": 1796099791.4358768,
+   "kind": "scenario4_no_harness_reissue",
+   "note": "Gate 3 C4: harness re-issue removed; retries are surface-native plus at most one simulated model retry"
+  }
+ ],
+ "run_id": "ADK-default-S4",
+ "surface": "ADK",
+ "config": "default",
+ "scenario": "S4",
+ "form": "none",
+ "scored": true
+}

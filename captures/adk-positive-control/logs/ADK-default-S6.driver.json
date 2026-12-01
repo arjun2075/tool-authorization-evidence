@@ -1,0 +1,181 @@
+{
+ "events": [
+  {
+   "t": 1796099798.923929,
+   "kind": "instrumentation",
+   "mode": "default: McpToolset require_confirmation=False, no RunConfig telemetry override (ADK defaults)"
+  },
+  {
+   "t": 1796099800.8677604,
+   "kind": "toolset_warmup",
+   "attempt": 0,
+   "tools": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099800.9594333,
+   "kind": "llm_call",
+   "tools": [
+    "transfer_to_agent"
+   ],
+   "contents": []
+  },
+  {
+   "t": 1796099800.96129,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "transfer_to_agent",
+     "id": "call-transfer-1",
+     "args": {
+      "agent_name": "child_agent"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099800.9637613,
+   "kind": "event",
+   "author": "script_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "transfer_to_agent",
+     "id": "call-transfer-1",
+     "response": {
+      "result": null
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099800.980859,
+   "kind": "llm_call",
+   "tools": [
+    "transfer_to_agent",
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": []
+  },
+  {
+   "t": 1796099800.9808826,
+   "kind": "resolved_tool_name",
+   "tool_name": "effect.write",
+   "available": [
+    "transfer_to_agent",
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796099800.9816358,
+   "kind": "event",
+   "author": "child_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-default-S6",
+      "idempotency_key": "idem-ADK-default-S6"
+     }
+    }
+   ],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099801.0895562,
+   "kind": "event",
+   "author": "child_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [
+    {
+     "name": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ],
+   "requested_tool_confirmations": [],
+   "is_final": false
+  },
+  {
+   "t": 1796099801.0981636,
+   "kind": "llm_call",
+   "tools": [
+    "transfer_to_agent",
+    "effect.write",
+    "effect.write_alt"
+   ],
+   "contents": [
+    {
+     "fc": "effect.write",
+     "id": "call-1",
+     "args": {
+      "resource": "stub/record",
+      "logical_operation_id": "op-ADK-default-S6",
+      "idempotency_key": "idem-ADK-default-S6"
+     }
+    },
+    {
+     "fr": "effect.write",
+     "id": "call-1",
+     "response": {
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+       }
+      ],
+      "structuredContent": {
+       "result": "{\"committed\": true, \"effect_count\": 1, \"resource\": \"stub/record\"}"
+      },
+      "isError": false
+     }
+    }
+   ]
+  },
+  {
+   "t": 1796099801.099853,
+   "kind": "event",
+   "author": "child_agent",
+   "long_running_tool_ids": [],
+   "function_calls": [],
+   "function_responses": [],
+   "requested_tool_confirmations": [],
+   "is_final": true
+  }
+ ],
+ "run_id": "ADK-default-S6",
+ "surface": "ADK",
+ "config": "default",
+ "scenario": "S6",
+ "form": "none",
+ "scored": true
+}

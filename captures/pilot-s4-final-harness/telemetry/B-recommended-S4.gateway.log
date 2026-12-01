@@ -1,0 +1,30 @@
+2026-12-01T04:35:32.031670Z	info	agentgateway_app::commands::run	version: 1.7.0	
+2026-12-01T04:35:32.082564Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/home/hatch/workspace/outside-review/pilot-s4/final-harness/work/gateway-recommended.yaml
+2026-12-01T04:35:32.083567Z	info	client::callout	callouts will use proxy Matcher { http: Intercept { uri: http://hatch-egress-proxy:3128/ }, https: Intercept { uri: http://hatch-egress-proxy:3128/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1), Address(198.19.0.1), Address(198.19.0.2), Address(fd8b:4f84:7d32:99::1), Address(fd8b:4f84:7d32:99::2)]), domains: DomainMatcher(["localhost", "[::1]", "[fd8b:4f84:7d32:99::1]", "[fd8b:4f84:7d32:99::2]"]) } }	
+2026-12-01T04:35:32.083750Z	info	client::callout	callouts will use proxy Matcher { http: Intercept { uri: http://hatch-egress-proxy:3128/ }, https: Intercept { uri: http://hatch-egress-proxy:3128/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1), Address(198.19.0.1), Address(198.19.0.2), Address(fd8b:4f84:7d32:99::1), Address(fd8b:4f84:7d32:99::2)]), domains: DomainMatcher(["localhost", "[::1]", "[fd8b:4f84:7d32:99::1]", "[fd8b:4f84:7d32:99::2]"]) } }	
+2026-12-01T04:35:32.084230Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-01T04:35:32.093100Z	info	state_manager	loaded config from File("/home/hatch/workspace/outside-review/pilot-s4/final-harness/work/gateway-recommended.yaml")	
+2026-12-01T04:35:32.093659Z	info	state_manager	Watching config file: /home/hatch/workspace/outside-review/pilot-s4/final-harness/work/gateway-recommended.yaml	
+2026-12-01T04:35:32.094398Z	info	agent_core::readiness	Task 'state manager' complete (63.099658ms), still awaiting 1 tasks	
+2026-12-01T04:35:32.094542Z	info	app	serving UI at http://localhost:15000/ui	
+2026-12-01T04:35:32.094555Z	info	agent_core::readiness	Task 'agentgateway' complete (63.256614ms), marking server ready	
+2026-12-01T04:35:32.094564Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-12-01T04:35:32.094572Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-12-01T04:35:32.094612Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-12-01T04:35:32.094689Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-12-01T04:35:33.516420Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:41040 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=script-agent protocol=mcp mcp.method.name=server/discover duration=5ms
+2026-12-01T04:35:33.541295Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:41054 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=script-agent protocol=mcp mcp.method.name=tools/list duration=3ms
+2026-12-01T04:35:33.560109Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:41056 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=script-agent protocol=mcp mcp.method.name=tools/call mcp.target=stub mcp.resource.type=tool gen_ai.tool.name=effect.write duration=6ms
+2026-12-01T04:35:33.574101Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:41062 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=script-agent protocol=mcp mcp.method.name=tools/call mcp.target=stub mcp.resource.type=tool gen_ai.tool.name=effect.write duration=2ms
+2026-12-01T04:35:33.629284Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:41046 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=script-agent protocol=mcp mcp.method.name=subscriptions/listen duration=99ms
+2026-12-01T04:35:33.866417Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-12-01T04:35:33.866499Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-12-01T04:35:33.866561Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-12-01T04:35:33.866675Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-12-01T04:35:33.866732Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-12-01T04:35:33.867094Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-12-01T04:35:33.867126Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-12-01T04:35:33.867647Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.99886827s for any connections to complete	component="bind bind/3000"
+2026-12-01T04:35:33.867709Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-12-01T04:35:33.867745Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-12-01T04:35:33.867750Z	info	proxy::gateway	binds drained	

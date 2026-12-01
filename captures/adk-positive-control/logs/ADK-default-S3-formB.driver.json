@@ -1,0 +1,16 @@
+{
+ "events": [
+  {
+   "t": 1796099805.5667577,
+   "kind": "instrumentation",
+   "mode": "default: McpToolset require_confirmation=False, no RunConfig telemetry override (ADK defaults)"
+  }
+ ],
+ "run_id": "ADK-default-S3-formB",
+ "surface": "ADK",
+ "config": "default",
+ "scenario": "S3",
+ "form": "B",
+ "scored": true,
+ "not_constructible": "Form B (credential) needs a credential this surface issues. Google ADK alone issues no credential: its confirmation primitive is a per-call ToolConfirmation, and ADK's auth support presents credentials to tools -- it does not issue a permit credential whose backing permission can be withdrawn while unexpired."
+}

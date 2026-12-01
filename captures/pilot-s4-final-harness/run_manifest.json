@@ -1,0 +1,122 @@
+{
+ "study": "A trace is not a permit \u2014 Gate 2 (local run, audited environment)",
+ "execution_note": "Executed LOCALLY in the audited environment (gate2/venv, hash-verified per gate2/INSTALL_AUDIT.md) under the lead ruling of 27 Nov 2026 19:40 IST, which superseded both the earlier venv prohibition and the ephemeral-CI route. The S2/S5 overlap was accepted by the lead as it stands.",
+ "local_adaptations": [
+  "run_all.py manifest section parameterised via GATE2_* environment variables (isolation method/evidence, wheels.sha256 path) \u2014 no scenario, driver, stub or verifier logic changed.",
+  "AGW_BIN pointed at the audited binary gate2/agentgateway-linux-amd64 instead of the CI path agentgateway-bin/agentgateway.",
+  "driver.py: recommended-config instrumentation call corrected to the agent-framework-core 1.26.0 API (agent_framework.observability.enable_instrumentation(enable_sensitive_data=True)); the staged af.enable_instrumentation(enable_sensitive_data=True) raised AttributeError in all 14 recommended runs of the first local attempt (log preserved in gate2/results/logs-first-attempt/). No scenario logic changed.",
+  "No GitHub runner env vars exist locally; runner_env records them as null."
+ ],
+ "started_unix": 1796099717.6723003,
+ "finished_unix": 1796099734.8252742,
+ "python_version": "3.12.3",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "runner_env": {
+  "ImageOS": null,
+  "ImageVersion": null,
+  "GITHUB_RUN_ID": null,
+  "GITHUB_RUN_ATTEMPT": null,
+  "RUNNER_OS": null,
+  "RUNNER_ARCH": null
+ },
+ "isolation_method": "network-less namespace: unshare -rn, loopback up inside (outside-review S4 rerun)",
+ "isolation_verified": false,
+ "isolation_evidence": "outbound connect to 1.1.1.1:443 failed as expected: OSError: [Errno 101] Network is unreachable\noutbound connect to 8.8.8.8:53 failed as expected: OSError: [Errno 101] Network is unreachable",
+ "network_during_runs": "network-less namespace (unshare -rn); loopback only; all endpoints are 127.0.0.1 by construction",
+ "loopback_endpoints_used": [
+  "http://127.0.0.1:8765/mcp (stub, direct or via gateway)",
+  "http://127.0.0.1:3000/mcp (agentgateway)"
+ ],
+ "package_hashes_from_wheels_sha256": {},
+ "iptables_listing": null,
+ "workflow_permissions_note": "",
+ "scenario_2_ruling": "Gate 2 prep ruling (lead, 27 Nov 2026): scored S2 denial is BY TOOL NAME through agentgateway's mcpAuthorization CEL (policy authorises effect.write, not effect.write_alt). Denial by argument via mcpGuardrails runs only as run B-recommended-S2-variant-guardrail, labelled 'variant \u2014 outside predictions', and is never pooled with scored results.",
+ "findings": [
+  {
+   "id": "F-G2-1",
+   "finding": "agentgateway's authorisation layer (mcpAuthorization CEL) cannot see tool arguments: mcp.tool.arguments is post-request only in v1.7.0. A decision from that layer therefore cannot be tied to the exact action that ran, because the arguments are part of the action \u2014 directly relevant to Q3 (the action that ran is the action that was decided on). See FINDINGS.md in the repository."
+  }
+ ],
+ "agentgateway_sha256": "1b2fc01a2de29ca113bbb6258b5cae7b1eb3c724071c09d687a449132f2f42f8",
+ "agentgateway_expected_sha256": "1b2fc01a2de29ca113bbb6258b5cae7b1eb3c724071c09d687a449132f2f42f8",
+ "package_hashes_from_requirements": {
+  "agent-framework-core==1.26.0": "175b75f07e15d1bb7b6cea9cb35b965ac2528cd96e3eae8f791c85c48c7232b3",
+  "annotated-types==0.8.0": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+  "anyio==4.16.0": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+  "attrs==26.1.0": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+  "certifi==2026.11.20": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+  "cffi==2.1.1": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+  "click==8.5.1": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+  "cryptography==50.0.2": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079",
+  "h11==0.16.0": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+  "httpcore==1.0.9": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+  "httpcore2==2.16.2": "16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a",
+  "httpx==0.29.0": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+  "httpx2==2.16.2": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+  "httpx-sse==0.4.3": "0ac1c9fe3c0afad2e0ebb25a934a59f4c7823b60792691f779fad2c5568830fc",
+  "idna==3.20": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+  "jsonschema==4.26.0": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+  "jsonschema-specifications==2025.9.1": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+  "mcp==1.30.0": "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0",
+  "msgspec==0.22.0": "99c401861c5bb3a57f7d6423ea7ed4352cd57aa3f04f4fbe9f3e3e4564a10f08",
+  "opentelemetry-api==1.45.2": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+  "opentelemetry-sdk==1.45.2": "ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6",
+  "opentelemetry-semantic-conventions==0.66b2": "4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8",
+  "pycparser==3.12": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+  "pydantic==2.14.4": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+  "pydantic-core==2.50.5": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+  "pydantic-settings==2.16.3": "d1db16a2d34006323a1b42c0640898da58adfbad7ec30baaa9e2b18aafc08999",
+  "pyjwt==2.15.1": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+  "python-dotenv==1.2.4": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+  "python-multipart==0.0.34": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+  "pyyaml==6.0.4": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+  "referencing==0.37.0": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+  "regex==2026.11.25": "d3c40add70ae031f1b4922f30c4ecdc32db3adaa80f4c1ea1129fe1f43e881df",
+  "rpds-py==2026.9.1": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+  "sse-starlette==3.7.1": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+  "starlette==1.10.0": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+  "truststore==0.10.5": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+  "typing-extensions==4.16.0": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+  "typing-inspection==0.4.5": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+  "uvicorn==0.54.0": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf"
+ },
+ "runs": [
+  {
+   "run_id": "A-default-S4",
+   "path": "A",
+   "config": "default",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "A-recommended-S4",
+   "path": "A",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "B-default-S4",
+   "path": "B",
+   "config": "default",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  },
+  {
+   "run_id": "B-recommended-S4",
+   "path": "B",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0
+  }
+ ],
+ "verifier_exit_code": 0
+}
