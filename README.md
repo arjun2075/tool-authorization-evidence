@@ -83,7 +83,8 @@ files were reworded to describe the study in its own terms. No data
 value was changed: every verdict, count, hash, timestamp and identifier
 in the captures and manifests is as recorded, and the checker's outputs
 were regenerated with the released checker and are unchanged in every
-verdict (see `REPRODUCE.md`).
+verdict (see `REPRODUCE.md`). The checker's version string, which
+appears in stored outputs, names the working branch it was revised on.
 
 ## What is not here
 

@@ -1,0 +1,101 @@
+# Changelog
+
+What changed in each release of these study materials. Dates are the
+release dates. No verdict, count, hash or recorded value has changed
+in any release after the one that first published it.
+
+## v1.1.1 — 1 December 2026
+
+Wording only, so that the release describes the study in its own
+terms throughout. No data value changed, and every stored checker
+output is byte-for-byte as released in v1.1.0.
+
+- Note fields in two run manifests
+  (`captures/pilot-s4-final-harness/run_manifest.json` and
+  `captures/adk-positive-control/run_manifest.json`) reworded; one
+  manifest key renamed to the name the pilot manifest already uses
+  (`scenario_2_decision`).
+- Two commentary lines in `captures/strands-followup/TEST_OUTPUT.txt`
+  reworded. Every line the tests themselves printed is unchanged.
+- Comments in the checker sources and in `verify_reproduction.py`
+  reworded the same way. The checkers' version strings are not
+  comments: they are written into the stored outputs, so they are
+  unchanged (the README now says this in one sentence).
+- This changelog replaces the working notes file that previously sat
+  here, which described the work as unpublished. The work it described
+  is this release.
+
+## v1.1.0 — 1 December 2026
+
+Changes since v1.0.1.
+
+### Checker
+
+- Checker 3.1 (the v3.0 checker is preserved beside it): every verdict
+  states the fields compared to reach it; verdicts are also reported
+  per logical operation, so one decision covering an operation is
+  reported at operation level, not per attempt; the second question
+  is renamed "decision time established". The rule itself is
+  unchanged. Every capture set was rescored with the new outputs
+  beside the old ones; no run-level verdict changed in any capture
+  set (132 runs).
+- Checker 3.2 (the v3.1 checker is preserved beside it): a per-product
+  outcome field map — the field that carries a product's approval or
+  denial outcome is admitted only for that product's runs and only on
+  the record signature it travels on — and a tool-call identifier tie:
+  when both the decision record and the action record carry the
+  standard tool-call identifier, a mismatch means there is no tie.
+  Every capture set was rescored again (173 run-scorings, 144 unique
+  runs). No verdict changed in any original capture set; the changes
+  are confined to the positive-control sets below (Google ADK: 18
+  run-level changes; Strands: 1). The checker's test suite now has 64
+  checks (43 in v1.0.1).
+
+### New capture sets
+
+- `captures/pilot-s4-final-harness/` — the retry scenario rerun on the
+  two pilot products with the final harness, in which the harness no
+  longer re-issues the call itself. Every run shows 2 effects, down
+  from 3 in the pilot corpus and now comparable with the other
+  products; the verdict pattern is unchanged.
+- `captures/adk-positive-control/` — the patched Google ADK framework,
+  all six scenarios in both configurations, with ground truth
+  identical to the unpatched captures (the patch changes telemetry
+  only). Under checker 3.2, a decision obtained is established
+  wherever a confirmation happened, including on denied attempts, and
+  decision time is established where the tool-call identifier ties
+  the decision to the action.
+- `captures/strands-positive-control/` — the captures of the Strands
+  pull request as opened, converted to the checker's span format.
+  Under checker 3.2 the approved run establishes that a decision was
+  obtained; the denied run records nothing, because a denial produces
+  no tool span and no event.
+- `captures/pydantic-positive-control/` — end-to-end captures of the
+  patched Pydantic AI framework driven through its deferred-approval
+  flow, one approved run and one denied run, with telemetry, ground
+  truth, driver scripts and a report. Under checker 3.2 both runs
+  establish that a decision was obtained; the denied run's decision
+  record is the patch's event on the span it opens for the attempt,
+  and its ground truth is 0 effects.
+- `captures/strands-followup/` — the Strands follow-up change, prepared
+  separately from the pull request, which opens a span for a
+  hook-cancelled denied call and records the resolution on it; with
+  it, the denied run establishes that a decision was obtained. The
+  set carries the captures, the status note, the test output and the
+  follow-up diff.
+
+### Patches and licences
+
+- `patches/` — the diffs of the three patches (Google ADK, Strands
+  Agents, Pydantic AI) whose emitted records the positive-control
+  captures score. The Strands follow-up diff sits with its captures.
+  `NOTICE` names each project and its licence beside its diff.
+
+### Reproduction and citation
+
+- `verify_reproduction.py` now reproduces all three checker
+  generations and the new capture sets: 38 stored outputs (11 in
+  v1.0.1), verified from a fresh clone in a network-less namespace,
+  as is the 64-check test suite.
+- README links the paper's DOI; README, `REPRODUCE.md` and
+  `CITATION.cff` describe this release.

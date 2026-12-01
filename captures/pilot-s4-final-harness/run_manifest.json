@@ -1,6 +1,6 @@
 {
- "study": "A trace is not a permit \u2014 Gate 2 (local run, audited environment)",
- "execution_note": "Executed LOCALLY in the audited environment (gate2/venv, hash-verified per gate2/INSTALL_AUDIT.md) under the lead ruling of 27 Nov 2026 19:40 IST, which superseded both the earlier venv prohibition and the ephemeral-CI route. The S2/S5 overlap was accepted by the lead as it stands.",
+ "study": "A trace is not a permit \u2014 pilot S4 rerun with the final harness (local run, audited environment)",
+ "execution_note": "Executed LOCALLY in the audited environment (gate2/venv, hash-verified per gate2/INSTALL_AUDIT.md) under the study decision of 27 Nov 2026 19:40 IST, which superseded both the earlier venv prohibition and the ephemeral-CI route. The S2/S5 overlap was accepted by the author as it stands.",
  "local_adaptations": [
   "run_all.py manifest section parameterised via GATE2_* environment variables (isolation method/evidence, wheels.sha256 path) \u2014 no scenario, driver, stub or verifier logic changed.",
   "AGW_BIN pointed at the audited binary gate2/agentgateway-linux-amd64 instead of the CI path agentgateway-bin/agentgateway.",
@@ -19,7 +19,7 @@
   "RUNNER_OS": null,
   "RUNNER_ARCH": null
  },
- "isolation_method": "network-less namespace: unshare -rn, loopback up inside (outside-review S4 rerun)",
+ "isolation_method": "network-less namespace: unshare -rn, loopback up inside (S4 rerun with the final harness)",
  "isolation_verified": false,
  "isolation_evidence": "outbound connect to 1.1.1.1:443 failed as expected: OSError: [Errno 101] Network is unreachable\noutbound connect to 8.8.8.8:53 failed as expected: OSError: [Errno 101] Network is unreachable",
  "network_during_runs": "network-less namespace (unshare -rn); loopback only; all endpoints are 127.0.0.1 by construction",
@@ -30,7 +30,7 @@
  "package_hashes_from_wheels_sha256": {},
  "iptables_listing": null,
  "workflow_permissions_note": "",
- "scenario_2_ruling": "Gate 2 prep ruling (lead, 27 Nov 2026): scored S2 denial is BY TOOL NAME through agentgateway's mcpAuthorization CEL (policy authorises effect.write, not effect.write_alt). Denial by argument via mcpGuardrails runs only as run B-recommended-S2-variant-guardrail, labelled 'variant \u2014 outside predictions', and is never pooled with scored results.",
+ "scenario_2_decision": "pilot-study prep decision (study decision, 27 Nov 2026): scored S2 denial is BY TOOL NAME through agentgateway's mcpAuthorization CEL (policy authorises effect.write, not effect.write_alt). Denial by argument via mcpGuardrails runs only as run B-recommended-S2-variant-guardrail, labelled 'variant \u2014 outside predictions', and is never pooled with scored results.",
  "findings": [
   {
    "id": "F-G2-1",

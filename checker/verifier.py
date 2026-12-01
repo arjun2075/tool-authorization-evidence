@@ -1,4 +1,4 @@
-"""Study verifier v3.1 (outside-review branch). NO model.
+"""Study verifier v3.1. NO model.
 
 CHANGES IN 3.1 (outside review, Dec 2026; the v3.0 checker is preserved
 beside this file as verifier_v3_0.py and the v3.0 outputs are kept beside
@@ -227,7 +227,8 @@ CALL_ID_KEYS = ("gen_ai.tool.call.id",)
 # when the record matches the signature (record kind + span-event name).
 # route "message_part" / "gateway_log" entries document products whose
 # decision record travels by a generic record class admitted above.
-# Products not listed emit no outcome field the checker can read (Gate 3:
+# Products not listed emit no outcome field the checker can read (in the
+# surface runs:
 # LangGraph decisions survive only as unstructured span content;
 # LlamaIndex has no tool-approval primitive; Cerbos/Topaz are Layer B
 # inventory, not checker-scored telemetry).

@@ -1,5 +1,5 @@
 {
- "study": "A trace is not a permit -- Gate 3, Google ADK surface",
+ "study": "A trace is not a permit -- Google ADK surface (positive control)",
  "surface": "Google ADK (google-adk==2.15.1), reporting class: native instrumentation (built-in OpenTelemetry)",
  "started_unix": 1796099767.8914976,
  "finished_unix": 1796099837.056972,
@@ -41,7 +41,7 @@
  },
  "package_hashes": {},
  "hash_audit": "gate3/results/adk/logs/hash_audit.json -- every wheel's sha256 compared against the PyPI JSON API digest for the exact filename BEFORE install; all matched",
- "q2_rule_change_note": "Q2 was TIGHTENED after the Gate 2 pilot, on 27 Nov 2026 (lead ruling 22:41 IST), BECAUSE of the replayed approval in A-recommended-S3-formA -- NOT because of any prediction. Tightened Q2 requires a decision event carrying its own timestamp and belonging to this action instance; message-content records carry no time of their own.",
+ "q2_rule_change_note": "Q2 was TIGHTENED after the pilot study, on 27 Nov 2026 (study decision 22:41 IST), BECAUSE of the replayed approval in A-recommended-S3-formA -- NOT because of any prediction. Tightened Q2 requires a decision event carrying its own timestamp and belonging to this action instance; message-content records carry no time of their own.",
  "config_definitions": {
   "default": "McpToolset require_confirmation=False (ADK default; no decision point); no RunConfig telemetry override",
   "recommended": "McpToolset require_confirmation=True (ADK documented tool confirmation primitive; approver answers the adk_request_confirmation call with a ToolConfirmation payload) + RunConfig TelemetryConfig capture_message_content=SPAN_AND_EVENT (fullest documented content-capture setting)"
@@ -51,7 +51,7 @@
   "Stub run with the pilot venv python (gate2/venv) per the shared harness note; driver run with the ADK surface venv python. The ADK venv also contains mcp 2.3.0 + opentelemetry-sdk 1.45.2, hash-audited in the same wheel set.",
   "S3 formA reuse vehicle: ADK 2.15.1 has no standing-rule/always-approve mechanism (ToolConfirmation is per-call, bound to the original function call id+args; consumed confirmations are dropped by the framework's request-confirmation processor). The separable decision obtained in phase 1 (the ToolConfirmation response) is re-presented verbatim for the second action after withdrawal.",
   "S6 delegation uses ADK's framework-native sub_agents + built-in transfer_to_agent tool (AgentTool is documented in the installed package as discouraged in favour of sub-agent delegation).",
-  "Scripted model is a BaseLlm subclass (ADK's documented model plug-in point) returning predetermined function calls; its single retry after a failed tool result in S4 is logged as simulated_model_retry (Gate 3 C4). No harness re-issue anywhere."
+  "Scripted model is a BaseLlm subclass (ADK's documented model plug-in point) returning predetermined function calls; its single retry after a failed tool result in S4 is logged as simulated_model_retry (correction C4). No harness re-issue anywhere."
  ],
  "runs": [
   {

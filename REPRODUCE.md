@@ -47,4 +47,4 @@ The two `verifier_output_diagnostic.json` files (in
 are stored for the record and are not covered by the check: they were
 produced by a one-key diagnostic variant of the checker that is not
 included in this release (checker 3.2 supersedes it — see
-`BRANCH_NOTES.md`).
+`CHANGELOG.md`).

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 VERIFIER = ROOT / "checker" / "verifier.py"
 VERIFIER_V30 = ROOT / "checker" / "verifier_v3_0.py"
 
-# Outside-review branch: the v3.1 outputs sit beside the v3.0 ones and are
+# The v3.1 outputs sit beside the v3.0 ones and are
 # reproduced by the v3.1 checker; the v3.0 outputs are reproduced by the
 # preserved v3.0 checker (checker/verifier_v3_0.py).
 SETS_V31 = [(d, n.replace(".json", "_v3.1.json"), r) for d, n, r in [

@@ -1,4 +1,4 @@
-"""Study verifier v3.1 (outside-review branch). NO model.
+"""Study verifier v3.1. NO model.
 
 CHANGES IN 3.1 (outside review, Dec 2026; the v3.0 checker is preserved
 beside this file as verifier_v3_0.py and the v3.0 outputs are kept beside

@@ -38,7 +38,7 @@ Success: no issues found in 1 source file
 === ALL DONE ===
 
 === Test runs (narrowing commit e64e8f55c, 1 Dec 2026) ===
-The lead's baseline for comparison: 188 passing on the branch vs 184 on main
+The baseline for comparison: 188 passing on the branch vs 184 on main
 for the affected-files suite, before this narrowing.
 
 --- Negative control: the new test against the pre-narrowing code ---
@@ -70,6 +70,6 @@ pyproject.toml: note: unused section(s): module = ['cedar_mcp_schema_generator',
 Success: no issues found in 1 source file
 === ALL DONE ===
 
-Delta vs the lead's baseline: affected files 189 vs 188 on the pre-narrowing
+Delta vs the baseline: affected files 189 vs 188 on the pre-narrowing
 branch (184 on main) — the +1 is the new negative test; interrupt-resolution
 tests 5 vs 4; directory regression 250 vs 249. No other count moved.
