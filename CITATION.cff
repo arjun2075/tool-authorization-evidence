@@ -5,7 +5,7 @@ authors:
   - family-names: Garg
     given-names: Arjun
     orcid: https://orcid.org/0009-0003-3474-0840
-version: 1.0.1
+version: 1.1.0
 date-released: 2026-12-01
 license: Apache-2.0
 repository-code: "https://github.com/arjun2075/tool-authorization-evidence"
@@ -17,9 +17,12 @@ keywords:
   - OpenTelemetry
 abstract: >-
   Study materials for Auditing Tool Authorization in Agent Telemetry:
-  the scripted harness, the field-based checker (v3.0) with its tests,
+  the scripted harness, the field-based checker (v3.2, with v3.1 and
+  v3.0 preserved beside it) with its tests,
   the study manifest, and the sanitised captures (telemetry, ground
   truth, checker outputs and hash audits) for ten scored capture sets
   across eight agent frameworks and two policy engines, plus gateway
-  composition probes. The included checker reproduces every included
-  checker output from the included captures.
+  composition probes and the positive-control captures for the three
+  patched frameworks, with the patches' diffs. The included checkers
+  reproduce the 38 stored checker outputs covered by REPRODUCE.md from
+  the included captures.

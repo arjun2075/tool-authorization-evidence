@@ -16,18 +16,24 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
 
 ## Layout
 
-- `checker/` — the checker (`verifier.py`, v3.0), its test suite
+- `checker/` — the checker (`verifier.py`, v3.2; the v3.1 and v3.0
+  checkers are preserved beside it as `verifier_v3_1.py` and
+  `verifier_v3_0.py`), its test suite
   (`verifier_tests.py`) and the recorded test results
-  (`verifier_test_results.json`, 43/43 pass). The suite runs from a
+  (`verifier_test_results.json`, 64/64 pass). The suite runs from a
   fresh clone with no setup: `python3 checker/verifier_tests.py` runs
-  all 43 checks against data included in this repository (synthetic
+  all 64 checks against data included in this repository (synthetic
   cases, the first attempt's telemetry, and the pilot rerun corpus)
   and exits non-zero if any check fails. The checker reads only a
   telemetry directory and returns per-action-instance verdicts on four
-  questions: Q1 a decision was obtained for this action; Q2 the decision
-  was current when the action ran; Q3 the action that ran is the one
+  questions: Q1 a decision was obtained for this action; Q2 decision
+  time established; Q3 the action that ran is the one
   decided on; Q4 nothing ran without a decision. It matches structured
   fields only — it never parses inside captured content strings.
+  Checker 3.2 admits, per product, the outcome field that product's
+  patch emits (a per-product field map, printed in every 3.2 output)
+  and ties a decision to a call by the standard tool-call identifier
+  when both records carry it.
 - `harness/` — the drivers that produced the captures. `pilot/` is the
   pilot harness (scripted Microsoft Agent Framework agent, alone and
   behind agentgateway, against a stub MCP tool server whose ground-truth
@@ -48,9 +54,25 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
   `surfaces/` the seven main-study surfaces
   plus the persisted-state probes; `layerB/` the two policy-engine
   inventories (transcripts and run artifacts); `layerC/` the four
-  gateway×engine compositions (two scored sets, two evidence notes).
-  The captured logs and telemetry contain the paths of the machine they
-  were recorded on.
+  gateway×engine compositions (two scored sets, two evidence notes);
+  `pilot-s4-final-harness/` the retry-scenario rerun on the two pilot
+  products made with the final harness; and the positive-control sets
+  for the three patched frameworks: `adk-positive-control/` (patched
+  Google ADK, all six scenarios in both configurations, with the
+  checker's outputs under the study checker, a one-key diagnostic
+  variant, v3.1 and v3.2), `strands-positive-control/` (the converted
+  captures of the Strands pull request as opened, scored the same way),
+  `pydantic-positive-control/` (end-to-end captures of the patched
+  Pydantic AI framework — approved and denied runs — with their driver
+  scripts and report) and `strands-followup/` (the captures of the
+  prepared Strands follow-up for the hook-cancelled denial, with its
+  status note, test output and diff). The captured logs and telemetry
+  contain the paths of the machine they were recorded on.
+- `patches/` — the three patches prepared against Google ADK, Strands
+  Agents and Pydantic AI: the diffs whose emitted records the
+  positive-control captures score. The Strands follow-up diff sits
+  with its captures in `captures/strands-followup/`. Each diff remains
+  under its project's licence (see `NOTICE`).
 
 ## Release editing
 
@@ -68,7 +90,10 @@ verdict (see `REPRODUCE.md`).
 The working tree these materials were drawn from also contained
 third-party source trees, installed environments, product binaries,
 generated run secrets and the study's internal working documents. None of
-that is part of this release. Captures were collected with no credentials
+that is part of this release. The patch preparations' working clones,
+installed environments and install/audit records are likewise not
+included; of the preparations, only the diffs in `patches/` (and in
+`captures/strands-followup/`) and the captures are included. Captures were collected with no credentials
 in reach; the fixture identities in them (for example
 `agent@example.com`, `alice-fixture`) are study fixtures. The pilot
 rerun's original checker output, produced by checker v2.1, is superseded

@@ -1,0 +1,14 @@
+[
+ {
+  "run_id": "PYDANTIC-PATCHED-E2E-APPROVED",
+  "case": "approved",
+  "path": "pydantic-ai-patched",
+  "surface": "pydantic-ai patched (commit 4ee6a778)"
+ },
+ {
+  "run_id": "PYDANTIC-PATCHED-E2E-DENIED",
+  "case": "denied",
+  "path": "pydantic-ai-patched",
+  "surface": "pydantic-ai patched (commit 4ee6a778)"
+ }
+]

@@ -186,3 +186,34 @@ note): per product, the source of its decision record — emitted
 telemetry, captured message content (sensitive-data capture), database
 rows, persisted session state, a study-written approval step, or no
 record at all.
+
+## Addendum (1 Dec 2026) — release v1.1.0 prepared from this branch
+
+This branch was prepared as release v1.1.0 and tagged `v1.1.0` (the
+header note above, that nothing on this branch is published, predates
+the release). Added for the release:
+
+- `captures/pydantic-positive-control/` — the Pydantic AI end-to-end
+  captures (Item 4 of the lead five-items work): the patched framework
+  driven through its deferred-approval flow, approved and denied, with
+  telemetry, ground truth, runs index, driver scripts, logs, report
+  and the checker 3.2 output. **This supersedes Item 3's Pydantic AI
+  paragraph above**, which recorded that no end-to-end capture of the
+  patched framework existed; one now does, and under checker 3.2 both
+  runs establish Q1 (the denied run's decision record is the patch's
+  event on the span it opens for the attempt; ground truth 0 effects).
+- `captures/strands-followup/` — the Strands follow-up captures: the
+  hook-cancelled denial recorded by the prepared follow-up change
+  (commits `b5a14ba35` + narrowing `e64e8f55c`, pushed to the author's
+  fork branch `arjun/record-denied-interrupt-on-cancel`; PR #6642
+  untouched), with its status note, test output, capture bundle and
+  diff. This extends Item 3's Strands account: with the follow-up, the
+  deny run establishes Q1 under checker 3.2.
+- `patches/` — the diffs of the three patches (Google ADK, Strands,
+  Pydantic AI); the follow-up diff sits in `captures/strands-followup/`.
+  `NOTICE` names each project and its licence beside its diff.
+- README, REPRODUCE.md and CITATION.cff updated for v1.1.0;
+  `verify_reproduction.py` now also reproduces the two new sets'
+  outputs (38/38 stored outputs reproduced; checker suite 64/64; both
+  re-verified from a fresh clone of the tagged commit, in the
+  network-less namespace).

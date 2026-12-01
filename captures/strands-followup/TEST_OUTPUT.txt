@@ -1,0 +1,75 @@
+=== Environment ===
+Python 3.12.3
+venv: ~/workspace/trace-not-permit/pr-prep/strands-denial/venv
+Install (network allowed, install only): pip install -e ".[all]" from the fresh clone
+  repo/strands-py (current main 0ad3bd71f + PR #6642 patch + follow-up change),
+  plus pytest>=9,<10 pytest-asyncio>=1,<1.5 pytest-timeout>=2,<3 pytest-xdist>=3,<4
+  pytest-rerunfailures>=15,<16 moto>=5.1,<6 ruff>=0.16,<0.18 mypy>=2,<3
+  -> strands-agents 1.68.1.dev20+g8efc368ea.d20261201 (editable, fresh clone)
+
+=== Hash audit (gate2 method: sha256 of each downloaded file vs PyPI's published digest) ===
+176 distribution files audited (every installed distribution except strands-agents
+itself, which is the local editable source under test): 176 match, 0 mismatches.
+Detail: wheel_audit.json (script: audit_wheels.py; freeze: installed-freeze.txt).
+
+=== Isolation ===
+All test runs executed under: unshare -rn (user+network namespace, loopback only)
+
+=== Test runs (follow-up commit b5a14ba35, pre-narrowing) ===
+=== 1. Interrupt-resolution tests only ===
+....                                                                     [100%]
+4 passed, 184 deselected in 0.45s
+=== 2. Directly affected test files ===
+........................................................................ [ 76%]
+............................................                             [100%]
+188 passed in 2.28s
+=== 3. Directory regression: executors + telemetry ===
+........................................................................ [ 86%]
+.................................                                        [100%]
+249 passed in 3.29s
+=== 4. Interrupt types ===
+......                                                                   [100%]
+6 passed in 0.46s
+=== 5. Format / lint / types ===
+2 files already formatted
+All checks passed!
+pyproject.toml: note: unused section(s): module = ['cedar_mcp_schema_generator', 'cedarpy', 'genai_prices.*', 'strands.tools.mcp._compat', 'strands.tools.mcp.mcp_client', 'strands.tools.mcp.mcp_instrumentation', 'strands.tools.mcp.mcp_tasks']
+Success: no issues found in 1 source file
+=== ALL DONE ===
+
+=== Test runs (narrowing commit e64e8f55c, 1 Dec 2026) ===
+The lead's baseline for comparison: 188 passing on the branch vs 184 on main
+for the affected-files suite, before this narrowing.
+
+--- Negative control: the new test against the pre-narrowing code ---
+With strands-py/src/strands/tools/executors/_executor.py stashed back to
+b5a14ba35 (span created for every hook-cancelled call), the new test fails:
+    FAILED tests/strands/tools/executors/test_executor.py::test_executor_stream_with_trace_records_no_interrupt_resolution_on_hook_cancel_without_interrupt
+    1 failed, 52 deselected in 0.22s
+(mock assertion: start_tool_call_span was called — the span existed with no
+interrupt). With the narrowing restored, it passes (run 1 below).
+
+=== 1. Interrupt-resolution tests only ===
+.....                                                                    [100%]
+5 passed, 184 deselected in 0.19s
+=== 2. Directly affected test files ===
+........................................................................ [ 76%]
+.............................................                            [100%]
+189 passed in 2.09s
+=== 3. Directory regression: executors + telemetry ===
+........................................................................ [ 86%]
+..................................                                       [100%]
+250 passed in 3.03s
+=== 4. Interrupt types ===
+......                                                                   [100%]
+6 passed in 0.49s
+=== 5. Format / lint / types ===
+2 files already formatted
+All checks passed!
+pyproject.toml: note: unused section(s): module = ['cedar_mcp_schema_generator', 'cedarpy', 'genai_prices.*', 'strands.tools.mcp._compat', 'strands.tools.mcp.mcp_client', 'strands.tools.mcp.mcp_instrumentation', 'strands.tools.mcp.mcp_tasks']
+Success: no issues found in 1 source file
+=== ALL DONE ===
+
+Delta vs the lead's baseline: affected files 189 vs 188 on the pre-narrowing
+branch (184 on main) — the +1 is the new negative test; interrupt-resolution
+tests 5 vs 4; directory regression 250 vs 249. No other count moved.

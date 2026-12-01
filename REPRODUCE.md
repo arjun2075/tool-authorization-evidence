@@ -1,7 +1,11 @@
 # Reproducing the checker outputs
 
-The checker (`checker/verifier.py`, v3.0, Python 3, standard library only,
-no model) reads a telemetry directory and writes a JSON verdict file:
+The current checker (`checker/verifier.py`, v3.2, Python 3, standard
+library only, no model) reads a telemetry directory and writes a JSON
+verdict file. The v3.1 and v3.0 checkers are preserved beside it as
+`checker/verifier_v3_1.py` and `checker/verifier_v3_0.py`, and each
+generation's stored outputs are reproduced by that generation's
+checker.
 
 ```
 python3 checker/verifier.py <telemetry_dir> <out.json> <runs_index.json> <rule>
@@ -28,8 +32,19 @@ A re-run anywhere else reproduces every field exactly except
 python3 verify_reproduction.py
 ```
 
-This re-runs the checker over every capture set in `captures/` that
-carries a stored checker output — the pilot corpus under both Q2 rules,
-the seven main-study surfaces, and the two scored Layer C compositions
-(10 capture sets, 11 output files) — and reports PASS/FAIL per file. It
-needs no network and writes only to a temporary directory.
+This re-runs the checkers over every capture set in `captures/` that
+carries a stored checker output covered by the check — the pilot corpus
+under both Q2 rules, the seven main-study surfaces and the two scored
+Layer C compositions under all three checker generations; the v3.1 and
+v3.2 outputs of the pilot S4 final-harness set; the ADK and Strands
+positive-control outputs under v3.1 and v3.2; and the v3.2 outputs of
+the Pydantic AI end-to-end set and the Strands follow-up set (38 stored
+outputs in all) — and reports PASS/FAIL per file. It needs no network
+and writes only to a temporary directory.
+
+The two `verifier_output_diagnostic.json` files (in
+`captures/adk-positive-control/` and `captures/strands-positive-control/`)
+are stored for the record and are not covered by the check: they were
+produced by a one-key diagnostic variant of the checker that is not
+included in this release (checker 3.2 supersedes it — see
+`BRANCH_NOTES.md`).

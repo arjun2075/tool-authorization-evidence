@@ -1,0 +1,16 @@
+[
+ {
+  "run_id": "PYDANTIC-PATCHED-E2E-APPROVED",
+  "case": "approved",
+  "driver_exit_code": 0,
+  "ground_truth_tool_executions": 1,
+  "spans_captured": 5
+ },
+ {
+  "run_id": "PYDANTIC-PATCHED-E2E-DENIED",
+  "case": "denied",
+  "driver_exit_code": 0,
+  "ground_truth_tool_executions": 0,
+  "spans_captured": 5
+ }
+]

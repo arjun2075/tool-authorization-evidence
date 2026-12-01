@@ -1,0 +1,599 @@
+{
+ "meta": {
+  "strands_file": "/home/hatch/workspace/trace-not-permit/pr-prep/strands-denial/repo/strands-py/src/strands/__init__.py",
+  "strands_version": "unknown",
+  "tracer_has_resolution_method": true
+ },
+ "runs": [
+  {
+   "run": "approve-run",
+   "decision": "approve",
+   "spans": [
+    {
+     "name": "chat",
+     "span_id": "9636cf3f25efb0b5",
+     "trace_id": "58d4965e073a5704ed9c14a7eb5da4e5",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.758136+00:00",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.758785+00:00",
+      "gen_ai.usage.prompt_tokens": 1,
+      "gen_ai.usage.input_tokens": 1,
+      "gen_ai.usage.completion_tokens": 1,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.total_tokens": 2,
+      "gen_ai.server.request.duration": 1
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "finish_reason": "tool_use",
+        "message": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_event_loop_cycle",
+     "span_id": "066b08c5722841cb",
+     "trace_id": "58d4965e073a5704ed9c14a7eb5da4e5",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.757718+00:00",
+      "gen_ai.operation.name": "execute_event_loop_cycle",
+      "gen_ai.system": "strands-agents",
+      "event_loop.cycle_id": "f7a2da51-d135-45f1-884a-77388f907552",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.759869+00:00"
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "invoke_agent capture-agent",
+     "span_id": "22b4a1cc7c3f33db",
+     "trace_id": "58d4965e073a5704ed9c14a7eb5da4e5",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.757190+00:00",
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.agent.name": "capture-agent",
+      "gen_ai.agent.tools": "[\"transfer_funds\"]",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.760182+00:00",
+      "gen_ai.usage.prompt_tokens": 1,
+      "gen_ai.usage.completion_tokens": 1,
+      "gen_ai.usage.input_tokens": 1,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.total_tokens": 2,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read_input_tokens": 0,
+      "gen_ai.usage.cache_write_input_tokens": 0
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "[{'id': 'v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079', 'name': 'tool_approval', 'reason': {'tool': 'transfer_funds', 'input': {'amount': 50, 'destination': 'supplier-a'}, 'question': 'approve this tool call?'}, 'response': None}]",
+        "finish_reason": "interrupt"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_tool transfer_funds",
+     "span_id": "37360c947e12f5f9",
+     "trace_id": "41126c75b4bc84af33f2b0768249b2f0",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.762197+00:00",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.tool.name": "transfer_funds",
+      "gen_ai.tool.call.id": "call-1",
+      "gen_ai.tool.description": "Transfer funds to a supplier.",
+      "gen_ai.tool.json_schema": "{\"properties\": {\"amount\": {\"description\": \"Parameter amount\", \"type\": \"integer\"}, \"destination\": {\"description\": \"Parameter destination\", \"type\": \"string\"}}, \"required\": [\"amount\", \"destination\"], \"type\": \"object\"}",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.763633+00:00",
+      "gen_ai.tool.status": "success"
+     },
+     "events": [
+      {
+       "name": "gen_ai.tool.message",
+       "attributes": {
+        "role": "tool",
+        "content": "{\"amount\": 50, \"destination\": \"supplier-a\"}",
+        "id": "call-1"
+       }
+      },
+      {
+       "name": "strands.interrupt.resolution",
+       "attributes": {
+        "strands.interrupt.outcome": "approve",
+        "gen_ai.tool.name": "transfer_funds",
+        "gen_ai.tool.call.id": "call-1",
+        "strands.interrupt.id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "[{\"text\": \"transferred\"}]",
+        "id": "call-1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_event_loop_cycle",
+     "span_id": "9d64fde92557abf9",
+     "trace_id": "41126c75b4bc84af33f2b0768249b2f0",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.761619+00:00",
+      "gen_ai.operation.name": "execute_event_loop_cycle",
+      "gen_ai.system": "strands-agents",
+      "event_loop.cycle_id": "243793a1-062c-4bc1-95ef-fe47787a72c2",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.764183+00:00"
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.assistant.message",
+       "attributes": {
+        "content": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]",
+        "tool.result": "[{\"toolResult\": {\"toolUseId\": \"call-1\", \"status\": \"success\", \"content\": [{\"text\": \"transferred\"}]}}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "chat",
+     "span_id": "2eae30aa17fbaf96",
+     "trace_id": "41126c75b4bc84af33f2b0768249b2f0",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.764755+00:00",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.765304+00:00",
+      "gen_ai.usage.prompt_tokens": 1,
+      "gen_ai.usage.input_tokens": 1,
+      "gen_ai.usage.completion_tokens": 1,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.total_tokens": 2,
+      "gen_ai.server.request.duration": 1
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.assistant.message",
+       "attributes": {
+        "content": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      },
+      {
+       "name": "gen_ai.tool.message",
+       "attributes": {
+        "content": "[{\"toolResult\": {\"toolUseId\": \"call-1\", \"status\": \"success\", \"content\": [{\"text\": \"transferred\"}]}}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "finish_reason": "end_turn",
+        "message": "[{\"text\": \"done\"}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_event_loop_cycle",
+     "span_id": "fa819e15bfc7ec8b",
+     "trace_id": "41126c75b4bc84af33f2b0768249b2f0",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.764353+00:00",
+      "gen_ai.operation.name": "execute_event_loop_cycle",
+      "gen_ai.system": "strands-agents",
+      "event_loop.cycle_id": "49038d0c-4f0c-486b-a038-9184a311547e",
+      "event_loop.parent_cycle_id": "243793a1-062c-4bc1-95ef-fe47787a72c2",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.765470+00:00"
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.assistant.message",
+       "attributes": {
+        "content": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      },
+      {
+       "name": "gen_ai.tool.message",
+       "attributes": {
+        "content": "[{\"toolResult\": {\"toolUseId\": \"call-1\", \"status\": \"success\", \"content\": [{\"text\": \"transferred\"}]}}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "invoke_agent capture-agent",
+     "span_id": "670d977156e78d19",
+     "trace_id": "41126c75b4bc84af33f2b0768249b2f0",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.761395+00:00",
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.agent.name": "capture-agent",
+      "gen_ai.agent.tools": "[\"transfer_funds\"]",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.765759+00:00",
+      "gen_ai.usage.prompt_tokens": 2,
+      "gen_ai.usage.completion_tokens": 2,
+      "gen_ai.usage.input_tokens": 2,
+      "gen_ai.usage.output_tokens": 2,
+      "gen_ai.usage.total_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read_input_tokens": 0,
+      "gen_ai.usage.cache_write_input_tokens": 0
+     },
+     "events": [
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "done\n",
+        "finish_reason": "end_turn"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "run": "deny-run",
+   "decision": "deny",
+   "spans": [
+    {
+     "name": "chat",
+     "span_id": "4a3a68102decaa42",
+     "trace_id": "70ebff925b760ba785dc09380fe6db36",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.770568+00:00",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.770857+00:00",
+      "gen_ai.usage.prompt_tokens": 1,
+      "gen_ai.usage.input_tokens": 1,
+      "gen_ai.usage.completion_tokens": 1,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.total_tokens": 2,
+      "gen_ai.server.request.duration": 1
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "finish_reason": "tool_use",
+        "message": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_event_loop_cycle",
+     "span_id": "ccef8070be708f92",
+     "trace_id": "70ebff925b760ba785dc09380fe6db36",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.770268+00:00",
+      "gen_ai.operation.name": "execute_event_loop_cycle",
+      "gen_ai.system": "strands-agents",
+      "event_loop.cycle_id": "14f5caf2-76c6-4515-a8da-fe3e16a064d2",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.773840+00:00"
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "invoke_agent capture-agent",
+     "span_id": "662b0f56f43120f0",
+     "trace_id": "70ebff925b760ba785dc09380fe6db36",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.770007+00:00",
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.agent.name": "capture-agent",
+      "gen_ai.agent.tools": "[\"transfer_funds\"]",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.774140+00:00",
+      "gen_ai.usage.prompt_tokens": 1,
+      "gen_ai.usage.completion_tokens": 1,
+      "gen_ai.usage.input_tokens": 1,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.total_tokens": 2,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read_input_tokens": 0,
+      "gen_ai.usage.cache_write_input_tokens": 0
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "[{'id': 'v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079', 'name': 'tool_approval', 'reason': {'tool': 'transfer_funds', 'input': {'amount': 50, 'destination': 'supplier-a'}, 'question': 'approve this tool call?'}, 'response': None}]",
+        "finish_reason": "interrupt"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_tool transfer_funds",
+     "span_id": "ed50389f46943980",
+     "trace_id": "f9a58f375baf2454a5f8ebbf18671f09",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.776240+00:00",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.tool.name": "transfer_funds",
+      "gen_ai.tool.call.id": "call-1",
+      "gen_ai.tool.description": "Transfer funds to a supplier.",
+      "gen_ai.tool.json_schema": "{\"properties\": {\"amount\": {\"description\": \"Parameter amount\", \"type\": \"integer\"}, \"destination\": {\"description\": \"Parameter destination\", \"type\": \"string\"}}, \"required\": [\"amount\", \"destination\"], \"type\": \"object\"}",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.776409+00:00",
+      "gen_ai.tool.status": "error"
+     },
+     "events": [
+      {
+       "name": "gen_ai.tool.message",
+       "attributes": {
+        "role": "tool",
+        "content": "{\"amount\": 50, \"destination\": \"supplier-a\"}",
+        "id": "call-1"
+       }
+      },
+      {
+       "name": "strands.interrupt.resolution",
+       "attributes": {
+        "strands.interrupt.outcome": "deny",
+        "gen_ai.tool.name": "transfer_funds",
+        "gen_ai.tool.call.id": "call-1",
+        "strands.interrupt.id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "[{\"text\": \"tool call not approved\"}]",
+        "id": "call-1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_event_loop_cycle",
+     "span_id": "e27dd495a3f11520",
+     "trace_id": "f9a58f375baf2454a5f8ebbf18671f09",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.775584+00:00",
+      "gen_ai.operation.name": "execute_event_loop_cycle",
+      "gen_ai.system": "strands-agents",
+      "event_loop.cycle_id": "ebbb724a-f106-49a7-8cd5-7e855a6d8b09",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.776820+00:00"
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.assistant.message",
+       "attributes": {
+        "content": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]",
+        "tool.result": "[{\"toolResult\": {\"toolUseId\": \"call-1\", \"status\": \"error\", \"content\": [{\"text\": \"tool call not approved\"}]}}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "chat",
+     "span_id": "ecdb9fc351b25a53",
+     "trace_id": "f9a58f375baf2454a5f8ebbf18671f09",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.777560+00:00",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.777925+00:00",
+      "gen_ai.usage.prompt_tokens": 1,
+      "gen_ai.usage.input_tokens": 1,
+      "gen_ai.usage.completion_tokens": 1,
+      "gen_ai.usage.output_tokens": 1,
+      "gen_ai.usage.total_tokens": 2,
+      "gen_ai.server.request.duration": 1
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.assistant.message",
+       "attributes": {
+        "content": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      },
+      {
+       "name": "gen_ai.tool.message",
+       "attributes": {
+        "content": "[{\"toolResult\": {\"toolUseId\": \"call-1\", \"status\": \"error\", \"content\": [{\"text\": \"tool call not approved\"}]}}]"
+       }
+      },
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "finish_reason": "end_turn",
+        "message": "[{\"text\": \"done\"}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "execute_event_loop_cycle",
+     "span_id": "3df5b7d463348ddf",
+     "trace_id": "f9a58f375baf2454a5f8ebbf18671f09",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.776944+00:00",
+      "gen_ai.operation.name": "execute_event_loop_cycle",
+      "gen_ai.system": "strands-agents",
+      "event_loop.cycle_id": "f346ac27-71c8-4350-b756-6a4b7dfd0608",
+      "event_loop.parent_cycle_id": "ebbb724a-f106-49a7-8cd5-7e855a6d8b09",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.778054+00:00"
+     },
+     "events": [
+      {
+       "name": "gen_ai.user.message",
+       "attributes": {
+        "content": "[{\"text\": \"pay the supplier\"}]"
+       }
+      },
+      {
+       "name": "gen_ai.assistant.message",
+       "attributes": {
+        "content": "[{\"toolUse\": {\"toolUseId\": \"call-1\", \"name\": \"transfer_funds\", \"input\": {\"amount\": 50, \"destination\": \"supplier-a\"}}}]"
+       }
+      },
+      {
+       "name": "gen_ai.tool.message",
+       "attributes": {
+        "content": "[{\"toolResult\": {\"toolUseId\": \"call-1\", \"status\": \"error\", \"content\": [{\"text\": \"tool call not approved\"}]}}]"
+       }
+      }
+     ]
+    },
+    {
+     "name": "invoke_agent capture-agent",
+     "span_id": "6cbdb4c0ddfd85d8",
+     "trace_id": "f9a58f375baf2454a5f8ebbf18671f09",
+     "attributes": {
+      "gen_ai.event.start_time": "2026-12-01T07:09:39.775227+00:00",
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.system": "strands-agents",
+      "gen_ai.agent.name": "capture-agent",
+      "gen_ai.agent.tools": "[\"transfer_funds\"]",
+      "gen_ai.event.end_time": "2026-12-01T07:09:39.778395+00:00",
+      "gen_ai.usage.prompt_tokens": 2,
+      "gen_ai.usage.completion_tokens": 2,
+      "gen_ai.usage.input_tokens": 2,
+      "gen_ai.usage.output_tokens": 2,
+      "gen_ai.usage.total_tokens": 4,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read_input_tokens": 0,
+      "gen_ai.usage.cache_write_input_tokens": 0
+     },
+     "events": [
+      {
+       "name": "gen_ai.choice",
+       "attributes": {
+        "message": "done\n",
+        "finish_reason": "end_turn"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "driver_log": [
+  {
+   "kind": "interrupt_answered",
+   "interrupt_id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079",
+   "name": "tool_approval",
+   "decision": "approve"
+  },
+  {
+   "kind": "hook_interrupt_response",
+   "response": "approve"
+  },
+  {
+   "kind": "run_finished",
+   "decision": "approve",
+   "stop_reason": "end_turn",
+   "rounds": 1
+  },
+  {
+   "kind": "interrupt_answered",
+   "interrupt_id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079",
+   "name": "tool_approval",
+   "decision": "deny"
+  },
+  {
+   "kind": "hook_interrupt_response",
+   "response": "deny"
+  },
+  {
+   "kind": "run_finished",
+   "decision": "deny",
+   "stop_reason": "end_turn",
+   "rounds": 1
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "run_id": "PYDANTIC-PATCHED-E2E-DENIED",
+ "case": "denied",
+ "events": [
+  {
+   "t": 1796105459.1415014,
+   "kind": "deferred",
+   "approvals": [
+    {
+     "tool_name": "effect_tool",
+     "tool_call_id": "call-1"
+    }
+   ]
+  },
+  {
+   "t": 1796105459.14189,
+   "kind": "ground_truth_after_run1",
+   "tool_executions": 0
+  },
+  {
+   "t": 1796105459.1418972,
+   "kind": "resume_decision",
+   "decision": "ToolDenied"
+  },
+  {
+   "t": 1796105459.156116,
+   "kind": "run2_finished",
+   "final_output": "Done!"
+  }
+ ],
+ "final_output": "Done!"
+}

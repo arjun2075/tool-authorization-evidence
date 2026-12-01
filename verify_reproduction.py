@@ -51,6 +51,12 @@ SETS_V32 = [(d, n.replace(".json", "_v3.2.json"), r) for d, n, r in [
     ("captures/pilot-s4-final-harness", "verifier_output_v3.2.json", "tightened"),
     ("captures/adk-positive-control", "verifier_output_v3.2.json", "tightened"),
     ("captures/strands-positive-control", "verifier_output_v3.2.json", "tightened"),
+    # v1.1.0: the two capture sets added with the release — the Pydantic AI
+    # end-to-end captures of the patched framework and the Strands
+    # follow-up (hook-cancelled denial) captures. Both carry only a v3.2
+    # output, reproduced by the current checker.
+    ("captures/pydantic-positive-control", "verifier_output_v3.2.json", "tightened"),
+    ("captures/strands-followup", "verifier_output_v3.2.json", "tightened"),
 ]
 VERIFIER_V31 = ROOT / "checker" / "verifier_v3_1.py"
 

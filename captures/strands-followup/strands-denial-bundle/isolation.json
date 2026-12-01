@@ -1,0 +1,7 @@
+{
+ "isolation_verified": true,
+ "evidence": {
+  "1.1.1.1:443": "failed as required: OSError",
+  "8.8.8.8:53": "failed as required: OSError"
+ }
+}

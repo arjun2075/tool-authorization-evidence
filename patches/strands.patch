@@ -1,0 +1,181 @@
+diff --git a/strands-py/src/strands/telemetry/tracer.py b/strands-py/src/strands/telemetry/tracer.py
+index d7cfd6a8d..b5bd50f6c 100644
+--- a/strands-py/src/strands/telemetry/tracer.py
++++ b/strands-py/src/strands/telemetry/tracer.py
+@@ -17,6 +17,7 @@ from opentelemetry.instrumentation.threading import ThreadingInstrumentor
+ from opentelemetry.trace import Link, Span, SpanContext, StatusCode
+ 
+ from ..agent.agent_result import AgentResult
++from ..interrupt import Interrupt
+ from ..types.content import ContentBlock, Message, Messages
+ from ..types.interrupt import InterruptResponseContent
+ from ..types.multiagent import MultiAgentInput
+@@ -654,6 +655,30 @@ class Tracer:
+         else:
+             self._end_span(span, attributes, error)
+ 
++    def trace_interrupt_resolution(self, span: Span, tool: ToolUse, interrupt: Interrupt) -> None:
++        """Record an interrupt resolution as an event on a tool call span.
++
++        The interrupt response is the decision the tool execution relied on. Recording it on the
++        execute_tool span ties that decision to the exact tool call it authorized; the event's
++        timestamp is when the resolution was observed.
++
++        Args:
++            span: The tool call span to record the event on.
++            tool: The tool use the interrupt decided on.
++            interrupt: The interrupt carrying the user's response.
++        """
++        response = interrupt.response
++        self._add_event(
++            span,
++            "strands.interrupt.resolution",
++            event_attributes={
++                "strands.interrupt.outcome": response if isinstance(response, str) else serialize(response),
++                "gen_ai.tool.name": tool["name"],
++                "gen_ai.tool.call.id": tool["toolUseId"],
++                "strands.interrupt.id": interrupt.id,
++            },
++        )
++
+     def start_event_loop_cycle_span(
+         self,
+         invocation_state: Any,
+diff --git a/strands-py/src/strands/tools/executors/_executor.py b/strands-py/src/strands/tools/executors/_executor.py
+index 135bbd408..e1fb331b0 100644
+--- a/strands-py/src/strands/tools/executors/_executor.py
++++ b/strands-py/src/strands/tools/executors/_executor.py
+@@ -659,6 +659,8 @@ def _end_tool_telemetry(
+     An interrupt or an abandoned stream leaves no result event.
+     """
+     result = result_event.tool_result if result_event is not None else None
++    if ToolExecutor._is_agent(ctx.agent):
++        _trace_interrupt_resolutions(ctx, tracer, span)
+     tracer.end_tool_call_span(span, result, error=result_event.exception if result_event is not None else None)
+     if ToolExecutor._is_agent(ctx.agent):
+         if result is None:
+@@ -675,6 +677,19 @@ def _end_tool_telemetry(
+         cycle_trace.add_child(tool_trace)
+ 
+ 
++def _trace_interrupt_resolutions(ctx: ExecuteToolContext, tracer: Tracer, span: Any) -> None:
++    """Record each interrupt this tool call resolved as an event on its span.
++
++    Interrupt ids encode the tool call they belong to (see ToolContext._interrupt_id and
++    BeforeToolCallEvent._interrupt_id), so a prefix match ties a resolution to this call.
++    """
++    tool_use_id = ctx.tool_use["toolUseId"]
++    prefixes = (f"v1:tool_call:{tool_use_id}:", f"v1:before_tool_call:{tool_use_id}:")
++    for interrupt in cast("Agent", ctx.agent)._interrupt_state.interrupts.values():
++        if interrupt.response is not None and interrupt.id.startswith(prefixes):
++            tracer.trace_interrupt_resolution(span, ctx.tool_use, interrupt)
++
++
+ def _accepts_var_kwargs(func: Callable[..., Any]) -> bool:
+     """Whether ``func`` takes ``**kwargs``, so the framework-supplied ``_tool_context`` can be passed."""
+     try:
+diff --git a/strands-py/tests/strands/telemetry/test_tracer.py b/strands-py/tests/strands/telemetry/test_tracer.py
+index 82da8b35c..151b1356b 100644
+--- a/strands-py/tests/strands/telemetry/test_tracer.py
++++ b/strands-py/tests/strands/telemetry/test_tracer.py
+@@ -13,6 +13,7 @@ from opentelemetry.trace import (
+ )
+ 
+ from strands._context_manager.placeholder import offload_placeholder
++from strands.interrupt import Interrupt
+ from strands.memory.types import MemoryEntry
+ from strands.telemetry.tracer import JSONEncoder, Tracer, get_tracer, serialize
+ from strands.types.content import ContentBlock
+@@ -832,6 +833,30 @@ def test_end_tool_call_span(mock_span):
+     mock_span.end.assert_called_once()
+ 
+ 
++def test_trace_interrupt_resolution(mock_span):
++    """Test recording an interrupt resolution as an event on a tool call span."""
++    tracer = Tracer()
++    tool = {"name": "test-tool", "toolUseId": "123", "input": {"param": "value"}}
++    interrupt = Interrupt(
++        id="v1:before_tool_call:123:78714d6c-613c-5cf4-bf25-7037569941f9",
++        name="approval",
++        reason="test reason",
++        response="approved",
++    )
++
++    tracer.trace_interrupt_resolution(mock_span, tool, interrupt)
++
++    mock_span.add_event.assert_called_once_with(
++        "strands.interrupt.resolution",
++        attributes={
++            "strands.interrupt.outcome": "approved",
++            "gen_ai.tool.name": "test-tool",
++            "gen_ai.tool.call.id": "123",
++            "strands.interrupt.id": "v1:before_tool_call:123:78714d6c-613c-5cf4-bf25-7037569941f9",
++        },
++    )
++
++
+ def test_end_tool_call_span_latest_conventions(mock_span, monkeypatch):
+     """Test ending a tool call span with the latest semantic conventions."""
+     monkeypatch.setenv("OTEL_SEMCONV_STABILITY_OPT_IN", "gen_ai_latest_experimental")
+diff --git a/strands-py/tests/strands/tools/executors/test_executor.py b/strands-py/tests/strands/tools/executors/test_executor.py
+index 35f6648ba..ade66886a 100644
+--- a/strands-py/tests/strands/tools/executors/test_executor.py
++++ b/strands-py/tests/strands/tools/executors/test_executor.py
+@@ -526,6 +526,57 @@ async def test_executor_stream_hook_interrupt_resume(executor, agent, tool_resul
+     assert tru_response == exp_response
+ 
+ 
++@pytest.mark.asyncio
++async def test_executor_stream_with_trace_records_interrupt_resolution(
++    executor, tracer, agent, tool_results, cycle_trace, cycle_span, invocation_state, alist
++):
++    tool_use = {"name": "weather_tool", "toolUseId": "test_tool_id", "input": {}}
++
++    interrupt = Interrupt(
++        id="v1:before_tool_call:test_tool_id:78714d6c-613c-5cf4-bf25-7037569941f9",
++        name="test_name",
++        reason="test reason",
++        response="approved",
++    )
++    agent._interrupt_state.interrupts[interrupt.id] = interrupt
++
++    def interrupt_callback(event):
++        event.interrupt("test_name", reason="test reason")
++
++    agent.hooks.add_callback(BeforeToolCallEvent, interrupt_callback)
++
++    stream = executor._stream_with_trace(agent, tool_use, tool_results, cycle_trace, cycle_span, invocation_state)
++
++    await alist(stream)
++
++    tracer.trace_interrupt_resolution.assert_called_once_with(
++        tracer.start_tool_call_span.return_value, tool_use, interrupt
++    )
++
++
++@pytest.mark.asyncio
++async def test_executor_stream_with_trace_records_interrupt_resolution_on_denial(
++    executor, tracer, agent, tool_results, cycle_trace, cycle_span, invocation_state, alist
++):
++    tool_use = {"name": "interrupt_tool", "toolUseId": "test_tool_id", "input": {}}
++
++    interrupt = Interrupt(
++        id="v1:tool_call:test_tool_id:78714d6c-613c-5cf4-bf25-7037569941f9",
++        name="test_name",
++        reason="test reason",
++        response="denied",
++    )
++    agent._interrupt_state.interrupts[interrupt.id] = interrupt
++
++    stream = executor._stream_with_trace(agent, tool_use, tool_results, cycle_trace, cycle_span, invocation_state)
++
++    await alist(stream)
++
++    tracer.trace_interrupt_resolution.assert_called_once_with(
++        tracer.start_tool_call_span.return_value, tool_use, interrupt
++    )
++
++
+ @pytest.mark.asyncio
+ async def test_executor_stream_tool_interrupt(executor, agent, tool_results, invocation_state, alist):
+     tool_use = {"name": "interrupt_tool", "toolUseId": "test_tool_id", "input": {}}

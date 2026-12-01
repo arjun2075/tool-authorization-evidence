@@ -8,3 +8,19 @@ you may not use this product except in compliance with the License.
 You may obtain a copy of the License in the LICENSE file, or at
 
     http://www.apache.org/licenses/LICENSE-2.0
+
+Third-party patch diffs
+
+This release includes four patch diffs prepared by the author against
+third-party projects (in patches/, and the follow-up diff in
+captures/strands-followup/). Each diff is a change against its project
+and remains under that project's licence, as recorded in the project's
+own LICENSE file. No other part of those projects is included in this
+release.
+
+- patches/google-adk.patch — Google ADK: Apache License, Version 2.0.
+- patches/strands.patch — Strands Agents: Apache License, Version 2.0.
+- patches/pydantic-ai.patch — Pydantic AI: MIT License.
+- captures/strands-followup/PR_DIFF.patch — Strands Agents (the
+  prepared follow-up to the pull request in patches/strands.patch):
+  Apache License, Version 2.0.

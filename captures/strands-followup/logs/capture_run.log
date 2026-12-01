@@ -1,0 +1,30 @@
+isolation_verified=True evidence={'1.1.1.1:443': 'failed as required: OSError', '8.8.8.8:53': 'failed as required: OSError'}
+{
+ "meta": {
+  "strands_file": "/home/hatch/workspace/trace-not-permit/pr-prep/strands-denial/repo/strands-py/src/strands/__init__.py",
+  "strands_version": "unknown",
+  "tracer_has_resolution_method": true
+ },
+ "resolution_events": [
+  {
+   "run": "approve-run",
+   "span": "execute_tool transfer_funds",
+   "attributes": {
+    "strands.interrupt.outcome": "approve",
+    "gen_ai.tool.name": "transfer_funds",
+    "gen_ai.tool.call.id": "call-1",
+    "strands.interrupt.id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079"
+   }
+  },
+  {
+   "run": "deny-run",
+   "span": "execute_tool transfer_funds",
+   "attributes": {
+    "strands.interrupt.outcome": "deny",
+    "gen_ai.tool.name": "transfer_funds",
+    "gen_ai.tool.call.id": "call-1",
+    "strands.interrupt.id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079"
+   }
+  }
+ ]
+}

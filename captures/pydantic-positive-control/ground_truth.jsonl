@@ -1,0 +1,1 @@
+{"run_id": "PYDANTIC-PATCHED-E2E-APPROVED", "case": "approved", "timestamp_unix": 1796105453.4306462, "tool_name": "effect_tool", "arguments": {"x": 1}, "effect_committed": true}
