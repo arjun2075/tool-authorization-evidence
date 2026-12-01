@@ -274,7 +274,8 @@ PRODUCT_OUTCOME_FIELDS = {
 # the pilot's paths are A (Microsoft Agent Framework) and B (agentgateway),
 # Layer C's path C emits agentgateway records.
 PATH_TO_PRODUCT = {"ADK": "google-adk", "STRANDS": "strands",
-                   "pydantic": "pydantic-ai", "CONTEXTFORGE": "contextforge",
+                   "pydantic": "pydantic-ai", "pydantic-ai-patched": "pydantic-ai",
+                   "CONTEXTFORGE": "contextforge",
                    "LangGraph": "langgraph", "LLAMAINDEX": "llamaindex",
                    "A": "microsoft-agent-framework", "B": "agentgateway",
                    "C": "agentgateway"}
