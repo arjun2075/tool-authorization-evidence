@@ -32,9 +32,12 @@ SETS_V31 = [(d, n.replace(".json", "_v3.1.json"), r) for d, n, r in [
     ("captures/layerC/agentgateway-topaz", "verifier_output.json", "tightened"),
 ]]
 
-# Lead item (1 Dec 2026): the v3.2 outputs sit beside the v3.1 ones and are
-# reproduced by the current checker (checker/verifier.py, study-verifier/3.2);
-# the v3.1 checker is preserved as checker/verifier_v3_1.py.
+# The v3.2 outputs sit beside the v3.1 ones. As first released they are
+# reproduced by the preserved v3.2 checker (checker/verifier_v3_2.py);
+# the v3.1 checker is preserved as checker/verifier_v3_1.py. The current
+# checker (checker/verifier.py) carries the decision-event time
+# correction of release v1.2.0, and its outputs are the rescored ones
+# listed further below.
 SETS_V32 = [(d, n.replace(".json", "_v3.2.json"), r) for d, n, r in [
     ("captures/pilot", "verifier_output_tightened.json", "tightened"),
     ("captures/pilot", "verifier_output_v21rule.json", "v2.1"),
@@ -59,6 +62,14 @@ SETS_V32 = [(d, n.replace(".json", "_v3.2.json"), r) for d, n, r in [
     ("captures/strands-followup", "verifier_output_v3.2.json", "tightened"),
 ]
 VERIFIER_V31 = ROOT / "checker" / "verifier_v3_1.py"
+VERIFIER_V32 = ROOT / "checker" / "verifier_v3_2.py"
+
+# Rescored after the decision-event time correction (release v1.2.0):
+# the current checker over every capture set that carries a v3.2 output.
+# The earlier outputs are kept beside these and are reproduced by their
+# own checkers above.
+SETS_RESCORED = [(d, n.replace("_v3.2.json", "_v3.2_rescored.json"), r)
+                 for d, n, r in SETS_V32]
 
 # (capture set directory, stored output file, Q2 rule)
 SETS = [
@@ -90,7 +101,8 @@ def main() -> int:
         for set_dir, stored_name, rule, verifier in (
                 [(d, n, r, VERIFIER_V30) for d, n, r in SETS]
                 + [(d, n, r, VERIFIER_V31) for d, n, r in SETS_V31]
-                + [(d, n, r, VERIFIER) for d, n, r in SETS_V32]):
+                + [(d, n, r, VERIFIER_V32) for d, n, r in SETS_V32]
+                + [(d, n, r, VERIFIER) for d, n, r in SETS_RESCORED]):
             total += 1
             base = ROOT / set_dir
             stored = base / stored_name

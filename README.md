@@ -16,13 +16,15 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
 
 ## Layout
 
-- `checker/` — the checker (`verifier.py`, v3.2; the v3.1 and v3.0
-  checkers are preserved beside it as `verifier_v3_1.py` and
+- `checker/` — the checker (`verifier.py`, v3.2, with the
+  decision-event time correction of release v1.2.0; the v3.2 checker
+  as first released, and the v3.1 and v3.0 checkers, are preserved
+  beside it as `verifier_v3_2.py`, `verifier_v3_1.py` and
   `verifier_v3_0.py`), its test suite
   (`verifier_tests.py`) and the recorded test results
-  (`verifier_test_results.json`, 64/64 pass). The suite runs from a
+  (`verifier_test_results.json`, 72/72 pass). The suite runs from a
   fresh clone with no setup: `python3 checker/verifier_tests.py` runs
-  all 64 checks against data included in this repository (synthetic
+  all 72 checks against data included in this repository (synthetic
   cases, the first attempt's telemetry, and the pilot rerun corpus)
   and exits non-zero if any check fails. The checker reads only a
   telemetry directory and returns per-action-instance verdicts on four

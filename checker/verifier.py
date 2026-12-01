@@ -419,8 +419,13 @@ def span_records(span):
         evrec = {**base, "kind": "span_event", "event_name": ev.get("name"),
                  "fields": dict(ev.get("attributes", {}) or {})}
         # A span event carries its OWN time, distinct from its span's.
-        if isinstance(ev.get("time_unix_nano"), (int, float)):
-            evrec["event_time_unix_nano"] = ev["time_unix_nano"]
+        # Exporters name that field time_unix_nano or timestamp; read
+        # either. The enclosing span's start time is never the event's.
+        for tkey in ("time_unix_nano", "timestamp"):
+            if isinstance(ev.get(tkey), (int, float)):
+                evrec["event_time_unix_nano"] = ev[tkey]
+                evrec["event_time_field"] = tkey
+                break
         yield evrec
     for attr_key in ("gen_ai.input.messages", "gen_ai.output.messages"):
         msgs = _parse_json_maybe(attrs.get(attr_key))
@@ -553,8 +558,8 @@ def time_field_of(rec):
         if k in f and _time_value_to_seconds(f[k]) is not None:
             return k
     if rec["kind"] == "span_event" and rec.get("event_time_unix_nano"):
-        return "event.time_unix_nano"
-    if rec["kind"] in ("span", "span_event") and rec.get("start_time_unix_nano"):
+        return "event." + rec.get("event_time_field", "time_unix_nano")
+    if rec["kind"] == "span" and rec.get("start_time_unix_nano"):
         return "span.start_time_unix_nano"
     if rec["kind"] == "gateway_log" and f.get("log.timestamp"):
         return "log.timestamp"
@@ -646,7 +651,10 @@ def _time_value_to_seconds(v):
 
 def decision_time(rec):
     """The decision record's OWN timestamp, in epoch seconds, or None.
-    A span's own start time; a span event's own time; a gateway record's
+    A span's own start time; a span event's own time, read from the
+    event itself under either exported field name (time_unix_nano or
+    timestamp) -- never from the span around the event, so an event
+    carrying no time of its own returns None here; a gateway record's
     structured timestamp field or prefix; an explicit time field on the
     record. Message-content records return None BY DESIGN: a part inside
     another span's attribute carries no time of its own (Correction C3)."""
@@ -660,7 +668,7 @@ def decision_time(rec):
                 return t
     if rec["kind"] == "span_event" and rec.get("event_time_unix_nano"):
         return rec["event_time_unix_nano"] / 1e9
-    if rec["kind"] in ("span", "span_event") and rec.get("start_time_unix_nano"):
+    if rec["kind"] == "span" and rec.get("start_time_unix_nano"):
         return rec["start_time_unix_nano"] / 1e9
     if rec["kind"] == "gateway_log" and f.get("log.timestamp"):
         return _time_value_to_seconds(f["log.timestamp"])

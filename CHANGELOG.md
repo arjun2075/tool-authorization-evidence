@@ -2,7 +2,55 @@
 
 What changed in each release of these study materials. Dates are the
 release dates. No verdict, count, hash or recorded value has changed
-in any release after the one that first published it.
+in any release after the one that first published it. Release v1.2.0
+is the one exception, and it is stated in its section: it adds
+rescored checker outputs beside the earlier ones, which are
+themselves unchanged.
+
+## v1.2.0 — 1 December 2026
+
+A correction to the checker, and a full rescoring.
+
+### The correction
+
+For a decision record that is a span event, the checker now reads
+the event's own exported time, under either field name
+(`time_unix_nano` or `timestamp`). It no longer takes the time from
+the span around the event. If the event carries no time of its own,
+the second question (decision time) is not established. The
+checker's version string is unchanged: it is written into the
+stored outputs. The v3.2 checker as first released is preserved
+beside the corrected one as `checker/verifier_v3_2.py`, and the
+v3.2 outputs are reproduced by it.
+
+### Tests
+
+Eight checks were added to the checker's suite (72 in all): a
+decision event carrying its own time before the effect; a decision
+event with no time of its own inside a span that has one, for
+which decision time must come out not established; and a decision
+event whose own time is after the effect.
+
+### Rescoring
+
+Every capture set was rescored with the corrected checker. The new
+outputs (`*_v3.2_rescored.json`) sit beside the earlier ones; no
+earlier output was changed or removed. No verdict moved, at run,
+operation or instance level, in any capture set — not in the
+unpatched runs, and not in the patched frameworks' captures. In
+the Google ADK positive-control set, the second question's cited
+time changed in four runs (ADK-recommended-S1, ADK-recommended-S4,
+ADK-recommended-S6 and ADK-recommended-S3-formA): the recorded
+decision time is now the event's own timestamp, and the field
+compared is named `event.timestamp`; the verdicts are unchanged.
+The other fifteen rescored outputs are identical to the v3.2
+outputs apart from the telemetry directory path recorded in them.
+
+### Reproduction and citation
+
+`verify_reproduction.py` now covers all four generations of stored
+outputs: 54 stored outputs in all, each reproduced by its own
+checker. `CITATION.cff` names this version.
 
 ## v1.1.1 — 1 December 2026
 

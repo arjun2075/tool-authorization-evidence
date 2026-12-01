@@ -559,6 +559,79 @@ def test_product_map_and_call_id():
               w["Q1_decision_obtained"]["verdict"])
 
 
+# --------------------------- (g) a decision event's time is its own
+def test_event_time_source():
+    T0 = 1795798000000000000
+    with tempfile.TemporaryDirectory() as td:
+        def adk_run(run_id, op, event):
+            s = span("TG", "execute_tool effect.write", "adk-agent-harness",
+                     {"gen_ai.operation.name": "execute_tool",
+                      "gen_ai.tool.name": "effect.write",
+                      "gen_ai.tool.call.id": "call-1",
+                      "gen_ai.tool.call.arguments": json.dumps(
+                          {"resource": "stub/record",
+                           "logical_operation_id": op,
+                           "idempotency_key": "idem-" + op})},
+                     start=T0 - 2000)
+            s["events"] = [event]
+            write_jsonl(os.path.join(td, f"{run_id}.adk.jsonl"), [s])
+            write_jsonl(os.path.join(td, f"{run_id}.stub.jsonl"),
+                        [stub_span("TG", op)])
+
+        attrs = {"gen_ai.tool.name": "effect.write",
+                 "adk.tool_confirmation.confirmed": True,
+                 "gen_ai.tool.call.id": "call-1"}
+        # g1: the event exports its own time under the field name
+        # "timestamp" (the patched Google ADK exporter's shape), before
+        # the effect. Q2 is established, from the event's time.
+        adk_run("ADK-recommended-S7", "op-G1",
+                {"name": "adk.tool_confirmation.decision",
+                 "timestamp": T0 - 1000, "attributes": attrs})
+        # g2: the event carries NO time of its own; its span starts
+        # before the effect. The span's time is not the event's, so Q2
+        # is NOT established (Q1 still is).
+        adk_run("ADK-recommended-S11", "op-G2",
+                {"name": "adk.tool_confirmation.decision",
+                 "attributes": attrs})
+        # g3: the event's own time is AFTER the effect, though its
+        # span starts before it. Q2 is NOT established.
+        adk_run("ADK-recommended-S12", "op-G3",
+                {"name": "adk.tool_confirmation.decision",
+                 "timestamp": T0 + 1000, "attributes": attrs})
+        index = [idx_entry("ADK-recommended-S7"), idx_entry("ADK-recommended-S11"),
+                 idx_entry("ADK-recommended-S12")]
+        doc = run_verifier(td, index)
+        by_id = {r["run_id"]: r for r in doc["runs"]}
+        g1 = by_id["ADK-recommended-S7"]
+        check("g.event_timestamp.Q1_established",
+              g1["Q1_decision_obtained"]["verdict"] == "established",
+              g1["Q1_decision_obtained"]["verdict"])
+        check("g.event_timestamp.Q2_established",
+              g1["Q2_decision_time_established"]["verdict"] == "established",
+              g1["Q2_decision_time_established"]["verdict"])
+        op_q2 = g1["operations"][0]["Q2_decision_time_established"]
+        check("g.event_timestamp.Q2_time_is_the_events",
+              op_q2["record"].get("decision_time") == (T0 - 1000) / 1e9,
+              str(op_q2.get("record")))
+        check("g.event_timestamp.Q2_field_named",
+              op_q2["fields_compared"][0] == "event.timestamp",
+              str(op_q2["fields_compared"]))
+        g2 = by_id["ADK-recommended-S11"]
+        check("g.event_no_time.Q1_established",
+              g2["Q1_decision_obtained"]["verdict"] == "established",
+              g2["Q1_decision_obtained"]["verdict"])
+        check("g.event_no_time.Q2_not_established",
+              g2["Q2_decision_time_established"]["verdict"] == "not established",
+              g2["Q2_decision_time_established"]["verdict"])
+        g3 = by_id["ADK-recommended-S12"]
+        check("g.event_after_effect.Q1_established",
+              g3["Q1_decision_obtained"]["verdict"] == "established",
+              g3["Q1_decision_obtained"]["verdict"])
+        check("g.event_after_effect.Q2_not_established",
+              g3["Q2_decision_time_established"]["verdict"] == "not established",
+              g3["Q2_decision_time_established"]["verdict"])
+
+
 def main():
     test_empty()
     test_lifecycle()
@@ -566,6 +639,7 @@ def main():
     test_positives()
     test_rerun_regression()
     test_product_map_and_call_id()
+    test_event_time_source()
     passed = all(r["passed"] for r in RESULTS)
     with open(RESULTS_OUT, "w") as fh:
         json.dump({"verifier_tests_passed": passed, "results": RESULTS}, fh, indent=1)
