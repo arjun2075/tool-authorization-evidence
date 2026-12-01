@@ -32,6 +32,28 @@ SETS_V31 = [(d, n.replace(".json", "_v3.1.json"), r) for d, n, r in [
     ("captures/layerC/agentgateway-topaz", "verifier_output.json", "tightened"),
 ]]
 
+# Lead item (1 Dec 2026): the v3.2 outputs sit beside the v3.1 ones and are
+# reproduced by the current checker (checker/verifier.py, study-verifier/3.2);
+# the v3.1 checker is preserved as checker/verifier_v3_1.py.
+SETS_V32 = [(d, n.replace(".json", "_v3.2.json"), r) for d, n, r in [
+    ("captures/pilot", "verifier_output_tightened.json", "tightened"),
+    ("captures/pilot", "verifier_output_v21rule.json", "v2.1"),
+    ("captures/surfaces/adk", "verifier_output.json", "tightened"),
+    ("captures/surfaces/contextforge", "verifier_output.json", "tightened"),
+    ("captures/surfaces/contextforge-otel", "verifier_output.json", "tightened"),
+    ("captures/surfaces/langgraph", "verifier_output.json", "tightened"),
+    ("captures/surfaces/llamaindex", "verifier_output.json", "tightened"),
+    ("captures/surfaces/pydantic", "verifier_output.json", "tightened"),
+    ("captures/surfaces/strands-rerun", "verifier_output.json", "tightened"),
+    ("captures/layerC/agentgateway-cerbos", "verifier_output.json", "tightened"),
+    ("captures/layerC/agentgateway-topaz", "verifier_output.json", "tightened"),
+]] + [
+    ("captures/pilot-s4-final-harness", "verifier_output_v3.2.json", "tightened"),
+    ("captures/adk-positive-control", "verifier_output_v3.2.json", "tightened"),
+    ("captures/strands-positive-control", "verifier_output_v3.2.json", "tightened"),
+]
+VERIFIER_V31 = ROOT / "checker" / "verifier_v3_1.py"
+
 # (capture set directory, stored output file, Q2 rule)
 SETS = [
     ("captures/pilot", "verifier_output_tightened.json", "tightened"),
@@ -61,7 +83,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         for set_dir, stored_name, rule, verifier in (
                 [(d, n, r, VERIFIER_V30) for d, n, r in SETS]
-                + [(d, n, r, VERIFIER) for d, n, r in SETS_V31]):
+                + [(d, n, r, VERIFIER_V31) for d, n, r in SETS_V31]
+                + [(d, n, r, VERIFIER) for d, n, r in SETS_V32]):
             total += 1
             base = ROOT / set_dir
             stored = base / stored_name

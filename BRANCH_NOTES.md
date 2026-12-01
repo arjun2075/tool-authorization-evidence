@@ -123,6 +123,62 @@ patch's evidence is its unit tests (2 new tests; 118 passed in the
 isolated neighbourhood run of 30 Nov 2026). No positive-control verdicts
 are reported for it.
 
+## Addendum (1 Dec 2026, lead five-items item 1) — checker 3.2
+
+`checker/verifier.py` is now study-verifier/3.2 (the 3.1 checker is
+preserved as `checker/verifier_v3_1.py`). Two changes:
+
+- **M1, per-product outcome field map.** `PRODUCT_OUTCOME_FIELDS` names,
+  per product, the field that carries the approval/denial outcome and the
+  record signature it travels on. A product-specific field is admitted
+  only for that product's runs and only on its signature — replacing the
+  outside review's diagnostic variant, which had added
+  `adk.tool_confirmation.confirmed` and `strands.interrupt.outcome` to the
+  GLOBAL admitted sets. Map entries: google-adk (span event
+  `adk.tool_confirmation.decision`, field `adk.tool_confirmation.confirmed`,
+  bool), strands (span event `strands.interrupt.resolution`, field
+  `strands.interrupt.outcome`, token), pydantic-ai (span event
+  `pydantic_ai.tool.approval_decision`, field `approved`, bool),
+  contextforge (field `tool_call_decision` on the token-usage record —
+  from the prepared patch; no current capture exercises it), plus the two
+  generic routes documented in the map (microsoft-agent-framework via the
+  `function_approval_response` message part; agentgateway via its log
+  records). The map is printed in every 3.2 output document.
+- **M2, tool-call identifier tie.** `tie_basis` gains `tool_call_id`:
+  when both the decision record and the action/attempt record carry
+  `gen_ai.tool.call.id`, a mismatch kills the tie outright (a decision no
+  longer counts merely for being present in the same trace as a different
+  call); a match ties, ranked below `operation_id` and above `trace`.
+  Under the tightened Q2 rule a `tool_call_id` tie — to the action record
+  or to one of the instance's own attempt records — counts as belonging
+  to the action instance.
+
+Tests: the checker's suite is now 64/64 (43 prior + 21 new in section
+(f): per-product admission, wrong-product non-admission, call-id match,
+call-id conflict, cross-trace call-id tie + Q2). Every capture set was
+rescored; the v3.2 outputs sit beside the v3.1 ones (`*_v3.2.json`), and
+`verify_reproduction.py` now reproduces all three generations (36/36).
+
+**Result of the rescore (173 run-scorings; 144 unique runs, the pilot
+counted under both Q2 rules):** no verdict changed in any original study
+capture set, the pilot (either rule), the pilot S4 final-harness set, or
+Layer C. Changes are confined to the two positive-control sets, i.e. to
+runs whose telemetry contains the patches' records:
+
+- ADK positive control: 18 run-level verdict changes, all in recommended
+  runs. Q1 establishes wherever a confirmation happened (S1, S2, S3-formA,
+  S4, S5, S6 — S6 run-level "mixed": the main operation establishes, the
+  delegated one does not). Q2 now establishes for S1 and S4 and is
+  "mixed" for S3-formA and S6 — the call-id tie is what the diagnostic
+  lacked (the diagnostic established Q2 nowhere); 3.2 and the diagnostic
+  differ ONLY on Q2, in those four runs. S3-formA's second operation
+  still takes Q1 from the first operation's event (its tie is not by
+  operation id): the standing-approval ambiguity is reduced, not removed.
+- Strands positive control: 1 change — the approve run's Q1 establishes
+  (3.2 agrees with the diagnostic everywhere on this set). The deny run
+  is unchanged: the opened PR records nothing for it (see the follow-up
+  item on the hook-cancelled denial path).
+
 ## Item 4 — where each product's record comes from
 
 Delivered with the outside-review package (table in the accompanying

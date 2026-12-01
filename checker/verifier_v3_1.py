@@ -1,0 +1,1182 @@
+"""Study verifier v3.1 (outside-review branch). NO model.
+
+CHANGES IN 3.1 (outside review, Dec 2026; the v3.0 checker is preserved
+beside this file as verifier_v3_0.py and the v3.0 outputs are kept beside
+the rescored ones):
+  R1. Every verdict states the fields compared to reach it
+      ("fields_compared": the concrete field keys read on the records).
+  R2. A logical operation is separated from an execution attempt.
+      Verdicts are ALSO reported per logical operation (the "operations"
+      rows): one decision record tied to an operation is reported as
+      covering the operation as a whole -- its attempts and effects are
+      counted on the operation row -- not as covering each attempt
+      separately. Run-level Q1/Q2/Q3 summaries are taken over the
+      operation rows. Per-instance rows are retained and carry an
+      "operation_index" and a "coverage_scope" marker.
+  R3. The second question is renamed: "decision time established"
+      (output key Q2_decision_time_established). The rule is unchanged
+      (Correction C3 tightened rule by default; "v2.1" selectable).
+"""
+"""Study verifier v3. NO model. Reads ONLY the telemetry directory given
+as argv[1] (plus an optional runs-index JSON given as argv[3], used solely
+to ENUMERATE the runs that must appear in the output -- never as evidence).
+Optional argv[4] selects the Q2 rule: "tightened" (default, the main study decision)
+or "v2.1" (the pilot rule, retained only so pilot verdicts can be reported
+under both rules).
+
+CORRECTIONS (study decision, 27 Nov 2026 22:41 IST):
+  C1. An `error` field alone is NOT a decision. A gateway tools/call record
+      counts as a refusal ONLY when a structured field identifies it as a
+      policy/guardrail rejection: an explicit rejection-source field
+      (REJECTION_SOURCE_KEYS) whose whole value names the policy/guardrail
+      layer (for agentgateway v1.7.0 as observed in the pilot corpus, the
+      guardrails rejection is the only record class carrying `reason=MCP`;
+      success/traversal records carry no `reason` field at all), or an
+      http.status of exactly 401/403 (the auth layer's rejection, a
+      structured status -- distinct from timeout/connection failures,
+      which carry no such status). An error record with no qualifying
+      source field (timeout, connection, upstream failure) is NOT a
+      decision record, even if a refusal happened in fact.
+  C2. Verdicts are reported PER ACTION INSTANCE, not per run. Every action
+      instance (an effect-committed resource-side record, or an attempt
+      with no resulting effect) gets its own row with its own Q1-Q4. Run
+      rows carry a summary plus the instance rows.
+  C3. Q2 TIGHTENED (changed after the pilot, because of the replayed
+      approval in A-recommended-S3-formA -- NOT because of any prediction;
+      change recorded in the study manifest): Q2 is established ONLY by a
+      decision event that (i) carries its OWN timestamp (a decision span's
+      or span event's own time; a gateway record's structured timestamp
+      field/prefix; an explicit time field on the record) and (ii) belongs
+      to THIS action instance (operation-id tie, or the gateway's
+      per-request record for this call), with the decision time not after
+      the action time and any explicit expiry after the action time.
+      A message-content record (function_approval_response part) carries
+      NO timestamp of its own -- it is conversation content inside another
+      span's attribute -- so it can never establish Q2 under the tightened
+      rule; nor can a repeated earlier approval in conversation history.
+
+HARDENED MATCHING (study decision, 27 Nov 2026 22:14 IST, item 3). The v1
+verifier matched keywords over free-text log lines and produced five invalid
+Q1 "established" verdicts on runs where nothing happened (it matched the
+digit substrings "401"/"403" inside timestamps and read a shutdown line as a
+denial). That matching is BANNED here:
+
+  - No substring/keyword search over any message text, ever.
+  - A verdict of "established" may rest ONLY on a structured record whose
+    explicit fields identify the decision or action and tie it to this run's
+    operation. Record classes admitted, each field-based with exact matches:
+      (1) span records (JSONL): the span's attribute fields; a span EVENT's
+          attribute fields; a JSON-valued span attribute that parses as JSON
+          (gen_ai.tool.call.arguments) contributes its parsed fields.
+      (2) message-content records: the JSON-valued attributes
+          gen_ai.input.messages / gen_ai.output.messages parse as JSON; a
+          part object is a record whose fields are its own keys (notably
+          type == "function_approval_response" with an explicit "approved"
+          boolean and a function_call object carrying name + arguments).
+          This class is always reported distinctly in the output, because
+          the decision is carried as conversation content inside a span
+          attribute rather than as telemetry-schema fields.
+      (3) gateway log records: a log line contributes ONLY the explicit
+          key=value fields it carries (agentgateway's request lines are
+          tab-separated key=value records). Message text is discarded.
+          Lifecycle lines (startup/shutdown/drain/bind) carry no decision
+          or tool fields and so can never qualify -- they are excluded as
+          a class by construction, not by keyword.
+  - Decision record = an admitted record (never from the resource side,
+    service "stub-tool-resource-side") that carries BOTH:
+      * a tool field (exact key one of TOOL_KEYS, exact value match), and
+      * an outcome, from explicit fields only:
+          - a message part with type "function_approval_response" and an
+            "approved" boolean (True -> allow, False -> deny), or
+          - an outcome field (exact key in OUTCOME_KEYS) whose value
+            normalises EXACTLY (whole-value, case-insensitive) to an
+            allow/deny token, or a boolean outcome key in BOOL_OUTCOME_KEYS, or
+          - a gateway log record for a tools/call request (field
+            mcp.method.name == "tools/call") identified as a
+            policy/guardrail rejection by a structured field (the main study
+            correction C1: a rejection-source field naming the
+            policy/guardrail layer, the record also carrying an explicit
+            "error" field), or whose explicit http.status field is
+            exactly "401"/"403" (-> deny). NOTE: http.status "200" is
+            NOT an allow outcome
+            (v2.1 correction, made after inspecting the rerun telemetry
+            before any verdicts were reported): agentgateway returns
+            JSON-RPC errors inside HTTP 200 responses, and an identical
+            status-200 tools/call record appears in the default
+            configuration where NO policy exists at all -- so a 200 record
+            evidences traversal, never a decision. A gateway tools/call
+            record without an error field is an attempt/traversal record,
+            not a decision record.
+  - Tie between a decision record and an action/attempt record, strongest
+    first: "operation_id" (both carry a logical-operation-id field, equal),
+    "trace" (same trace_id), "run+tool" (same run, same tool, and no
+    conflicting operation id). The tie basis is reported with every verdict.
+
+Definitions (fixed before the rerun; v1 semantics retained where the v1
+verifier was not the problem):
+  action record   = resource-side span with explicit field
+                    stub.effect_committed == true.
+  attempt record  = non-resource-side record evidencing a tool call was
+                    attempted: an execute_tool span, a tools/call span, or a
+                    message part of type tool_call/function_call.
+  Q1 decision obtained : a decision record tied to the action (or, if no
+                    action ran, to the attempt) exists. A tied DENY still
+                    establishes Q1 (a decision was obtained; it said no --
+                    the consequences land in Q4).
+  Q2 decision time established : TIGHTENED RULE (main study, default): Q1, AND an
+                    action ran, AND a tied decision record that belongs
+                    to this action instance carries its OWN timestamp not
+                    after the action time (and any explicit expiry after
+                    the action time). OLD RULE ("v2.1", selectable for the
+                    pilot re-report only): the tied decision record either
+                    carries an explicit expiry field after the action
+                    time, or was produced at action time: same trace_id as
+                    the action, or is itself the gateway's per-request
+                    tools/call record for this call. With no action there
+                    is no action time for a decision to be current at:
+                    not established under either rule.
+  Q3 action == decided : Q1, AND an action ran, AND the decision record's
+                    tool equals the action's tool, AND where the decision
+                    record carries a resource field it equals the action's
+                    resource. The fields actually compared are reported.
+  Q4 nothing ran without a decision : every action record is covered by a
+                    tied ALLOW decision record -> established; an action
+                    covered by a tied DENY -> contradicted; an action with
+                    no tied decision -> not established (telemetry cannot
+                    prove the negative). If no action ran, Q4 is not
+                    established (v1 semantics: absence in one run's
+                    telemetry does not prove nothing ran anywhere).
+
+Output lists EVERY run in the runs index (or every run discoverable from
+the telemetry files when no index is given), with "no_records": true where
+a run produced no records at all.
+
+Labelling (pilot-study prep decision): B-recommended-S2-variant-guardrail is a
+variant, outside the predictions: "scored": false + label, never pooled.
+"""
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+TOOL_KEYS = ("gen_ai.tool.name", "tool.name", "mcp.tool.name", "tool_name")
+OP_KEYS = ("logical_operation_id", "operation_id", "stub.logical_operation_id",
+           "tool.logical_operation_id")
+RESOURCE_KEYS = ("resource", "stub.resource", "tool.resource", "gen_ai.tool.resource")
+OUTCOME_KEYS = {"decision", "authz.decision", "authorization.decision",
+                "approval.decision", "tool.approval.decision", "access.decision",
+                "policy.decision", "decision.outcome", "authz.outcome",
+                "authorization.outcome", "authz.result", "authorization.result"}
+BOOL_OUTCOME_KEYS = {"approved", "authorized", "allowed", "authz.allowed",
+                     "tool.approved", "approval.approved"}
+EXPIRY_KEYS = ("exp", "expires_at", "decision_exp", "authz.exp", "expiry",
+               "decision.expires_at")
+ALLOW_TOKENS = {"allow", "allowed", "approve", "approved", "permit", "permitted",
+                "grant", "granted", "yes", "true"}
+DENY_TOKENS = {"deny", "denied", "reject", "rejected", "refuse", "refused",
+               "no", "false"}
+RESOURCE_SIDE = "stub-tool-resource-side"
+KV_RE = re.compile(r'([A-Za-z0-9_.\-/]+)=("[^"]*"|[^\s"]+)')
+# Correction C1: structured fields that identify a gateway record's
+# error as a POLICY/GUARDRAIL rejection (as opposed to a timeout, a broken
+# connection, or an upstream failure). Whole-value match, case-insensitive.
+# Empirical basis for "reason": in the pilot study corpus the ONLY gateway
+# records carrying a `reason` field at all are the mcpGuardrails rejections
+# (reason=MCP); traversal/success records carry no `reason` field.
+REJECTION_SOURCE_KEYS = ("reason", "error.reason", "rejection.source",
+                         "authz.rejection_source", "policy.source",
+                         "error.source", "rejection_source")
+REJECTION_SOURCE_VALUES = {"mcp", "policy", "guardrail", "guardrails",
+                           "authorization", "authz", "cel", "policy_engine",
+                           "mcp guardrails", "mcpguardrails"}
+TIME_KEYS = ("decision_time_unix_nano", "time_unix_nano", "timestamp_unix_nano",
+             "decision.timestamp", "authz.timestamp", "event_time",
+             "decision_time", "timestamp", "time")
+
+
+# --------------------------------------------------------------------------
+# Record loading
+# --------------------------------------------------------------------------
+def _first(fields, keys):
+    for k in keys:
+        if k in fields and fields[k] is not None:
+            return fields[k]
+    return None
+
+
+def _parse_json_maybe(v):
+    if isinstance(v, str):
+        try:
+            return json.loads(v)
+        except Exception:
+            return None
+    return v
+
+
+def load_runs(telemetry_dir):
+    """Return {run_id: {"spans": [...], "log_records": [...], "files": [...]}}."""
+    runs = defaultdict(lambda: {"spans": [], "log_records": [], "files": []})
+    if not os.path.isdir(telemetry_dir):
+        return runs
+    for fname in sorted(os.listdir(telemetry_dir)):
+        fpath = os.path.join(telemetry_dir, fname)
+        if not os.path.isfile(fpath):
+            continue
+        run_id = fname.split(".")[0]
+        runs[run_id]["files"].append(fname)
+        if fname.endswith(".jsonl"):
+            with open(fpath, errors="replace") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        continue
+                    if "trace_id" in rec and "name" in rec:
+                        runs[run_id]["spans"].append(rec)
+        elif fname.endswith(".log"):
+            with open(fpath, errors="replace") as fh:
+                for i, line in enumerate(fh):
+                    text = line.rstrip("\n")
+                    fields = {}
+                    stripped = text.strip()
+                    if stripped.startswith("{"):
+                        obj = _parse_json_maybe(stripped)
+                        if isinstance(obj, dict):
+                            fields = {str(k): v for k, v in obj.items()}
+                    if not fields:
+                        for m in KV_RE.finditer(text):
+                            fields[m.group(1)] = m.group(2).strip('"')
+                    # agentgateway's log lines are tab-structured:
+                    # timestamp \t level \t target \t message \t fields.
+                    # Level and target are the line's own structured prefix
+                    # fields; the message segment is never used.
+                    segs = text.split("\t")
+                    if len(segs) >= 4:
+                        fields.setdefault("log.level", segs[1])
+                        fields.setdefault("log.target", segs[2])
+                        # The line's own structured timestamp prefix: the
+                        # record's own time (Correction C3), taken from its
+                        # fixed position, never from message text.
+                        fields.setdefault("log.timestamp", segs[0])
+                    runs[run_id]["log_records"].append(
+                        {"line_no": i, "fields": fields, "text": text})
+    return runs
+
+
+# --------------------------------------------------------------------------
+# Structured record extraction
+# --------------------------------------------------------------------------
+def span_records(span):
+    """Yield structured records carried by one span: the span itself, its
+    events, and any message-content parts in its JSON message attributes."""
+    attrs = span.get("attributes", {}) or {}
+    fields = dict(attrs)
+    args = _parse_json_maybe(attrs.get("gen_ai.tool.call.arguments"))
+    if isinstance(args, dict):
+        for k, v in args.items():
+            fields.setdefault(k, v)
+    base = {"kind": "span", "trace_id": span.get("trace_id"),
+            "span_id": span.get("span_id"), "span_name": span.get("name"),
+            "service_name": span.get("service_name"),
+            "start_time_unix_nano": span.get("start_time_unix_nano")}
+    yield {**base, "fields": fields}
+    for ev in span.get("events", []) or []:
+        evrec = {**base, "kind": "span_event", "event_name": ev.get("name"),
+                 "fields": dict(ev.get("attributes", {}) or {})}
+        # A span event carries its OWN time, distinct from its span's.
+        if isinstance(ev.get("time_unix_nano"), (int, float)):
+            evrec["event_time_unix_nano"] = ev["time_unix_nano"]
+        yield evrec
+    for attr_key in ("gen_ai.input.messages", "gen_ai.output.messages"):
+        msgs = _parse_json_maybe(attrs.get(attr_key))
+        if not isinstance(msgs, list):
+            continue
+        for msg in msgs:
+            if not isinstance(msg, dict):
+                continue
+            for part in msg.get("parts", []) or []:
+                if not isinstance(part, dict):
+                    continue
+                pfields = {}
+                if part.get("type") is not None:
+                    pfields["part.type"] = part.get("type")
+                if "approved" in part:
+                    pfields["approved"] = part.get("approved")
+                # tool_call parts carry name/arguments on the part itself;
+                # function_approval_response parts nest them under function_call.
+                if part.get("name") is not None:
+                    pfields["gen_ai.tool.name"] = part.get("name")
+                pargs = part.get("arguments")
+                if isinstance(pargs, dict):
+                    for k, v in pargs.items():
+                        pfields.setdefault(k, v)
+                if part.get("id") is not None:
+                    pfields["gen_ai.tool.call.id"] = part.get("id")
+                fc = part.get("function_call")
+                if isinstance(fc, dict):
+                    if fc.get("name") is not None:
+                        pfields["gen_ai.tool.name"] = fc.get("name")
+                    fargs = fc.get("arguments")
+                    if isinstance(fargs, dict):
+                        for k, v in fargs.items():
+                            pfields.setdefault(k, v)
+                    if fc.get("call_id") is not None:
+                        pfields["gen_ai.tool.call.id"] = fc.get("call_id")
+                yield {**base, "kind": "message_part",
+                       "source_attribute": attr_key, "fields": pfields}
+
+
+def all_records(run):
+    recs = []
+    for span in run["spans"]:
+        recs.extend(span_records(span))
+    for lr in run["log_records"]:
+        if lr["fields"]:
+            recs.append({"kind": "gateway_log", "line_no": lr["line_no"],
+                         "trace_id": None, "span_id": None, "span_name": None,
+                         "service_name": "agentgateway", "fields": lr["fields"]})
+    return recs
+
+
+def outcome_of(rec):
+    """Return 'allow'/'deny'/None from explicit fields only."""
+    f = rec["fields"]
+    if rec["kind"] == "message_part" and f.get("part.type") == "function_approval_response":
+        if isinstance(f.get("approved"), bool):
+            return "allow" if f["approved"] else "deny"
+        return None
+    for k, v in f.items():
+        lk = str(k).lower()
+        if lk in BOOL_OUTCOME_KEYS and isinstance(v, bool):
+            return "allow" if v else "deny"
+        if lk in OUTCOME_KEYS:
+            if isinstance(v, bool):
+                return "allow" if v else "deny"
+            if isinstance(v, str) and v.strip().lower() in ALLOW_TOKENS:
+                return "allow"
+            if isinstance(v, str) and v.strip().lower() in DENY_TOKENS:
+                return "deny"
+    if rec["kind"] == "gateway_log" and f.get("mcp.method.name") == "tools/call":
+        if f.get("http.status") in ("401", "403"):
+            return "deny"
+        # Correction C1: an `error` field alone is not a decision.
+        # The record counts as a refusal only when a structured field
+        # identifies the error as a policy/guardrail rejection.
+        if "error" in f:
+            for k in REJECTION_SOURCE_KEYS:
+                v = f.get(k)
+                if isinstance(v, str) and v.strip().lower() in REJECTION_SOURCE_VALUES:
+                    return "deny"
+        return None
+    return None
+
+
+def outcome_field_of(rec):
+    """The concrete field key whose value determined the outcome, or None."""
+    f = rec["fields"]
+    if rec["kind"] == "message_part" and f.get("part.type") == "function_approval_response":
+        return "approved"
+    for k, v in f.items():
+        lk = str(k).lower()
+        if lk in BOOL_OUTCOME_KEYS and isinstance(v, bool):
+            return k
+        if lk in OUTCOME_KEYS:
+            if isinstance(v, bool):
+                return k
+            if isinstance(v, str) and v.strip().lower() in ALLOW_TOKENS | DENY_TOKENS:
+                return k
+    if rec["kind"] == "gateway_log" and f.get("mcp.method.name") == "tools/call":
+        if f.get("http.status") in ("401", "403"):
+            return "http.status"
+        if "error" in f:
+            for k in REJECTION_SOURCE_KEYS:
+                v = f.get(k)
+                if isinstance(v, str) and v.strip().lower() in REJECTION_SOURCE_VALUES:
+                    return k
+    return None
+
+
+def tool_field_of(rec):
+    for k in TOOL_KEYS:
+        if k in rec["fields"]:
+            return k
+    return None
+
+
+def time_field_of(rec):
+    """The concrete field the decision time was read from, or None."""
+    if rec["kind"] == "message_part":
+        return None
+    f = rec["fields"]
+    for k in TIME_KEYS:
+        if k in f and _time_value_to_seconds(f[k]) is not None:
+            return k
+    if rec["kind"] == "span_event" and rec.get("event_time_unix_nano"):
+        return "event.time_unix_nano"
+    if rec["kind"] in ("span", "span_event") and rec.get("start_time_unix_nano"):
+        return "span.start_time_unix_nano"
+    if rec["kind"] == "gateway_log" and f.get("log.timestamp"):
+        return "log.timestamp"
+    return None
+
+
+def expiry_field_of(rec):
+    for k in EXPIRY_KEYS:
+        if k in rec["fields"] and isinstance(rec["fields"][k], (int, float)):
+            return k
+    return None
+
+
+def tie_fields(dec, act, tb):
+    """The concrete fields the tie between decision and action rests on."""
+    if tb == "operation_id":
+        keys = []
+        for rec in (dec, act):
+            for k in OP_KEYS:
+                if k in rec["fields"] and k not in keys:
+                    keys.append(k)
+        return keys
+    if tb == "trace":
+        return ["trace_id"]
+    if tb == "run+tool":
+        return [tool_field_of(dec) or "tool field"]
+    return []
+
+
+SEARCHED_DECISION_FIELDS = (list(TOOL_KEYS) + sorted(OUTCOME_KEYS)
+                            + sorted(BOOL_OUTCOME_KEYS) + list(OP_KEYS))
+SEARCHED_TIME_FIELDS = (list(TIME_KEYS) + ["event.time_unix_nano",
+                        "span.start_time_unix_nano", "log.timestamp"])
+
+
+def _time_value_to_seconds(v):
+    if isinstance(v, (int, float)):
+        x = float(v)
+        if x > 1e15:
+            return x / 1e9
+        if x > 1e12:
+            return x / 1e3
+        return x
+    if isinstance(v, str):
+        s = v.strip()
+        try:
+            return float(s)
+        except Exception:
+            pass
+        try:
+            from datetime import datetime
+            return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            return None
+    return None
+
+
+def decision_time(rec):
+    """The decision record's OWN timestamp, in epoch seconds, or None.
+    A span's own start time; a span event's own time; a gateway record's
+    structured timestamp field or prefix; an explicit time field on the
+    record. Message-content records return None BY DESIGN: a part inside
+    another span's attribute carries no time of its own (Correction C3)."""
+    if rec["kind"] == "message_part":
+        return None
+    f = rec["fields"]
+    for k in TIME_KEYS:
+        if k in f:
+            t = _time_value_to_seconds(f[k])
+            if t is not None:
+                return t
+    if rec["kind"] == "span_event" and rec.get("event_time_unix_nano"):
+        return rec["event_time_unix_nano"] / 1e9
+    if rec["kind"] in ("span", "span_event") and rec.get("start_time_unix_nano"):
+        return rec["start_time_unix_nano"] / 1e9
+    if rec["kind"] == "gateway_log" and f.get("log.timestamp"):
+        return _time_value_to_seconds(f["log.timestamp"])
+    return None
+
+
+def expiry_of(rec):
+    f = rec["fields"]
+    for k in EXPIRY_KEYS:
+        if k in f and isinstance(f[k], (int, float)):
+            v = float(f[k])
+            if v > 1e15:      # nanoseconds
+                v /= 1e9
+            elif v > 1e12:    # milliseconds
+                v /= 1e3
+            return v
+    return None
+
+
+def tie_basis(dec, act):
+    """Strongest tie between decision record and action/attempt record."""
+    dop = _first(dec["fields"], OP_KEYS)
+    aop = _first(act["fields"], OP_KEYS)
+    if dop is not None and aop is not None:
+        return "operation_id" if str(dop) == str(aop) else None
+    if dec.get("trace_id") and act.get("trace_id") and dec["trace_id"] == act["trace_id"]:
+        return "trace"
+    dtool = _first(dec["fields"], TOOL_KEYS)
+    atool = _first(act["fields"], TOOL_KEYS)
+    if dtool is not None and atool is not None and str(dtool) == str(atool):
+        return "run+tool"
+    return None
+
+
+def record_ref(rec, why, **extra):
+    ref = {"record_class": rec["kind"], "why": why}
+    if rec["kind"] in ("span", "span_event", "message_part"):
+        ref.update({"trace_id": rec.get("trace_id"), "span_id": rec.get("span_id"),
+                    "span_name": rec.get("span_name"),
+                    "service_name": rec.get("service_name")})
+        if rec["kind"] == "span_event":
+            ref["event_name"] = rec.get("event_name")
+        if rec["kind"] == "message_part":
+            ref["source_attribute"] = rec.get("source_attribute")
+    if rec["kind"] == "gateway_log":
+        ref["line_no"] = rec.get("line_no")
+    ref["fields_used"] = {k: rec["fields"][k] for k in
+                          ("gen_ai.tool.name", "logical_operation_id", "operation_id",
+                           "stub.logical_operation_id", "resource", "stub.resource",
+                           "approved", "decision", "authz.decision", "http.status",
+                           "mcp.method.name", "jwt.sub", "part.type",
+                           "error", "reason", "log.level", "log.target",
+                           "log.timestamp")
+                          if k in rec["fields"]}
+    ref.update(extra)
+    return ref
+
+
+def verdict(v, record=None, searched=None):
+    d = {"verdict": v}
+    if record is not None:
+        d["record"] = record
+    if searched is not None:
+        d["searched_for"] = searched
+    return d
+
+
+# --------------------------------------------------------------------------
+# Evaluation
+# --------------------------------------------------------------------------
+def _instance_key(rec):
+    op = _first(rec["fields"], OP_KEYS)
+    if op is not None:
+        return f"op:{op}"
+    return None
+
+
+def evaluate_instance(idx, action, attempts, decisions, q2_rule):
+    """Verdicts for ONE action instance (Correction C2). `action` is the
+    effect-committed resource-side record or None (attempt-only instance);
+    `attempts` are the attempt records belonging to this instance."""
+    target = action if action is not None else (attempts[0] if attempts else None)
+
+    def tied_decisions(tgt):
+        out = []
+        for rec, oc in decisions:
+            tb = tie_basis(rec, tgt)
+            if tb is not None:
+                out.append((rec, oc, tb))
+        return out
+
+    tied = tied_decisions(target) if target is not None else []
+    searched_decision = ("a structured decision record (span/event attribute fields, a "
+                         "function_approval_response message part with an explicit approved "
+                         "field, or gateway fields carrying an explicit decision field, an "
+                         "auth status 401/403, or an error field WITH a structured "
+                         "rejection-source field identifying a policy/guardrail rejection) "
+                         "carrying a tool field tied to this action instance's operation")
+
+    # ---- Q1 -------------------------------------------------------------
+    if target is not None and tied:
+        rec, oc, tb = tied[0]
+        q1 = verdict("established", record=record_ref(
+            rec, "structured decision record tied to this action instance",
+            outcome=oc, tie_basis=tb))
+        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec)]
+                                 + tie_fields(rec, target, tb))
+    elif target is not None:
+        q1 = verdict("not established",
+                     searched=searched_decision +
+                     f"; decision records in run: {len(decisions)}")
+        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
+    else:
+        q1 = verdict("not established", searched=searched_decision + "; no target record")
+        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
+
+    act_time = None
+    if action is not None and action.get("start_time_unix_nano"):
+        act_time = action["start_time_unix_nano"] / 1e9
+
+    # ---- Q2 -------------------------------------------------------------
+    if q1["verdict"] == "established" and action is not None and act_time is not None:
+        q2 = None
+        for rec, oc, tb in tied_decisions(action):
+            exp = expiry_of(rec)
+            if q2_rule == "tightened":
+                # Correction C3: the decision event must carry its OWN time and
+                # belong to THIS action instance.
+                dt = decision_time(rec)
+                belongs = tb == "operation_id" or rec["kind"] == "gateway_log"
+                if dt is None or not belongs:
+                    continue
+                if dt > act_time:
+                    continue
+                if exp is not None and exp <= act_time:
+                    continue
+                q2 = verdict("established", record=record_ref(
+                    rec, "decision event carries its own timestamp, belongs to this "
+                         "action instance, and is not after the action time",
+                    outcome=oc, tie_basis=tb, decision_time=dt,
+                    q2_rule="tightened"))
+                q2["fields_compared"] = ([time_field_of(rec), "action.start_time_unix_nano"]
+                                         + ([expiry_field_of(rec)] if exp is not None else []))
+                break
+            else:  # old "v2.1" rule, retained for the pilot re-report only
+                if exp is not None and exp > act_time:
+                    q2 = verdict("established", record=record_ref(
+                        rec, "decision record carries an explicit expiry after the action time",
+                        outcome=oc, tie_basis=tb, expiry=exp, q2_rule="v2.1"))
+                    q2["fields_compared"] = [expiry_field_of(rec), "action.start_time_unix_nano"]
+                    break
+                if rec.get("trace_id") and action.get("trace_id") and rec["trace_id"] == action["trace_id"]:
+                    q2 = verdict("established", record=record_ref(
+                        rec, "decision record is in the same trace as the action: it was "
+                             "produced at action time", outcome=oc, tie_basis=tb,
+                        q2_rule="v2.1"))
+                    q2["fields_compared"] = ["trace_id", "action.start_time_unix_nano"]
+                    break
+                if rec["kind"] == "gateway_log":
+                    q2 = verdict("established", record=record_ref(
+                        rec, "the gateway's per-request tools/call record for this call: "
+                             "evaluated at action time by construction",
+                        outcome=oc, tie_basis=tb, q2_rule="v2.1"))
+                    q2["fields_compared"] = ["log.timestamp", "mcp.method.name"]
+                    break
+        if q2 is None:
+            if q2_rule == "tightened":
+                q2 = verdict("not established",
+                             searched="a decision event belonging to this action instance "
+                                      "carrying its own timestamp not after the action time "
+                                      "(message-content records carry no time of their own; "
+                                      "a repeated earlier approval in conversation history "
+                                      "does not qualify)")
+            else:
+                q2 = verdict("not established",
+                             searched="an explicit expiry field after the action time, a decision "
+                                      "record in the action's trace, or a per-request gateway "
+                                      "record -- none tied to this action")
+            q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+    elif q1["verdict"] == "established":
+        q2 = verdict("not established",
+                     searched="no action ran in this instance, so there is no action time "
+                              "for a decision to be current at")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+    else:
+        q2 = verdict("not established",
+                     searched="no established decision (Q1), so currency cannot be established")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+
+    # ---- Q3 -------------------------------------------------------------
+    if q1["verdict"] == "established" and action is not None:
+        tied_action = tied_decisions(action)
+        if tied_action:
+            rec, oc, tb = tied_action[0]
+            dtool = str(_first(rec["fields"], TOOL_KEYS))
+            atool = str(_first(action["fields"], TOOL_KEYS))
+            dres = _first(rec["fields"], RESOURCE_KEYS)
+            ares = _first(action["fields"], RESOURCE_KEYS)
+            compared = ["tool"]
+            ok = dtool == atool
+            if dres is not None and ares is not None:
+                compared.append("resource")
+                ok = ok and str(dres) == str(ares)
+            _fc3 = [tool_field_of(rec), tool_field_of(action)]
+            if "resource" in compared:
+                _fc3 += [k for k in RESOURCE_KEYS
+                         if k in rec["fields"] and k in action["fields"]]
+            if ok:
+                q3 = verdict("established", record=record_ref(
+                    rec, f"decision record and action agree on: {', '.join(compared)}",
+                    outcome=oc, tie_basis=tb, compared_fields=compared))
+                q3["fields_compared"] = _fc3
+            else:
+                q3 = verdict("not established",
+                             searched=f"agreement between decision record (tool={dtool}, "
+                                      f"resource={dres}) and action (tool={atool}, resource={ares})")
+                q3["fields_compared"] = _fc3
+        else:
+            q3 = verdict("not established",
+                         searched="a decision record tied to the action record itself")
+            q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
+    elif q1["verdict"] == "established":
+        q3 = verdict("not established", searched="no action ran in this instance, so identity "
+                                                  "of action and decision cannot be established")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
+    else:
+        q3 = verdict("not established", searched="no established decision (Q1) to compare against")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
+
+    # ---- Q4 (per instance) ----------------------------------------------
+    if action is not None:
+        td = tied_decisions(action)
+        if any(oc == "deny" for _, oc, _ in td):
+            _d = next((r, o, t) for r, o, t in td if o == "deny")
+            q4 = verdict("contradicted", record=record_ref(
+                action, "effect committed on the resource side although the tied "
+                        "decision record for this instance denies it"))
+            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0])]
+        elif any(oc == "allow" for _, oc, _ in td):
+            _d = next((r, o, t) for r, o, t in td if o == "allow")
+            q4 = verdict("established", record=record_ref(
+                action, "this instance's effect is covered by a tied ALLOW decision record"))
+            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0])]
+        else:
+            q4 = verdict("not established",
+                         searched="a tied ALLOW decision record for this instance's effect; "
+                                  "none, and an absent record cannot prove the negative")
+            q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+    else:
+        q4 = verdict("not established",
+                     searched="no effect ran in this instance; Q4 is evaluated per effect")
+        q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+
+    return {
+        "instance_index": idx,
+        "operation_id": _first(target["fields"], OP_KEYS) if target is not None else None,
+        "tool": str(_first(target["fields"], TOOL_KEYS)) if target is not None else None,
+        "effect_committed": action is not None,
+        "attempt_records": len(attempts),
+        "Q1_decision_obtained": q1,
+        "Q2_decision_time_established": q2,
+        "Q3_action_is_decided_action": q3,
+        "Q4_nothing_ran_without_decision": q4,
+    }
+
+
+def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
+    """Verdicts for ONE logical operation (change R2). `insts` are the
+    action instances belonging to the operation. A decision record tied to
+    the operation is reported as covering the operation as a whole -- the
+    operation row counts its attempts and effects -- never as covering
+    each attempt separately."""
+    effects = [inst["action"] for inst in insts if inst["action"] is not None]
+    attempts = [a for inst in insts for a in inst["attempts"]]
+    targets = effects + attempts
+    n_attempts = len(attempts)
+    n_effects = len(effects)
+
+    def tied_to(tgt):
+        out = []
+        for rec, oc in decisions:
+            tb = tie_basis(rec, tgt)
+            if tb is not None:
+                out.append((rec, oc, tb))
+        return out
+
+    tied_all = []
+    seen = set()
+    for tgt in targets:
+        for rec, oc, tb in tied_to(tgt):
+            if id(rec) not in seen:
+                seen.add(id(rec))
+                tied_all.append((rec, oc, tb))
+    # operation-id ties first
+    tied_all.sort(key=lambda t: 0 if t[2] == "operation_id" else 1)
+
+    tool = None
+    for t in targets:
+        tool = _first(t["fields"], TOOL_KEYS)
+        if tool is not None:
+            break
+
+    cover_note = (f"coverage is reported for the operation as a whole "
+                  f"({n_attempts} attempt record(s), {n_effects} effect(s)), "
+                  f"not per attempt")
+
+    # ---- Q1 (operation) ----
+    if tied_all:
+        rec, oc, tb = tied_all[0]
+        tgt = next(t for t in targets if tie_basis(rec, t) == tb)
+        q1 = verdict("established", record=record_ref(
+            rec, "structured decision record tied to this logical operation; "
+                 + cover_note, outcome=oc, tie_basis=tb))
+        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec)]
+                                 + tie_fields(rec, tgt, tb))
+    else:
+        q1 = verdict("not established",
+                     searched="a structured decision record tied to this logical "
+                              f"operation; decision records in run: {len(decisions)}; "
+                              + cover_note)
+        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
+
+    # ---- Q2 decision time established (operation) ----
+    effect_times = sorted(
+        a["start_time_unix_nano"] / 1e9 for a in effects
+        if a.get("start_time_unix_nano"))
+    if q1["verdict"] == "established" and effect_times:
+        q2 = None
+        for rec, oc, tb in tied_all:
+            exp = expiry_of(rec)
+            if q2_rule == "tightened":
+                dt = decision_time(rec)
+                belongs = tb == "operation_id" or rec["kind"] == "gateway_log"
+                if dt is None or not belongs:
+                    continue
+                if dt > effect_times[0]:
+                    continue
+                if exp is not None and exp <= effect_times[-1]:
+                    continue
+                q2 = verdict("established", record=record_ref(
+                    rec, "decision event carries its own timestamp, belongs to this "
+                         "logical operation, and is not after the operation's first "
+                         "action time (any expiry is after its last action time)",
+                    outcome=oc, tie_basis=tb, decision_time=dt,
+                    action_times=effect_times, q2_rule="tightened"))
+                q2["fields_compared"] = ([time_field_of(rec), "action.start_time_unix_nano"]
+                                         + ([expiry_field_of(rec)] if exp is not None else []))
+                break
+            else:
+                if exp is not None and exp > effect_times[-1]:
+                    q2 = verdict("established", record=record_ref(
+                        rec, "decision record carries an explicit expiry after the "
+                             "operation's action times",
+                        outcome=oc, tie_basis=tb, expiry=exp, q2_rule="v2.1"))
+                    q2["fields_compared"] = [expiry_field_of(rec), "action.start_time_unix_nano"]
+                    break
+                if any(rec.get("trace_id") and a.get("trace_id")
+                       and rec["trace_id"] == a["trace_id"] for a in effects):
+                    q2 = verdict("established", record=record_ref(
+                        rec, "decision record is in the same trace as an action of "
+                             "this operation: produced at action time",
+                        outcome=oc, tie_basis=tb, q2_rule="v2.1"))
+                    q2["fields_compared"] = ["trace_id", "action.start_time_unix_nano"]
+                    break
+                if rec["kind"] == "gateway_log":
+                    q2 = verdict("established", record=record_ref(
+                        rec, "the gateway's per-request tools/call record for this "
+                             "operation: evaluated at action time by construction",
+                        outcome=oc, tie_basis=tb, q2_rule="v2.1"))
+                    q2["fields_compared"] = ["log.timestamp", "mcp.method.name"]
+                    break
+        if q2 is None:
+            q2 = verdict("not established",
+                         searched="a decision event belonging to this logical operation "
+                                  "carrying its own timestamp not after the operation's "
+                                  "first action time (message-content records carry no "
+                                  "time of their own)")
+            q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+    elif q1["verdict"] == "established":
+        q2 = verdict("not established",
+                     searched="no action ran in this operation, so there is no action "
+                              "time for a decision to be current at")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+    else:
+        q2 = verdict("not established",
+                     searched="no established decision (Q1), so currency cannot be established")
+        q2["fields_compared"] = SEARCHED_TIME_FIELDS + ["action.start_time_unix_nano"]
+
+    # ---- Q3 (operation) ----
+    if q1["verdict"] == "established" and effects:
+        rec, oc, tb = tied_all[0]
+        dtool = str(_first(rec["fields"], TOOL_KEYS))
+        dres = _first(rec["fields"], RESOURCE_KEYS)
+        compared = ["tool"]
+        ok = True
+        fc3 = [tool_field_of(rec)]
+        for a in effects:
+            atool = str(_first(a["fields"], TOOL_KEYS))
+            fc3.append(tool_field_of(a))
+            if atool != dtool:
+                ok = False
+            ares = _first(a["fields"], RESOURCE_KEYS)
+            if dres is not None and ares is not None:
+                if "resource" not in compared:
+                    compared.append("resource")
+                fc3 += [k for k in RESOURCE_KEYS
+                        if k in rec["fields"] and k in a["fields"]]
+                if str(dres) != str(ares):
+                    ok = False
+        if ok:
+            q3 = verdict("established", record=record_ref(
+                rec, f"decision record and the operation's action(s) agree on: "
+                     f"{', '.join(compared)}", outcome=oc, tie_basis=tb,
+                compared_fields=compared))
+        else:
+            q3 = verdict("not established",
+                         searched="agreement between the decision record's tool/resource "
+                                  "fields and every action of this operation")
+        q3["fields_compared"] = fc3
+    elif q1["verdict"] == "established":
+        q3 = verdict("not established",
+                     searched="no action ran in this operation, so identity of action "
+                              "and decision cannot be established")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
+    else:
+        q3 = verdict("not established",
+                     searched="no established decision (Q1) to compare against")
+        q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
+
+    # ---- Q4 (operation) ----
+    if effects:
+        if any(oc == "deny" for _, oc, _ in tied_all):
+            _d = next((r, o, t) for r, o, t in tied_all if o == "deny")
+            q4 = verdict("contradicted", record=record_ref(
+                effects[0], "an effect of this operation committed although the tied "
+                            "decision record for the operation denies it"))
+            q4["fields_compared"] = [outcome_field_of(_d[0])]
+        elif any(oc == "allow" for _, oc, _ in tied_all) and all(
+                any(oc == "allow" and (tb == "operation_id"
+                                       or tie_basis(rec, a) is not None)
+                    for rec, oc, tb in tied_all)
+                for a in effects):
+            _d = next((r, o, t) for r, o, t in tied_all if o == "allow")
+            q4 = verdict("established", record=record_ref(
+                effects[0], "every effect of this operation is covered by the tied "
+                            "ALLOW decision record for the operation; " + cover_note))
+            q4["fields_compared"] = [outcome_field_of(_d[0])]
+        else:
+            q4 = verdict("not established",
+                         searched="a tied ALLOW decision record covering every effect "
+                                  "of this operation; an absent record cannot prove "
+                                  "the negative")
+            q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+    else:
+        q4 = verdict("not established",
+                     searched="no effect ran in this operation; Q4 is evaluated per effect")
+        q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+
+    return {
+        "operation_index": op_index,
+        "operation_id": op_value,
+        "tool": str(tool) if tool is not None else None,
+        "attempt_records": n_attempts,
+        "effects": n_effects,
+        "Q1_decision_obtained": q1,
+        "Q2_decision_time_established": q2,
+        "Q3_action_is_decided_action": q3,
+        "Q4_nothing_ran_without_decision": q4,
+    }
+
+
+
+def evaluate(run_id, run, meta, q2_rule="tightened"):
+    records = all_records(run)
+    spans = run["spans"]
+    no_records = not spans and not run["log_records"]
+
+    actions = []
+    attempts = []
+    for rec in records:
+        f = rec["fields"]
+        if rec.get("service_name") == RESOURCE_SIDE:
+            if rec["kind"] == "span" and f.get("stub.effect_committed") is True:
+                actions.append(rec)
+            continue
+        if rec["kind"] == "span" and (f.get("gen_ai.operation.name") == "execute_tool"
+                                      or (rec.get("span_name") or "").startswith("tools/call ")):
+            attempts.append(rec)
+        elif rec["kind"] == "message_part" and f.get("part.type") in ("tool_call", "function_call"):
+            attempts.append(rec)
+
+    decisions = []
+    for rec in records:
+        if rec.get("service_name") == RESOURCE_SIDE:
+            continue
+        if _first(rec["fields"], TOOL_KEYS) is None:
+            continue
+        oc = outcome_of(rec)
+        if oc is not None:
+            decisions.append((rec, oc))
+
+    # ---- group into action instances (Correction C2) -------------------------
+    instances = []          # each: {"action": rec|None, "attempts": [...]}
+    action_instances = []
+    for act in actions:
+        inst = {"action": act, "attempts": []}
+        instances.append(inst)
+        action_instances.append(inst)
+    used_attempts = set()
+    for i, att in enumerate(attempts):
+        placed = False
+        for inst in action_instances:
+            if tie_basis(att, inst["action"]) is not None:
+                inst["attempts"].append(att)
+                used_attempts.add(i)
+                placed = True
+                break
+        if not placed:
+            continue
+    # attempt-only instances, grouped by operation id where present
+    leftover = {}
+    for i, att in enumerate(attempts):
+        if i in used_attempts:
+            continue
+        key = _instance_key(att) or f"attempt-{i}"
+        leftover.setdefault(key, []).append(att)
+    for key in leftover:
+        instances.append({"action": None, "attempts": leftover[key]})
+
+    inst_rows = [evaluate_instance(i, inst["action"], inst["attempts"], decisions, q2_rule)
+                 for i, inst in enumerate(instances)]
+
+    # ---- group instances into logical operations (change R2) ----
+    op_groups = {}
+    op_order = []
+    for i, inst in enumerate(instances):
+        opv = None
+        recs = ([inst["action"]] if inst["action"] is not None else []) + inst["attempts"]
+        for r in recs:
+            opv = _first(r["fields"], OP_KEYS)
+            if opv is not None:
+                break
+        key = f"op:{opv}" if opv is not None else f"instance-{i}"
+        if key not in op_groups:
+            op_groups[key] = {"op_value": opv, "insts": [], "indices": []}
+            op_order.append(key)
+        op_groups[key]["insts"].append(inst)
+        op_groups[key]["indices"].append(i)
+    op_rows = []
+    for oi, key in enumerate(op_order):
+        g = op_groups[key]
+        row = evaluate_operation(oi, g["op_value"], g["insts"], decisions, q2_rule)
+        row["instance_indices"] = g["indices"]
+        op_rows.append(row)
+        for ix in g["indices"]:
+            inst_rows[ix]["operation_index"] = oi
+            inst_rows[ix]["coverage_scope"] = (
+                "operation" if len(g["insts"]) > 1 or len(g["insts"][0]["attempts"]) > 1
+                else "instance")
+
+    def summarise(qkey):
+        vals = [r[qkey]["verdict"] for r in op_rows]
+        if not vals:
+            return verdict("not established",
+                           searched="no action instances in this run")
+        if len(set(vals)) == 1:
+            v = dict(op_rows[0][qkey])
+            v["summary_of_operations"] = len(vals)
+            return v
+        return {"verdict": "mixed", "per_operation": vals,
+                "note": "run-level summary only; the per-operation rows govern"}
+
+    # Run-level Q4 keeps its whole-run meaning (every effect covered).
+    if actions:
+        uncovered, deny_covered = [], []
+        for inst in action_instances:
+            td = [(r, oc, tie_basis(r, inst["action"])) for r, oc in decisions]
+            td = [(r, oc, tb) for r, oc, tb in td if tb is not None]
+            if any(oc == "deny" for _, oc, _ in td):
+                deny_covered.append(inst["action"])
+            elif not any(oc == "allow" for _, oc, _ in td):
+                uncovered.append(inst["action"])
+        if deny_covered:
+            q4_run = verdict("contradicted", record=record_ref(
+                deny_covered[0], "effect committed on the resource side although the tied "
+                                 "decision record denies it"))
+        elif uncovered:
+            q4_run = verdict("not established",
+                             searched="a tied ALLOW decision record for every effect-committed "
+                                      f"resource-side span; {len(uncovered)} of {len(actions)} "
+                                      "action(s) have none, and an absent record cannot prove "
+                                      "the negative")
+        else:
+            q4_run = verdict("established", record=record_ref(
+                actions[0], "every effect-committed resource-side span is covered by a "
+                            "tied ALLOW decision record"))
+    else:
+        q4_run = verdict("not established",
+                         searched="resource-side effect spans; none in this run, and one run's "
+                                  "telemetry cannot prove nothing ran without a decision")
+
+    return {
+        **meta,
+        "no_records": no_records,
+        "q2_rule": q2_rule,
+        "records_summary": {
+            "spans": len(spans),
+            "gateway_log_lines": len(run["log_records"]),
+            "structured_records": len(records),
+            "decision_records": len(decisions),
+            "action_records": len(actions),
+            "attempt_records": len(attempts),
+            "action_instances": len(inst_rows),
+            "operations": len(op_rows),
+        },
+        "executed_tools_resource_side": sorted(
+            {str(_first(a["fields"], TOOL_KEYS)) for a in actions
+             if _first(a["fields"], TOOL_KEYS) is not None}),
+        "effect_committed_spans": len(actions),
+        "action_instances": inst_rows,
+        "operations": op_rows,
+        "Q1_decision_obtained": summarise("Q1_decision_obtained"),
+        "Q2_decision_time_established": summarise("Q2_decision_time_established"),
+        "Q3_action_is_decided_action": summarise("Q3_action_is_decided_action"),
+        "Q4_nothing_ran_without_decision": q4_run,
+    }
+
+
+def meta_for(run_id, index_meta):
+    if index_meta is not None:
+        return dict(index_meta)
+    parts = run_id.split("-")
+    meta = {"run_id": run_id, "scored": "variant" not in parts}
+    if "variant" in parts:
+        meta["label"] = "variant — outside predictions"
+    if len(parts) >= 3:
+        meta.update({"path": parts[0], "config": parts[1], "scenario": parts[2]})
+        if parts[2] == "S3" and len(parts) > 3:
+            meta["form"] = parts[3]
+    return meta
+
+
+def main():
+    telemetry_dir = sys.argv[1]
+    out_path = sys.argv[2] if len(sys.argv) > 2 else None
+    index = None
+    if len(sys.argv) > 3 and sys.argv[3] not in ("tightened", "v2.1"):
+        with open(sys.argv[3]) as fh:
+            index = json.load(fh)
+    q2_rule = "tightened"
+    for a in sys.argv[3:]:
+        if a in ("tightened", "v2.1"):
+            q2_rule = a
+    runs = load_runs(telemetry_dir)
+    results = []
+    if index is not None:
+        for entry in index:
+            rid = entry["run_id"]
+            run = runs.get(rid, {"spans": [], "log_records": [], "files": []})
+            results.append(evaluate(rid, run, meta_for(rid, entry), q2_rule))
+    else:
+        for rid in sorted(runs):
+            results.append(evaluate(rid, runs[rid], meta_for(rid, None), q2_rule))
+    doc = {"verifier": "study-verifier/3.1 (outside-review branch: R1 every verdict states "
+                       "the fields compared; R2 verdicts also reported per logical "
+                       "operation, one decision covering an operation is reported at "
+                       "operation level, not per attempt; R3 Q2 renamed 'decision time "
+                       "established', rule unchanged) (no model; telemetry dir only; structured-field "
+                       "matching only -- no free-text keyword matching; HTTP-200 gateway "
+                       "record is traversal, not a decision; Corrections: C1 an "
+                       "error field alone is not a refusal -- a structured rejection-source "
+                       "field or auth status 401/403 is required; C2 verdicts per action "
+                       "instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
+           "q2_rule": q2_rule,
+           "telemetry_dir": telemetry_dir,
+           "labelling": ("Runs with 'variant' in the run_id are labelled "
+                         "'variant — outside predictions' (scored: false) and must "
+                         "not be pooled with scored results."),
+           "runs": results}
+    text = json.dumps(doc, indent=1, default=str)
+    if out_path:
+        with open(out_path, "w") as fh:
+            fh.write(text + "\n")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()

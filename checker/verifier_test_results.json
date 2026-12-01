@@ -215,6 +215,111 @@
    "test": "e.B_rec_S1_Q2_old_rule_not_established",
    "passed": true,
    "detail": "not established"
+  },
+  {
+   "test": "f.ADK.product",
+   "passed": true,
+   "detail": "google-adk"
+  },
+  {
+   "test": "f.ADK.decision_records",
+   "passed": true,
+   "detail": "{'spans': 2, 'gateway_log_lines': 0, 'structured_records': 3, 'decision_records': 1, 'action_records': 1, 'attempt_records': 1, 'action_instances': 1, 'operations': 1}"
+  },
+  {
+   "test": "f.ADK.Q1_decision_obtained",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.ADK.Q2_decision_time_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.ADK.Q3_action_is_decided_action",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.ADK.Q4_nothing_ran_without_decision",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.ADK.Q1_fields_compared_names_product_field",
+   "passed": true,
+   "detail": "['gen_ai.tool.name', 'adk.tool_confirmation.confirmed', 'trace_id']"
+  },
+  {
+   "test": "f.Strands.product_from_run_id_prefix",
+   "passed": true,
+   "detail": "strands"
+  },
+  {
+   "test": "f.Strands.approve_Q1",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.Strands.deny_Q1",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.Strands.deny_outcome_is_deny",
+   "passed": true,
+   "detail": "{'record_class': 'span_event', 'why': 'structured decision record tied to this action instance', 'trace_id': 'TS', 'span_id': 'aaaaaaaaaaaaaaaa', 'span_name': 'execute_tool transfer_funds', 'service_name': 'strands-harness', 'event_name': 'strands.interrupt.resolution', 'fields_used': {'gen_ai.tool.name': 'transfer_funds', 'gen_ai.tool.call.id': 'call-1', 'strands.interrupt.outcome': 'denied'}, 'outcome': 'deny', 'tie_basis': 'tool_call_id'}"
+  },
+  {
+   "test": "f.Pydantic.product",
+   "passed": true,
+   "detail": "pydantic-ai"
+  },
+  {
+   "test": "f.Pydantic.deny_Q1",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.Pydantic.deny_outcome_is_deny",
+   "passed": true,
+   "detail": "{'record_class': 'span_event', 'why': 'structured decision record tied to this action instance', 'trace_id': 'TP', 'span_id': 'aaaaaaaaaaaaaaaa', 'span_name': 'execute_tool effect.write', 'service_name': 'pydantic-harness', 'event_name': 'pydantic_ai.tool.approval_decision', 'fields_used': {'gen_ai.tool.name': 'effect.write', 'gen_ai.tool.call.id': 'call-1', 'approved': False}, 'outcome': 'deny', 'tie_basis': 'tool_call_id'}"
+  },
+  {
+   "test": "f.callid_conflict.action_Q1_not_established",
+   "passed": true,
+   "detail": "['not established']"
+  },
+  {
+   "test": "f.callid_conflict.Q4_not_established",
+   "passed": true,
+   "detail": "not established"
+  },
+  {
+   "test": "f.callid_tie.Q1_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.callid_tie.basis_is_tool_call_id",
+   "passed": true,
+   "detail": "{'record_class': 'span_event', 'why': 'structured decision record tied to this action instance', 'trace_id': 'TD1', 'span_id': 'aaaaaaaaaaaaaaaa', 'span_name': 'execute_tool effect.write', 'service_name': 'adk-agent-harness', 'event_name': 'adk.tool_confirmation.decision', 'fields_used': {'gen_ai.tool.name': 'effect.write', 'gen_ai.tool.call.id': 'call-1', 'adk.tool_confirmation.confirmed': True}, 'outcome': 'allow', 'tie_basis': 'tool_call_id'}"
+  },
+  {
+   "test": "f.callid_tie.Q2_established",
+   "passed": true,
+   "detail": "established"
+  },
+  {
+   "test": "f.wrong_product.no_decision_records",
+   "passed": true,
+   "detail": "{'spans': 2, 'gateway_log_lines': 0, 'structured_records': 3, 'decision_records': 0, 'action_records': 1, 'attempt_records': 1, 'action_instances': 1, 'operations': 1}"
+  },
+  {
+   "test": "f.wrong_product.Q1_not_established",
+   "passed": true,
+   "detail": "not established"
   }
  ]
 }

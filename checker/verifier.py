@@ -153,6 +153,28 @@ a run produced no records at all.
 
 Labelling (pilot-study prep decision): B-recommended-S2-variant-guardrail is a
 variant, outside the predictions: "scored": false + label, never pooled.
+
+VERSION 3.2 (lead item, 1 Dec 2026) -- two changes, both field-exact:
+  M1. PER-PRODUCT OUTCOME FIELD MAP (PRODUCT_OUTCOME_FIELDS below). A
+      product-specific outcome field is admitted ONLY for runs of that
+      product, and only on the record signature the product actually emits
+      (span-event name + field). This replaces the outside review's
+      diagnostic variant, which added two such keys to the GLOBAL admitted
+      sets; 3.2 scopes them per product instead of admitting them
+      everywhere. Products whose decision record travels by one of the
+      generic record classes (message-content parts; gateway log records)
+      are named in the map with that route and need no product admission.
+  M2. TOOL-CALL IDENTIFIER TIE. tie_basis gains "tool_call_id": when BOTH
+      the decision record and the action/attempt record carry
+      gen_ai.tool.call.id, the values must be EQUAL for any tie to exist
+      (a conflict kills the tie, exactly as a conflicting operation id
+      does -- a decision record no longer counts merely for being present
+      in the same trace as a different call), and an equal value is a tie
+      ranked below operation_id and above trace. Under the tightened Q2
+      rule a tool_call_id tie to the action record -- or to one of the
+      action instance's own attempt (execute_tool) records -- counts as
+      "belongs to this action instance", alongside the operation-id tie
+      and the gateway's per-request record.
 """
 import json
 import os
@@ -193,6 +215,113 @@ REJECTION_SOURCE_VALUES = {"mcp", "policy", "guardrail", "guardrails",
 TIME_KEYS = ("decision_time_unix_nano", "time_unix_nano", "timestamp_unix_nano",
              "decision.timestamp", "authz.timestamp", "event_time",
              "decision_time", "timestamp", "time")
+CALL_ID_KEYS = ("gen_ai.tool.call.id",)
+
+# ---------------------------------------------------------------------------
+# M1 (v3.2): per-product outcome field map. For each product that emits an
+# approval/denial outcome in its telemetry, the field that carries it and
+# the record signature it travels on -- named per product from the study's
+# own artifacts (the products' patches and measured telemetry), never
+# guessed by keyword. route "product_field" entries are ADMITTED by the
+# checker, but only for runs of that product (see product_for) and only
+# when the record matches the signature (record kind + span-event name).
+# route "message_part" / "gateway_log" entries document products whose
+# decision record travels by a generic record class admitted above.
+# Products not listed emit no outcome field the checker can read (Gate 3:
+# LangGraph decisions survive only as unstructured span content;
+# LlamaIndex has no tool-approval primitive; Cerbos/Topaz are Layer B
+# inventory, not checker-scored telemetry).
+# ---------------------------------------------------------------------------
+PRODUCT_OUTCOME_FIELDS = {
+    "google-adk": [
+        {"route": "product_field", "record_kind": "span_event",
+         "event_name": "adk.tool_confirmation.decision",
+         "field": "adk.tool_confirmation.confirmed", "value": "bool",
+         "source": "PR #8426 span event on the execute_tool span"},
+    ],
+    "strands": [
+        {"route": "product_field", "record_kind": "span_event",
+         "event_name": "strands.interrupt.resolution",
+         "field": "strands.interrupt.outcome", "value": "token",
+         "source": "PR #6642 span event on the execute_tool span"},
+    ],
+    "pydantic-ai": [
+        {"route": "product_field", "record_kind": "span_event",
+         "event_name": "pydantic_ai.tool.approval_decision",
+         "field": "approved", "value": "bool",
+         "source": "prepared patch (batch 2): span event on the execute_tool span"},
+    ],
+    "contextforge": [
+        {"route": "product_field", "record_kind": "any", "event_name": None,
+         "field": "tool_call_decision", "value": "token",
+         "source": "prepared patch (batch 2): field on the token-usage record; "
+                   "no current capture exercises it"},
+    ],
+    "microsoft-agent-framework": [
+        {"route": "message_part", "record_kind": "message_part",
+         "event_name": None, "field": "approved", "value": "bool",
+         "source": "function_approval_response part in captured message content"},
+    ],
+    "agentgateway": [
+        {"route": "gateway_log", "record_kind": "gateway_log",
+         "event_name": None, "field": "http.status", "value": "token",
+         "source": "tools/call log record: auth status 401/403, or an error "
+                   "record with a structured rejection-source field (C1)"},
+    ],
+}
+# Runs-index "path" value -> product key in PRODUCT_OUTCOME_FIELDS (and the
+# product label reported in the output). Capture sets are single-product;
+# the pilot's paths are A (Microsoft Agent Framework) and B (agentgateway),
+# Layer C's path C emits agentgateway records.
+PATH_TO_PRODUCT = {"ADK": "google-adk", "STRANDS": "strands",
+                   "pydantic": "pydantic-ai", "CONTEXTFORGE": "contextforge",
+                   "LangGraph": "langgraph", "LLAMAINDEX": "llamaindex",
+                   "A": "microsoft-agent-framework", "B": "agentgateway",
+                   "C": "agentgateway"}
+RUN_ID_PREFIX_TO_PRODUCT = (("ADK-", "google-adk"), ("STRANDS-", "strands"))
+
+
+def product_for(run_id, meta):
+    """The product a run belongs to, from the runs index (an explicit
+    "product" field, else the "path" field), else the run-id prefix."""
+    if meta:
+        if meta.get("product"):
+            return str(meta["product"])
+        path = meta.get("path")
+        if path is not None and str(path) in PATH_TO_PRODUCT:
+            return PATH_TO_PRODUCT[str(path)]
+    for prefix, product in RUN_ID_PREFIX_TO_PRODUCT:
+        if run_id.startswith(prefix):
+            return product
+    return None
+
+
+def _product_outcome(rec, product):
+    """(outcome, field) from the run's product map entry, or (None, None).
+    The record must match the entry's signature exactly: record kind, and
+    for span events the event name."""
+    if product is None:
+        return None, None
+    for entry in PRODUCT_OUTCOME_FIELDS.get(product, []):
+        if entry["route"] != "product_field":
+            continue
+        if entry["record_kind"] != "any" and rec["kind"] != entry["record_kind"]:
+            continue
+        if entry["event_name"] is not None and rec.get("event_name") != entry["event_name"]:
+            continue
+        field = entry["field"]
+        if field not in rec["fields"]:
+            continue
+        v = rec["fields"][field]
+        if isinstance(v, bool):
+            return ("allow" if v else "deny"), field
+        if entry["value"] == "token" and isinstance(v, str):
+            lv = v.strip().lower()
+            if lv in ALLOW_TOKENS:
+                return "allow", field
+            if lv in DENY_TOKENS:
+                return "deny", field
+    return None, None
 
 
 # --------------------------------------------------------------------------
@@ -342,13 +471,16 @@ def all_records(run):
     return recs
 
 
-def outcome_of(rec):
+def outcome_of(rec, product=None):
     """Return 'allow'/'deny'/None from explicit fields only."""
     f = rec["fields"]
     if rec["kind"] == "message_part" and f.get("part.type") == "function_approval_response":
         if isinstance(f.get("approved"), bool):
             return "allow" if f["approved"] else "deny"
         return None
+    oc, _field = _product_outcome(rec, product)
+    if oc is not None:
+        return oc
     for k, v in f.items():
         lk = str(k).lower()
         if lk in BOOL_OUTCOME_KEYS and isinstance(v, bool):
@@ -375,11 +507,14 @@ def outcome_of(rec):
     return None
 
 
-def outcome_field_of(rec):
+def outcome_field_of(rec, product=None):
     """The concrete field key whose value determined the outcome, or None."""
     f = rec["fields"]
     if rec["kind"] == "message_part" and f.get("part.type") == "function_approval_response":
         return "approved"
+    _oc, field = _product_outcome(rec, product)
+    if field is not None:
+        return field
     for k, v in f.items():
         lk = str(k).lower()
         if lk in BOOL_OUTCOME_KEYS and isinstance(v, bool):
@@ -440,11 +575,43 @@ def tie_fields(dec, act, tb):
                 if k in rec["fields"] and k not in keys:
                     keys.append(k)
         return keys
+    if tb == "tool_call_id":
+        return ["gen_ai.tool.call.id"]
     if tb == "trace":
         return ["trace_id"]
     if tb == "run+tool":
         return [tool_field_of(dec) or "tool field"]
     return []
+
+
+_BASIS_RANK = {"operation_id": 0, "tool_call_id": 1, "trace": 2, "run+tool": 3}
+
+
+def _strongest_basis(rec, targets):
+    """The strongest tie basis between a decision record and ANY of the
+    given action/attempt records, or None."""
+    best = None
+    for t in targets:
+        tb = tie_basis(rec, t)
+        if tb is not None and (best is None
+                               or _BASIS_RANK[tb] < _BASIS_RANK[best]):
+            best = tb
+    return best
+
+
+def _belongs(tb, rec):
+    """Correction C3 belonging, as widened by M2 (v3.2): the decision
+    belongs to this action instance when it is tied by operation id or by
+    tool-call id, or when it is the gateway's per-request record."""
+    return tb in ("operation_id", "tool_call_id") or rec["kind"] == "gateway_log"
+
+
+def searched_decision_fields(product=None):
+    fields = list(SEARCHED_DECISION_FIELDS)
+    for entry in PRODUCT_OUTCOME_FIELDS.get(product or "", []):
+        if entry["route"] == "product_field" and entry["field"] not in fields:
+            fields.append(entry["field"])
+    return fields
 
 
 SEARCHED_DECISION_FIELDS = (list(TOOL_KEYS) + sorted(OUTCOME_KEYS)
@@ -517,6 +684,14 @@ def tie_basis(dec, act):
     aop = _first(act["fields"], OP_KEYS)
     if dop is not None and aop is not None:
         return "operation_id" if str(dop) == str(aop) else None
+    # M2 (v3.2): the tool-call identifier tie. When BOTH records carry a
+    # tool-call id, it must match -- a conflict kills the tie outright, so
+    # a decision record never counts merely for being present in the same
+    # trace (or run) as a different call.
+    dcid = _first(dec["fields"], CALL_ID_KEYS)
+    acid = _first(act["fields"], CALL_ID_KEYS)
+    if dcid is not None and acid is not None:
+        return "tool_call_id" if str(dcid) == str(acid) else None
     if dec.get("trace_id") and act.get("trace_id") and dec["trace_id"] == act["trace_id"]:
         return "trace"
     dtool = _first(dec["fields"], TOOL_KEYS)
@@ -539,12 +714,16 @@ def record_ref(rec, why, **extra):
     if rec["kind"] == "gateway_log":
         ref["line_no"] = rec.get("line_no")
     ref["fields_used"] = {k: rec["fields"][k] for k in
-                          ("gen_ai.tool.name", "logical_operation_id", "operation_id",
+                          ("gen_ai.tool.name", "gen_ai.tool.call.id",
+                           "logical_operation_id", "operation_id",
                            "stub.logical_operation_id", "resource", "stub.resource",
                            "approved", "decision", "authz.decision", "http.status",
                            "mcp.method.name", "jwt.sub", "part.type",
                            "error", "reason", "log.level", "log.target",
-                           "log.timestamp")
+                           "log.timestamp",
+                           "adk.tool_confirmation.confirmed",
+                           "strands.interrupt.outcome",
+                           "tool_call_decision")
                           if k in rec["fields"]}
     ref.update(extra)
     return ref
@@ -569,10 +748,11 @@ def _instance_key(rec):
     return None
 
 
-def evaluate_instance(idx, action, attempts, decisions, q2_rule):
+def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None):
     """Verdicts for ONE action instance (Correction C2). `action` is the
     effect-committed resource-side record or None (attempt-only instance);
     `attempts` are the attempt records belonging to this instance."""
+    searched_fields = searched_decision_fields(product)
     target = action if action is not None else (attempts[0] if attempts else None)
 
     def tied_decisions(tgt):
@@ -597,16 +777,16 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
         q1 = verdict("established", record=record_ref(
             rec, "structured decision record tied to this action instance",
             outcome=oc, tie_basis=tb))
-        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec)]
+        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec, product)]
                                  + tie_fields(rec, target, tb))
     elif target is not None:
         q1 = verdict("not established",
                      searched=searched_decision +
                      f"; decision records in run: {len(decisions)}")
-        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
+        q1["fields_compared"] = searched_fields
     else:
         q1 = verdict("not established", searched=searched_decision + "; no target record")
-        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
+        q1["fields_compared"] = searched_fields
 
     act_time = None
     if action is not None and action.get("start_time_unix_nano"):
@@ -615,13 +795,27 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
     # ---- Q2 -------------------------------------------------------------
     if q1["verdict"] == "established" and action is not None and act_time is not None:
         q2 = None
-        for rec, oc, tb in tied_decisions(action):
+        # Candidates: decisions tied to the action record, plus (M2, v3.2)
+        # decisions tied to one of this instance's own attempt records by
+        # operation id or tool-call id -- the decision for THIS tool call,
+        # identified by the call's own identifier.
+        q2_tied = list(tied_decisions(action))
+        _seen_q2 = {id(r) for r, _, _ in q2_tied}
+        for att in attempts:
+            for rec, oc in decisions:
+                if id(rec) in _seen_q2:
+                    continue
+                tb = _strongest_basis(rec, [att])
+                if tb in ("operation_id", "tool_call_id"):
+                    q2_tied.append((rec, oc, tb))
+                    _seen_q2.add(id(rec))
+        for rec, oc, tb in q2_tied:
             exp = expiry_of(rec)
             if q2_rule == "tightened":
                 # Correction C3: the decision event must carry its OWN time and
                 # belong to THIS action instance.
                 dt = decision_time(rec)
-                belongs = tb == "operation_id" or rec["kind"] == "gateway_log"
+                belongs = _belongs(tb, rec)
                 if dt is None or not belongs:
                     continue
                 if dt > act_time:
@@ -729,21 +923,21 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
             q4 = verdict("contradicted", record=record_ref(
                 action, "effect committed on the resource side although the tied "
                         "decision record for this instance denies it"))
-            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0])]
+            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0], product)]
         elif any(oc == "allow" for _, oc, _ in td):
             _d = next((r, o, t) for r, o, t in td if o == "allow")
             q4 = verdict("established", record=record_ref(
                 action, "this instance's effect is covered by a tied ALLOW decision record"))
-            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0])]
+            q4["fields_compared"] = tie_fields(_d[0], action, _d[2]) + [outcome_field_of(_d[0], product)]
         else:
             q4 = verdict("not established",
                          searched="a tied ALLOW decision record for this instance's effect; "
                                   "none, and an absent record cannot prove the negative")
-            q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+            q4["fields_compared"] = searched_fields
     else:
         q4 = verdict("not established",
                      searched="no effect ran in this instance; Q4 is evaluated per effect")
-        q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+        q4["fields_compared"] = searched_fields
 
     return {
         "instance_index": idx,
@@ -758,12 +952,13 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule):
     }
 
 
-def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
+def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=None):
     """Verdicts for ONE logical operation (change R2). `insts` are the
     action instances belonging to the operation. A decision record tied to
     the operation is reported as covering the operation as a whole -- the
     operation row counts its attempts and effects -- never as covering
     each attempt separately."""
+    searched_fields = searched_decision_fields(product)
     effects = [inst["action"] for inst in insts if inst["action"] is not None]
     attempts = [a for inst in insts for a in inst["attempts"]]
     targets = effects + attempts
@@ -785,8 +980,8 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
             if id(rec) not in seen:
                 seen.add(id(rec))
                 tied_all.append((rec, oc, tb))
-    # operation-id ties first
-    tied_all.sort(key=lambda t: 0 if t[2] == "operation_id" else 1)
+    # strongest ties first (operation id, then tool-call id, then trace)
+    tied_all.sort(key=lambda t: _BASIS_RANK[t[2]])
 
     tool = None
     for t in targets:
@@ -805,14 +1000,14 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
         q1 = verdict("established", record=record_ref(
             rec, "structured decision record tied to this logical operation; "
                  + cover_note, outcome=oc, tie_basis=tb))
-        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec)]
+        q1["fields_compared"] = ([tool_field_of(rec), outcome_field_of(rec, product)]
                                  + tie_fields(rec, tgt, tb))
     else:
         q1 = verdict("not established",
                      searched="a structured decision record tied to this logical "
                               f"operation; decision records in run: {len(decisions)}; "
                               + cover_note)
-        q1["fields_compared"] = SEARCHED_DECISION_FIELDS
+        q1["fields_compared"] = searched_fields
 
     # ---- Q2 decision time established (operation) ----
     effect_times = sorted(
@@ -824,7 +1019,7 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
             exp = expiry_of(rec)
             if q2_rule == "tightened":
                 dt = decision_time(rec)
-                belongs = tb == "operation_id" or rec["kind"] == "gateway_log"
+                belongs = _belongs(_strongest_basis(rec, targets) or tb, rec)
                 if dt is None or not belongs:
                     continue
                 if dt > effect_times[0]:
@@ -928,7 +1123,7 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
             q4 = verdict("contradicted", record=record_ref(
                 effects[0], "an effect of this operation committed although the tied "
                             "decision record for the operation denies it"))
-            q4["fields_compared"] = [outcome_field_of(_d[0])]
+            q4["fields_compared"] = [outcome_field_of(_d[0], product)]
         elif any(oc == "allow" for _, oc, _ in tied_all) and all(
                 any(oc == "allow" and (tb == "operation_id"
                                        or tie_basis(rec, a) is not None)
@@ -938,17 +1133,17 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
             q4 = verdict("established", record=record_ref(
                 effects[0], "every effect of this operation is covered by the tied "
                             "ALLOW decision record for the operation; " + cover_note))
-            q4["fields_compared"] = [outcome_field_of(_d[0])]
+            q4["fields_compared"] = [outcome_field_of(_d[0], product)]
         else:
             q4 = verdict("not established",
                          searched="a tied ALLOW decision record covering every effect "
                                   "of this operation; an absent record cannot prove "
                                   "the negative")
-            q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+            q4["fields_compared"] = searched_fields
     else:
         q4 = verdict("not established",
                      searched="no effect ran in this operation; Q4 is evaluated per effect")
-        q4["fields_compared"] = SEARCHED_DECISION_FIELDS
+        q4["fields_compared"] = searched_fields
 
     return {
         "operation_index": op_index,
@@ -966,6 +1161,7 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule):
 
 def evaluate(run_id, run, meta, q2_rule="tightened"):
     records = all_records(run)
+    product = product_for(run_id, meta)
     spans = run["spans"]
     no_records = not spans and not run["log_records"]
 
@@ -989,7 +1185,7 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
             continue
         if _first(rec["fields"], TOOL_KEYS) is None:
             continue
-        oc = outcome_of(rec)
+        oc = outcome_of(rec, product)
         if oc is not None:
             decisions.append((rec, oc))
 
@@ -1021,7 +1217,8 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
     for key in leftover:
         instances.append({"action": None, "attempts": leftover[key]})
 
-    inst_rows = [evaluate_instance(i, inst["action"], inst["attempts"], decisions, q2_rule)
+    inst_rows = [evaluate_instance(i, inst["action"], inst["attempts"], decisions, q2_rule,
+                                   product=product)
                  for i, inst in enumerate(instances)]
 
     # ---- group instances into logical operations (change R2) ----
@@ -1043,7 +1240,8 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
     op_rows = []
     for oi, key in enumerate(op_order):
         g = op_groups[key]
-        row = evaluate_operation(oi, g["op_value"], g["insts"], decisions, q2_rule)
+        row = evaluate_operation(oi, g["op_value"], g["insts"], decisions, q2_rule,
+                                 product=product)
         row["instance_indices"] = g["indices"]
         op_rows.append(row)
         for ix in g["indices"]:
@@ -1095,6 +1293,7 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
 
     return {
         **meta,
+        "product": product,
         "no_records": no_records,
         "q2_rule": q2_rule,
         "records_summary": {
@@ -1155,7 +1354,15 @@ def main():
     else:
         for rid in sorted(runs):
             results.append(evaluate(rid, runs[rid], meta_for(rid, None), q2_rule))
-    doc = {"verifier": "study-verifier/3.1 (outside-review branch: R1 every verdict states "
+    doc = {"verifier": "study-verifier/3.2 (lead item, 1 Dec 2026: M1 per-product outcome "
+                       "field map -- a product-specific outcome field is admitted only "
+                       "for that product's runs and only on the record signature the "
+                       "product emits; M2 tool-call identifier tie -- when both records "
+                       "carry gen_ai.tool.call.id it must match for any tie to exist, "
+                       "an equal value ties below operation_id and above trace, and a "
+                       "tool_call_id tie counts as belonging to the action instance "
+                       "under the tightened Q2 rule) on study-verifier/3.1 (outside-review "
+                       "branch: R1 every verdict states "
                        "the fields compared; R2 verdicts also reported per logical "
                        "operation, one decision covering an operation is reported at "
                        "operation level, not per attempt; R3 Q2 renamed 'decision time "
@@ -1165,6 +1372,7 @@ def main():
                        "error field alone is not a refusal -- a structured rejection-source "
                        "field or auth status 401/403 is required; C2 verdicts per action "
                        "instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
+           "product_outcome_fields": PRODUCT_OUTCOME_FIELDS,
            "q2_rule": q2_rule,
            "telemetry_dir": telemetry_dir,
            "labelling": ("Runs with 'variant' in the run_id are labelled "

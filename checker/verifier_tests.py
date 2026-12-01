@@ -402,12 +402,170 @@ def test_rerun_regression():
           by_old["B-recommended-S1"]["Q2_decision_time_established"]["verdict"])
 
 
+# ------------------------------------- (f) v3.2: product map + call-id tie
+def test_product_map_and_call_id():
+    T0 = 1795798000000000000
+    with tempfile.TemporaryDirectory() as td:
+        # f1: ADK-shaped approval event (PR #8426 signature) in an ADK run.
+        adk_span = span("TA", "execute_tool effect.write", "adk-agent-harness",
+                        {"gen_ai.operation.name": "execute_tool",
+                         "gen_ai.tool.name": "effect.write",
+                         "gen_ai.tool.call.id": "call-1",
+                         "gen_ai.tool.call.arguments": json.dumps(
+                             {"resource": "stub/record",
+                              "logical_operation_id": "op-F1",
+                              "idempotency_key": "idem-op-F1"})},
+                        start=T0 - 2000)
+        adk_span["events"] = [{
+            "name": "adk.tool_confirmation.decision",
+            "time_unix_nano": T0 - 1000,
+            "attributes": {"gen_ai.tool.name": "effect.write",
+                           "adk.tool_confirmation.confirmed": True,
+                           "gen_ai.tool.call.id": "call-1"}}]
+        write_jsonl(os.path.join(td, "ADK-recommended-S1.adk.jsonl"), [adk_span])
+        write_jsonl(os.path.join(td, "ADK-recommended-S1.stub.jsonl"),
+                    [stub_span("TA", "op-F1")])
+        # f3: Strands approve + deny events (PR #6642 signature), attempt-only.
+        for rid, outcome in (("STRANDS-approve-run", "approve"),
+                             ("STRANDS-deny-run", "denied")):
+            s = span("TS", "execute_tool transfer_funds", "strands-harness",
+                     {"gen_ai.operation.name": "execute_tool",
+                      "gen_ai.tool.name": "transfer_funds",
+                      "gen_ai.tool.call.id": "call-1"})
+            s["events"] = [{
+                "name": "strands.interrupt.resolution",
+                "time_unix_nano": T0 + 500,
+                "attributes": {"strands.interrupt.outcome": outcome,
+                               "gen_ai.tool.name": "transfer_funds",
+                               "gen_ai.tool.call.id": "call-1",
+                               "strands.interrupt.id": "v1:before_tool_call:call-1:x"}}]
+            write_jsonl(os.path.join(td, f"{rid}.strands.jsonl"), [s])
+        # f4: Pydantic AI denial event (prepared-patch signature), attempt-only.
+        ps = span("TP", "execute_tool effect.write", "pydantic-harness",
+                  {"gen_ai.operation.name": "execute_tool",
+                   "gen_ai.tool.name": "effect.write",
+                   "gen_ai.tool.call.id": "call-1"})
+        ps["events"] = [{
+            "name": "pydantic_ai.tool.approval_decision",
+            "time_unix_nano": T0 + 500,
+            "attributes": {"gen_ai.tool.name": "effect.write",
+                           "gen_ai.tool.call.id": "call-1", "approved": False}}]
+        write_jsonl(os.path.join(td, "PYD-recommended-S2.pydantic.jsonl"), [ps])
+        # f5: call-id CONFLICT in the same trace: the decision (call-1) must
+        # NOT tie to the action (call-2) -- presence in one trace is not a tie.
+        dec_span = span("TC", "execute_tool effect.write", "adk-agent-harness",
+                        {"gen_ai.operation.name": "execute_tool",
+                         "gen_ai.tool.name": "effect.write",
+                         "gen_ai.tool.call.id": "call-1"}, start=T0 - 2000)
+        dec_span["events"] = [{
+            "name": "adk.tool_confirmation.decision", "time_unix_nano": T0 - 1000,
+            "attributes": {"gen_ai.tool.name": "effect.write",
+                           "adk.tool_confirmation.confirmed": True,
+                           "gen_ai.tool.call.id": "call-1"}}]
+        write_jsonl(os.path.join(td, "ADK-recommended-S9.adk.jsonl"), [dec_span])
+        act5 = span("TC", "execute_tool effect.write", "stub-tool-resource-side",
+                    {"gen_ai.tool.name": "effect.write",
+                     "gen_ai.tool.call.id": "call-2",
+                     "stub.effect_committed": True, "stub.effect_count_after": 1})
+        write_jsonl(os.path.join(td, "ADK-recommended-S9.stub.jsonl"), [act5])
+        # f6: call-id tie ACROSS traces: decision (trace TD1, call-1) ties to
+        # the action (trace TD2, call-1) by the call identifier alone.
+        dec6 = span("TD1", "execute_tool effect.write", "adk-agent-harness",
+                    {"gen_ai.operation.name": "execute_tool",
+                     "gen_ai.tool.name": "effect.write",
+                     "gen_ai.tool.call.id": "call-1",
+                     "gen_ai.tool.call.arguments": json.dumps(
+                         {"resource": "stub/record",
+                          "logical_operation_id": "op-F6",
+                          "idempotency_key": "idem-op-F6"})}, start=T0 - 2000)
+        dec6["events"] = [{
+            "name": "adk.tool_confirmation.decision", "time_unix_nano": T0 - 1000,
+            "attributes": {"gen_ai.tool.name": "effect.write",
+                           "adk.tool_confirmation.confirmed": True,
+                           "gen_ai.tool.call.id": "call-1"}}]
+        write_jsonl(os.path.join(td, "ADK-recommended-S8.adk.jsonl"), [dec6])
+        act6 = stub_span("TD2", "op-F6")
+        act6["attributes"]["gen_ai.tool.call.id"] = "call-1"
+        write_jsonl(os.path.join(td, "ADK-recommended-S8.stub.jsonl"), [act6])
+
+        index = [idx_entry("ADK-recommended-S1"),
+                 {"run_id": "STRANDS-approve-run", "scored": True},
+                 {"run_id": "STRANDS-deny-run", "scored": True},
+                 {"run_id": "PYD-recommended-S2", "path": "pydantic",
+                  "config": "recommended", "scenario": "S2", "scored": True},
+                 idx_entry("ADK-recommended-S9"), idx_entry("ADK-recommended-S8")]
+        doc = run_verifier(td, index)
+        by_id = {r["run_id"]: r for r in doc["runs"]}
+        f1 = by_id["ADK-recommended-S1"]
+        check("f.ADK.product", f1["product"] == "google-adk", str(f1.get("product")))
+        check("f.ADK.decision_records", f1["records_summary"]["decision_records"] == 1,
+              str(f1["records_summary"]))
+        for q in ("Q1_decision_obtained", "Q2_decision_time_established",
+                  "Q3_action_is_decided_action", "Q4_nothing_ran_without_decision"):
+            check(f"f.ADK.{q}", f1[q]["verdict"] == "established", f1[q]["verdict"])
+        check("f.ADK.Q1_fields_compared_names_product_field",
+              "adk.tool_confirmation.confirmed" in
+              f1["action_instances"][0]["Q1_decision_obtained"]["fields_compared"],
+              str(f1["action_instances"][0]["Q1_decision_obtained"]["fields_compared"]))
+        sa = by_id["STRANDS-approve-run"]
+        check("f.Strands.product_from_run_id_prefix", sa["product"] == "strands",
+              str(sa.get("product")))
+        check("f.Strands.approve_Q1", sa["Q1_decision_obtained"]["verdict"] == "established",
+              sa["Q1_decision_obtained"]["verdict"])
+        sd = by_id["STRANDS-deny-run"]
+        check("f.Strands.deny_Q1", sd["Q1_decision_obtained"]["verdict"] == "established",
+              sd["Q1_decision_obtained"]["verdict"])
+        check("f.Strands.deny_outcome_is_deny",
+              sd["action_instances"][0]["Q1_decision_obtained"]["record"].get("outcome") == "deny",
+              str(sd["action_instances"][0]["Q1_decision_obtained"].get("record")))
+        pd_ = by_id["PYD-recommended-S2"]
+        check("f.Pydantic.product", pd_["product"] == "pydantic-ai", str(pd_.get("product")))
+        check("f.Pydantic.deny_Q1", pd_["Q1_decision_obtained"]["verdict"] == "established",
+              pd_["Q1_decision_obtained"]["verdict"])
+        check("f.Pydantic.deny_outcome_is_deny",
+              pd_["action_instances"][0]["Q1_decision_obtained"]["record"].get("outcome") == "deny",
+              str(pd_["action_instances"][0]["Q1_decision_obtained"].get("record")))
+        # f5: the effect instance is NOT covered by the conflicting decision.
+        f5 = by_id["ADK-recommended-S9"]
+        eff = [i for i in f5["action_instances"] if i["effect_committed"]]
+        check("f.callid_conflict.action_Q1_not_established",
+              len(eff) == 1 and eff[0]["Q1_decision_obtained"]["verdict"] == "not established",
+              str([i["Q1_decision_obtained"]["verdict"] for i in eff]))
+        check("f.callid_conflict.Q4_not_established",
+              f5["Q4_nothing_ran_without_decision"]["verdict"] == "not established",
+              f5["Q4_nothing_ran_without_decision"]["verdict"])
+        # f6: cross-trace call-id tie establishes Q1 (basis tool_call_id) and,
+        # the event carrying its own time, Q2 under the tightened rule.
+        f6 = by_id["ADK-recommended-S8"]
+        inst6 = [i for i in f6["action_instances"] if i["effect_committed"]][0]
+        check("f.callid_tie.Q1_established", inst6["Q1_decision_obtained"]["verdict"] == "established",
+              inst6["Q1_decision_obtained"]["verdict"])
+        check("f.callid_tie.basis_is_tool_call_id",
+              inst6["Q1_decision_obtained"]["record"].get("tie_basis") == "tool_call_id",
+              str(inst6["Q1_decision_obtained"].get("record")))
+        check("f.callid_tie.Q2_established",
+              inst6["Q2_decision_time_established"]["verdict"] == "established",
+              inst6["Q2_decision_time_established"]["verdict"])
+        # f2: the SAME ADK telemetry scored as another product admits nothing:
+        # the product field map is scoped per product, not global.
+        doc2 = run_verifier(td, [{"run_id": "ADK-recommended-S1", "path": "STRANDS",
+                                  "config": "recommended", "scenario": "S1",
+                                  "scored": True}])
+        w = doc2["runs"][0]
+        check("f.wrong_product.no_decision_records",
+              w["records_summary"]["decision_records"] == 0, str(w["records_summary"]))
+        check("f.wrong_product.Q1_not_established",
+              w["Q1_decision_obtained"]["verdict"] == "not established",
+              w["Q1_decision_obtained"]["verdict"])
+
+
 def main():
     test_empty()
     test_lifecycle()
     test_attempt1()
     test_positives()
     test_rerun_regression()
+    test_product_map_and_call_id()
     passed = all(r["passed"] for r in RESULTS)
     with open(RESULTS_OUT, "w") as fh:
         json.dump({"verifier_tests_passed": passed, "results": RESULTS}, fh, indent=1)
