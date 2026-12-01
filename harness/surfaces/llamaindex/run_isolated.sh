@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run the LlamaIndex main-study surface inside a network-less namespace.
 set -u
-BASE=~/workspace/trace-not-permit
+BASE="${TRACE_NOT_PERMIT_ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}"
 export G3_ISOLATION_METHOD="unshare -rn; loopback up inside namespace"
 EVID=$(unshare -rn bash -c '
 ip link set lo up 2>/dev/null || ifconfig lo up 2>/dev/null
@@ -21,4 +21,4 @@ case "$EVID" in *"Network is unreachable"*) export G3_ISOLATION_VERIFIED=true;; 
 export G3_ISOLATION_EVIDENCE="$EVID"
 unshare -rn bash -c '
 ip link set lo up 2>/dev/null || ifconfig lo up 2>/dev/null
-exec "$@"' _ python3 "$BASE/gate3/src-llamaindex/run_all.py"
+exec "$@"' _ python3 "$BASE/harness/surfaces/llamaindex/run_all.py"

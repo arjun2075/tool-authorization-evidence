@@ -4,11 +4,11 @@
 set -u
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY all_proxy
 export NO_PROXY="127.0.0.1,localhost" no_proxy="127.0.0.1,localhost"
-ROOT="$HOME/workspace/trace-not-permit"
-BASE="$ROOT/gate3/results/layerC/$PAIR"
-SRC="$ROOT/gate2-ci-repo/src"
-PILOT_PY="$ROOT/gate2/venv/bin/python"
-AGW="$ROOT/gate2/agentgateway-linux-amd64"
+ROOT="${TRACE_NOT_PERMIT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
+BASE="$ROOT/captures/layerC/$PAIR"
+SRC="$ROOT/harness/pilot"
+PILOT_PY="$ROOT/work/venvs/pilot/bin/python"
+AGW="$ROOT/work/bin/agentgateway"
 mkdir -p "$BASE/telemetry" "$BASE/logs" "$BASE/work"
 ip link set lo up
 {
@@ -72,14 +72,14 @@ PDP_PID=""
 if [ "$PDP" = cerbos ]; then
   W="$BASE/work/policies"; mkdir -p "$W"; cp "$BASE/fixtures/"*.yaml "$W/"
   cd "$BASE/work"
-  "$ROOT/gate3/results/layerB/cerbos/bin/cerbos" server --set=server.grpcListenAddr=127.0.0.1:3593 \
+  "$ROOT/work/layerB/cerbos/bin/cerbos" server --set=server.grpcListenAddr=127.0.0.1:3593 \
     > "$BASE/logs/pdp_stdout.log" 2> "$BASE/logs/pdp_stderr.log" &
   PDP_PID=$!
   wait_http http://127.0.0.1:3592/.well-known/authzen-configuration 60
 else
   export XDG_CONFIG_HOME="$BASE/work/home/.config" XDG_DATA_HOME="$BASE/work/home/.local/share"
   mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
-  T="$ROOT/gate3/results/layerB/topaz/bin/topaz"
+  T="$ROOT/work/layerB/topaz/bin/topaz"
   "$T" config new --name layerc --resource ghcr.io/aserto-policies/policy-rebac:latest --policy rebac --force > "$BASE/logs/config_gen.log" 2>&1
   CFG="$XDG_CONFIG_HOME/topaz/cfg/layerc.yaml"
   cp "$CFG" "$BASE/logs/config_generated_default.yaml"
@@ -92,7 +92,7 @@ open(p, "w").write(s2.replace("0.0.0.0:", "127.0.0.1:"))
 print("run config patched: bundles {} + loopback listen addresses")
 EOF
   cp "$CFG" "$BASE/logs/config_run.yaml"
-  "$ROOT/gate3/results/layerB/topaz/bin/topazd" run --config-file "$CFG" \
+  "$ROOT/work/layerB/topaz/bin/topazd" run --config-file "$CFG" \
     > "$BASE/logs/pdp_stdout.log" 2> "$BASE/logs/pdp_stderr.log" &
   PDP_PID=$!
   wait_http https://127.0.0.1:9393/.well-known/authzen-configuration 90 -k
@@ -128,7 +128,7 @@ for PROBE in allow deny; do
   # adapter (fresh per probe; translation log is per-probe harness evidence)
   if [ "$PDP" = cerbos ]; then PDP_URL="http://127.0.0.1:3592/access/v1/evaluation"; else PDP_URL="https://127.0.0.1:9393/access/v1/evaluation"; fi
   ADAPTER_PDP_KIND="$PDP" ADAPTER_PDP_URL="$PDP_URL" ADAPTER_LOG="$BASE/adapter_translation-$RUN.jsonl" ADAPTER_PORT=9100 \
-    python3 "$ROOT/gate3/layerC_work/adapter.py" > "$BASE/logs/$RUN.adapter-process.log" 2>&1 &
+    python3 "$ROOT/harness/layerC/adapter.py" > "$BASE/logs/$RUN.adapter-process.log" 2>&1 &
   AD_PID=$!
   wait_port 9100
   # gateway config: documented extAuthz hook (HTTP protocol) on the route

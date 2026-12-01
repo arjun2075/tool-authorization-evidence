@@ -1,4 +1,4 @@
-"""Tests the hardened the pilot study verifier (v2) must pass BEFORE the pilot rerun
+"""Tests the hardened pilot verifier (v2) must pass BEFORE the pilot rerun
 (study decision, 27 Nov 2026 22:14 IST, item 3):
 
   (a) empty telemetry            -> every verdict "not established", every
@@ -7,7 +7,7 @@
                                     (corpus: gateway log lines from the failed
                                     first attempt, incl. the exact lines v1
                                     misread as decisions).
-  (c) the FAILED first attempt's full telemetry (gate2/results/telemetry)
+  (c) the FAILED first attempt's full telemetry (captures/pilot/attempt1/telemetry)
                                  -> every verdict "not established" for all
                                     29 runs (the five v1 false positives
                                     must be gone).
@@ -40,8 +40,19 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERIFIER = os.path.join(HERE, "verifier.py")
-ATTEMPT1 = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
-    "~/workspace/trace-not-permit/gate2/results")
+def _repo_root():
+    d = HERE
+    while not os.path.isdir(os.path.join(d, "captures")):
+        parent = os.path.dirname(d)
+        if parent == d:
+            return HERE
+        d = parent
+    return d
+
+
+REPO_ROOT = _repo_root()
+ATTEMPT1 = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+    REPO_ROOT, "captures", "pilot", "attempt1")
 RESULTS_OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "verifier_test_results.json")
 
 RESULTS = []
@@ -338,7 +349,7 @@ def test_positives():
 
 
 # ------------------------------------- (e) pilot rerun telemetry regression
-RERUN = os.path.expanduser("~/workspace/trace-not-permit/gate2/results2")
+RERUN = os.path.join(REPO_ROOT, "captures", "pilot")
 
 
 def test_rerun_regression():

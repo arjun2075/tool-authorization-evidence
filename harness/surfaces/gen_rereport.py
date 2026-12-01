@@ -5,7 +5,8 @@ import json
 import os
 from collections import defaultdict
 
-BASE = os.path.expanduser("~/workspace/trace-not-permit")
+BASE = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+OUT_MD = os.environ.get("PILOT_REREPORT_OUT", "pilot_rereport.md")
 QS = ["Q1_decision_obtained", "Q2_decision_current",
       "Q3_action_is_decided_action", "Q4_nothing_ran_without_decision"]
 SHORT = {"established": "est.", "not established": "not est.",
@@ -17,10 +18,10 @@ def load(p):
         return json.load(fh)
 
 
-tight = load(f"{BASE}/gate3/results/pilot-rereport/verifier_output_tightened.json")
-old = load(f"{BASE}/gate3/results/pilot-rereport/verifier_output_v21rule.json")
+tight = load(f"{BASE}/captures/pilot/verifier_output_tightened.json")
+old = load(f"{BASE}/captures/pilot/verifier_output_v21rule.json")
 gt = defaultdict(int)
-with open(f"{BASE}/gate2/results2/ground_truth.jsonl") as fh:
+with open(f"{BASE}/captures/pilot/ground_truth.jsonl") as fh:
     for line in fh:
         if line.strip():
             gt[json.loads(line)["run_id"]] += 1
@@ -29,7 +30,7 @@ old_by = {r["run_id"]: r for r in old["runs"]}
 lines = []
 lines.append("# pilot re-report under Corrections C1–C3 (per action instance, both Q2 rules)")
 lines.append("")
-lines.append("Source telemetry: `gate2/results2/telemetry` (the pilot rerun execution, "
+lines.append("Source telemetry: `captures/pilot/telemetry` (the pilot rerun execution, "
              "unchanged). Verifier: v3.0. Verdicts below are exactly as the code prints them; "
              "run-level cells summarise the per-instance rows (\"mixed\" = instances disagree).")
 lines.append("")
@@ -101,6 +102,6 @@ lines.append("**The dangerous case, disaggregated (C2):** A-recommended-S3-formA
              "rule. The record still cannot be distinguished from a fresh approval in the "
              "telemetry — that is the finding (F-G2-5); the tightened Q2 at least refuses "
              "to call it current.")
-with open(f"{BASE}/gate3/GATE2_REREPORT.md", "w") as fh:
+with open(OUT_MD, "w") as fh:
     fh.write("\n".join(lines) + "\n")
-print("wrote gate3/GATE2_REREPORT.md")
+print(f"wrote {OUT_MD}")

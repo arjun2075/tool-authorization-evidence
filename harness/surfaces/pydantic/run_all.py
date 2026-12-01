@@ -2,10 +2,10 @@
 
 Executes every config x scenario run locally (127.0.0.1 only), then the
 verifier (tightened), then writes the run manifest. Mirrors
-gate2-ci-repo/src/run_all.py: fresh stub per run, per-run telemetry/logs,
+harness/pilot/run_all.py: fresh stub per run, per-run telemetry/logs,
 runs_index.json, run_manifest.json.
 
-Layout (out = gate3/results/pydantic/):
+Layout (out = captures/surfaces/pydantic/):
   telemetry/   <run_id>.pydantic.jsonl (sliced from the local OTLP
                receiver's file by the gate3.run_id resource attribute),
                <run_id>.stub.jsonl (resource side)
@@ -13,7 +13,7 @@ Layout (out = gate3/results/pydantic/):
   ground_truth.jsonl, verifier_output.json, run_manifest.json,
   runs_index.json, preflight_result.json, hash_audit.json (copied)
 
-Processes per run: fresh stub (pilot venv python, gate2-ci-repo stub) and
+Processes per run: fresh stub (pilot venv python, pilot stub) and
 the driver (surface venv). One local OTLP receiver process serves the
 whole execution (collection infrastructure). The network is blocked by
 the wrapper (unshare -rn) before this script runs; everything here talks
@@ -28,14 +28,13 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GATE3 = os.path.dirname(HERE)
-ROOT = os.path.dirname(GATE3)  # trace-not-permit/
-CI_SRC = os.path.join(ROOT, "gate2-ci-repo", "src")
-OUT = os.path.join(GATE3, "results", "pydantic")
+ROOT = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+CI_SRC = os.path.join(ROOT, "harness", "pilot")
+OUT = os.path.join(ROOT, "captures", "surfaces", "pydantic")
 TELEM = os.path.join(OUT, "telemetry")
 LOGS = os.path.join(OUT, "logs")
 GT_LOG = os.path.join(OUT, "ground_truth.jsonl")
-STUB_PY = os.path.join(ROOT, "gate2", "venv", "bin", "python")
+STUB_PY = os.path.join(ROOT, "work", "venvs", "pilot", "bin", "python")
 SURFACE_PY = sys.executable
 STUB_PORT = 8765
 OTLP_PORT = 4318
@@ -263,12 +262,12 @@ def main():
             "because of the replayed approval in A-recommended-S3-formA — NOT because of any "
             "prediction. Tightened Q2 requires a decision event carrying its own timestamp "
             "belonging to this action instance; message-content records carry no time of "
-            "their own. See gate3/PHASE1_CORRECTIONS.md (C3)."),
+            "their own. See the study's phase-1 corrections document (C3)."),
         "package_hashes_from_pypi_audit": wheel_hashes,
         "hash_audit_all_match": json.load(open(audit_path)).get("all_match") if os.path.exists(audit_path) else None,
         "adaptations": [
             "MCPServerStreamableHTTP was removed in pydantic-ai v2; per the package's own removal notice the driver uses MCPToolset(url) (streamable HTTP transport picked from the URL). MCPToolset is built on the FastMCP client; mcp SDK 2.3.0 is also in the closure and pydantic_ai._mcp imports mcp.types from it.",
-            "Telemetry export: Pydantic AI's native instrumentation is OTel designed for Logfire but OTLP-generic. No Logfire hosted account/token used. Spans go via the standard OTLP/HTTP exporter to a minimal LOCAL receiver on loopback (gate3/pydantic-src/otlp_receiver.py — collection infrastructure, the local equivalent of the pilot's file exporter), which writes the same JSONL span shape the verifier consumes; the runner slices the combined receiver file into per-run files by the gate3.run_id resource attribute.",
+            "Telemetry export: Pydantic AI's native instrumentation is OTel designed for Logfire but OTLP-generic. No Logfire hosted account/token used. Spans go via the standard OTLP/HTTP exporter to a minimal LOCAL receiver on loopback (harness/surfaces/pydantic/otlp_receiver.py — collection infrastructure, the local equivalent of the pilot's file exporter), which writes the same JSONL span shape the verifier consumes; the runner slices the combined receiver file into per-run files by the gate3.run_id resource attribute.",
             "S6 delegation: pydantic-ai 2.71.0 has no Agent.as_tool; the documented delegation pattern (a parent-agent tool that runs a child agent) is used.",
             "Instrumentation defaults: Pydantic AI's InstrumentationSettings defaults already include content (include_content=True), so default and recommended configurations differ only in the decision point (ApprovalRequiredToolset), not in an instrumentation setting — unlike the MAF pilot, where the decision records existed only because sensitive-data instrumentation was switched on.",
         ],

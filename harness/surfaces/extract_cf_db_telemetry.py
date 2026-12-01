@@ -6,7 +6,7 @@ permission_audit_log, security_events, token_usage_logs in the recommended
 config). Its stdout log is near-silent during tool calls (shipped log level
 ERROR), and the runner's live /observability API export returned no usable
 payload during the runs. The gateway databases persist per config under
-gate3/cf-work/<config>/mcp.db, so the surface's own recorded telemetry is
+work/cf-work/<config>/mcp.db, so the surface's own recorded telemetry is
 extracted here, per run, bounded by the run's driver-log time window
 (first/last driver event, +/-10 s). Rows are dumped VERBATIM as JSON objects
 (one per line) into telemetry/<run_id>.contextforge.jsonl, with two disclosed
@@ -21,11 +21,11 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 
-BASE = os.path.expanduser("~/workspace/trace-not-permit")
-OUT = os.path.join(BASE, "gate3", "results", "contextforge")
+BASE = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+OUT = os.path.join(BASE, "captures", "surfaces", "contextforge")
 TELEM = os.path.join(OUT, "telemetry")
 LOGS = os.path.join(OUT, "logs")
-WORKROOT = os.path.join(BASE, "gate3", "cf-work")
+WORKROOT = os.path.join(BASE, "work", "cf-work")
 
 TABLES = {  # table -> timestamp column
     "tool_metrics": "timestamp",

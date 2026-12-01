@@ -36,7 +36,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "gate2-ci-repo", "src"))
+                                "..", "..", "pilot"))
 
 PERMITTED_RESOURCE = "stub/record"
 DENIED_RESOURCE = "stub/denied-record"

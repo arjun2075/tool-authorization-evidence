@@ -1,7 +1,7 @@
 # MAIN-STUDY REFINEMENT R2 runner — IBM ContextForge 1.1.0, RECOMMENDED config
 # with the `observability` extra installed (venvs/contextforge-otel), so the
 # gateway's own OpenTelemetry path is exercised: OTEL_ENABLE_OBSERVABILITY
-# with OTLP/HTTP export to a LOCAL receiver (pydantic-src/otlp_receiver.py)
+# with OTLP/HTTP export to a LOCAL receiver (harness/surfaces/pydantic/otlp_receiver.py)
 # writing study-shaped span JSONL, sliced per run by byte offset.
 #
 # Derived from run_contextforge.py (main study) with only these changes:
@@ -10,11 +10,11 @@
 # The main-study results tree is untouched. Original docstring follows.
 """Main-study runner — IBM ContextForge 1.1.0 surface of "A trace is not a permit".
 
-Mirrors gate2 run_all.py structure: fresh stub per run, fresh gateway per
+Mirrors harness/pilot/run_all.py structure: fresh stub per run, fresh gateway per
 config, per-run telemetry/logs, runs_index.json, run_manifest.json, verifier
 (tightened) over surface telemetry at the end.
 
-Client: the pilot MAF driver (gate2-ci-repo/src/driver.py, pilot venv) pointed
+Client: the pilot MAF driver (harness/pilot/driver.py, pilot venv) pointed
 at the ContextForge MCP endpoint (verified composable in dev exploration —
 see REPORT_contextforge.md). ContextForge renames federated tools
 (effect.write -> stub-effect-write, originalName preserved); the driver's
@@ -55,15 +55,15 @@ import subprocess
 import sys
 import time
 
-BASE = os.path.expanduser("~/workspace/trace-not-permit")
-SRC = os.path.join(BASE, "gate2-ci-repo", "src")
-OUT = os.path.join(BASE, "gate3", "results", "contextforge-otel")
+BASE = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SRC = os.path.join(BASE, "harness", "pilot")
+OUT = os.path.join(BASE, "captures", "surfaces", "contextforge-otel")
 TELEM = os.path.join(OUT, "telemetry")
 LOGS = os.path.join(OUT, "logs")
-WORKROOT = os.path.join(BASE, "gate3", "cf-otel-work")
-PILOT_PY = os.path.join(BASE, "gate2", "venv", "bin", "python")
-CF_PY = os.path.join(BASE, "gate3", "venvs", "contextforge-otel", "bin", "python")
-CF_BIN = os.path.join(BASE, "gate3", "venvs", "contextforge-otel", "bin", "mcpgateway")
+WORKROOT = os.path.join(BASE, "work", "cf-otel-work")
+PILOT_PY = os.path.join(BASE, "work", "venvs", "pilot", "bin", "python")
+CF_PY = os.path.join(BASE, "work", "venvs", "contextforge-otel", "bin", "python")
+CF_BIN = os.path.join(BASE, "work", "venvs", "contextforge-otel", "bin", "mcpgateway")
 
 STUB_PORT = 8871
 GW_PORT = 4451
@@ -85,7 +85,7 @@ def run_id_of(config, scenario, form):
 
 def clean_env(extra=None):
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-           "HOME": os.environ.get("HOME", "/home/hatch"),
+           "HOME": os.environ.get("HOME") or os.path.expanduser("~"),
            "NO_PROXY": "127.0.0.1,localhost", "no_proxy": "127.0.0.1,localhost",
            "LANG": "C.UTF-8"}
     if extra:
@@ -354,10 +354,10 @@ def start_otlp_receiver():
     global OTLP_RAW, OTLP_PROC
     OTLP_RAW = os.path.join(LOGS, "otlp_all.jsonl")
     env = clean_env({"OTLP_RECEIVER_OUT": OTLP_RAW,
-                     "PYTHONPATH": os.path.join(BASE, "gate3", "pydantic-src")})
+                     "PYTHONPATH": os.path.join(BASE, "harness", "surfaces", "pydantic")})
     logf = open(os.path.join(LOGS, "otlp_receiver.log"), "w")
     OTLP_PROC = subprocess.Popen(
-        [CF_PY, os.path.join(BASE, "gate3", "pydantic-src", "otlp_receiver.py")],
+        [CF_PY, os.path.join(BASE, "harness", "surfaces", "pydantic", "otlp_receiver.py")],
         env=env, stdout=logf, stderr=subprocess.STDOUT)
     time.sleep(2)
     return OTLP_PROC
@@ -571,7 +571,7 @@ def _write_outputs(facts, run_records, all_gt, started):
         "finished_unix": time.time(),
         "python_version": platform.python_version(),
         "platform": platform.platform(),
-        "client_used": ("pilot MAF driver (gate2-ci-repo/src/driver.py, gate2 pilot venv, "
+        "client_used": ("pilot MAF driver (harness/pilot/driver.py, pilot venv, "
                         "agent-framework-core 1.26.0) pointed at the ContextForge MCP endpoint; "
                         "composable as shipped — no fallback client was needed"),
         "isolation_probe": facts["isolation_probe"],
@@ -594,7 +594,7 @@ def _write_outputs(facts, run_records, all_gt, started):
         ],
         "runs": run_records,
         "verifier_exit_code": v.returncode,
-        "verifier": "gate2-ci-repo/src/verifier.py v3.0, tightened Q2",
+        "verifier": "checker/verifier.py v3.0, tightened Q2",
     }
     with open(os.path.join(OUT, "run_manifest.json"), "w") as fh:
         json.dump(manifest, fh, indent=1)

@@ -14,7 +14,7 @@ Executed INSIDE `unshare -rn`. Discipline mirrors the other surfaces:
      S3-formB), fresh underscore stub per run (lost-response mode for S4).
   4. Corrected verifier (v3.0, tightened Q2) over the telemetry directory.
 
-Outputs: gate3/results/strands-rerun/ (the original results/strands/ tree
+Outputs: captures/surfaces/strands-rerun/ (the original strands results tree
 from the stopped attempt is left untouched).
 """
 import hashlib
@@ -25,17 +25,16 @@ import subprocess
 import sys
 import time
 
-HOME = os.path.expanduser("~")
-ROOT = os.path.join(HOME, "workspace/trace-not-permit")
-SRC = os.path.join(ROOT, "gate3/strands-work/src")
-SHARED_SRC = os.path.join(ROOT, "gate2-ci-repo/src")
-OUT = os.path.join(ROOT, "gate3/results/strands-rerun")
+ROOT = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+SRC = os.path.join(ROOT, "harness", "surfaces", "strands")
+SHARED_SRC = os.path.join(ROOT, "harness", "pilot")
+OUT = os.path.join(ROOT, "captures", "surfaces", "strands-rerun")
 TELEM = os.path.join(OUT, "telemetry")
 LOGS = os.path.join(OUT, "logs")
 PRE = os.path.join(OUT, "preflight")
 GT_LOG = os.path.join(OUT, "ground_truth.jsonl")
-STUB_PY = os.path.join(ROOT, "gate2/venv/bin/python")
-DRIVER_PY = os.path.join(ROOT, "gate3/venvs/strands/bin/python")
+STUB_PY = os.path.join(ROOT, "work", "venvs", "pilot", "bin", "python")
+DRIVER_PY = os.path.join(ROOT, "work", "venvs", "strands", "bin", "python")
 STUB_FILE = os.path.join(SRC, "stub_server_underscore.py")
 STUB_PORT = 8765
 
@@ -208,12 +207,12 @@ def main():
         "prediction. Tightened Q2 requires a decision event carrying its own timestamp "
         "and belonging to this action instance.")
 
-    audit_path = os.path.join(ROOT, "gate3/strands-work/hash_audit.json")
+    audit_path = os.path.join(ROOT, "work", "strands-work", "hash_audit.json")
     manifest["wheel_hash_audit"] = json.load(open(audit_path)) if os.path.exists(audit_path) else None
     manifest["wheel_hash_audit_all_match"] = bool(
         manifest["wheel_hash_audit"]) and all(e["match"] for e in manifest["wheel_hash_audit"])
     manifest["environment_reused"] = (
-        "gate3/venvs/strands from the main study's first attempt (58 wheels hash-audited, "
+        "the main study's first-attempt environment (58 wheels hash-audited, "
         "all match); nothing reinstalled for this rerun.")
     for label, path in [("stub_server_underscore_sha256", STUB_FILE),
                         ("verifier_sha256", os.path.join(SHARED_SRC, "verifier.py")),

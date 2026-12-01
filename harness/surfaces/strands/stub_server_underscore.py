@@ -1,5 +1,5 @@
 """UNDERSCORE VARIANT for the Main-study Strands rerun ONLY (study decision, the main study
-closing steps, 28 Nov 2026). Identical to gate2-ci-repo/src/stub_server.py
+closing steps, 28 Nov 2026). Identical to harness/pilot/stub_server.py
 except the two tool names use underscores (effect_write / effect_write_alt)
 instead of dots. The dotted-name behaviour on Strands (agent loop rejects
 dotted MCP tool names) is recorded as an OBSERVATION only, never as a

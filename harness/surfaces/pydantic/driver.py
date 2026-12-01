@@ -26,7 +26,7 @@ in the surface report):
     `Instrumentation` capability carrying `InstrumentationSettings`
     (2.71.0's Agent constructor has no instrument= kwarg); spans are exported
     with the standard OTLP/HTTP exporter to a LOCAL receiver on loopback
-    (collection infrastructure, gate3/pydantic-src/otlp_receiver.py). No
+    (collection infrastructure, harness/surfaces/pydantic/otlp_receiver.py). No
     Logfire hosted account or token is used anywhere.
 
 Configurations:

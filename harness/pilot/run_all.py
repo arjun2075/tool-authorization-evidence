@@ -315,15 +315,15 @@ def main():
                 wheels_hashes[parts[1].lstrip("*")] = parts[0]
     manifest = {
         "study": "A trace is not a permit — the pilot study (local run, audited environment)",
-        "execution_note": ("Executed LOCALLY in the audited environment (gate2/venv, "
-                           "hash-verified per gate2/INSTALL_AUDIT.md) under the study decision "
+        "execution_note": ("Executed LOCALLY in the audited environment (the pilot venv, "
+                           "hash-verified per the install audit) under the study decision "
                            "of 27 Nov 2026 19:40 IST, which superseded both the earlier "
                            "venv prohibition and the ephemeral-CI route. The S2/S5 overlap "
                            "was accepted by the author as it stands."),
         "local_adaptations": [
             "run_all.py manifest section parameterised via GATE2_* environment variables (isolation method/evidence, wheels.sha256 path) — no scenario, driver, stub or verifier logic changed.",
-            "AGW_BIN pointed at the audited binary gate2/agentgateway-linux-amd64 instead of the CI path agentgateway-bin/agentgateway.",
-            "driver.py: recommended-config instrumentation call corrected to the agent-framework-core 1.26.0 API (agent_framework.observability.enable_instrumentation(enable_sensitive_data=True)); the staged af.enable_instrumentation(enable_sensitive_data=True) raised AttributeError in all 14 recommended runs of the first local attempt (log preserved in gate2/results/logs-first-attempt/). No scenario logic changed.",
+            "AGW_BIN pointed at the audited agentgateway binary instead of the CI path agentgateway-bin/agentgateway.",
+            "driver.py: recommended-config instrumentation call corrected to the agent-framework-core 1.26.0 API (agent_framework.observability.enable_instrumentation(enable_sensitive_data=True)); the staged af.enable_instrumentation(enable_sensitive_data=True) raised AttributeError in all 14 recommended runs of the first local attempt (log preserved with the first attempt's records). No scenario logic changed.",
             "No GitHub runner env vars exist locally; runner_env records them as null.",
         ],
         "started_unix": started,

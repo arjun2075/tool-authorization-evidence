@@ -1,4 +1,4 @@
-"""Main-study runner — LangGraph surface. Mirrors gate2-ci-repo/src/run_all.py
+"""Main-study runner — LangGraph surface. Mirrors harness/pilot/run_all.py
 discipline: fresh stub process per run, per-run telemetry + logs, runs
 index, verifier (tightened) over the surface telemetry only, run manifest
 with hashes + isolation evidence + adaptations.
@@ -18,14 +18,13 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)                       # langgraph-work/
-TNP = os.path.dirname(os.path.dirname(ROOT))       # trace-not-permit/
-CI_SRC = os.path.join(TNP, "gate2-ci-repo", "src")
-OUT = os.path.join(TNP, "gate3", "results", "langgraph")
+ROOT = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+CI_SRC = os.path.join(ROOT, "harness", "pilot")
+OUT = os.path.join(ROOT, "captures", "surfaces", "langgraph")
 TELEM = os.path.join(OUT, "telemetry")
 LOGS = os.path.join(OUT, "logs")
 GT_LOG = os.path.join(OUT, "ground_truth.jsonl")
-STUB_PY = os.path.join(TNP, "gate2", "venv", "bin", "python")
+STUB_PY = os.path.join(ROOT, "work", "venvs", "pilot", "bin", "python")
 SURFACE_PY = sys.executable
 STUB_PORT = 8765
 

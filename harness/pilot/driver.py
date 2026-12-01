@@ -115,7 +115,7 @@ def build_scripted_client(tool_name, tool_args, delegate_tool_name=None):
     FunctionInvocationLayer, ChatMiddlewareLayer, ChatTelemetryLayer,
     BaseChatClient, i.e. FunctionInvocationLayer OUTERMOST, so it reads the
     session before ChatMiddlewareLayer pops it. A probe with exactly that
-    composition (gate3/c5/) ran S1+S2 recommended path A in the namespace:
+    composition (the main study's C5 composition) ran S1+S2 recommended path A in the namespace:
     approvals bound (S1 approve -> 1 effect; S2 deny -> 0 effects; no
     binding errors). CONCLUSION: the pilot's exclusion was HARNESS MISUSE
     (wrong layer order in the debug composition), NOT a framework defect.

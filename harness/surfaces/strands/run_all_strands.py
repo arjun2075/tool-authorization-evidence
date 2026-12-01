@@ -1,4 +1,4 @@
-"""the main study Strands runner. Mirrors gate2-ci-repo/src/run_all.py in structure:
+"""the main study Strands runner. Mirrors harness/pilot/run_all.py in structure:
 fresh stub per run, per-run telemetry/logs, runs_index.json, run_manifest.json.
 
 Executed INSIDE `unshare -rn` (see run_in_namespace.sh). Steps:
@@ -23,18 +23,17 @@ import subprocess
 import sys
 import time
 
-HOME = os.path.expanduser("~")
-ROOT = os.path.join(HOME, "workspace/trace-not-permit")
-SRC = os.path.join(ROOT, "gate3/strands-work/src")
-STUB_SRC = os.path.join(ROOT, "gate2-ci-repo/src")
-OUT = os.path.join(ROOT, "gate3/results/strands")
+ROOT = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+SRC = os.path.join(ROOT, "harness", "surfaces", "strands")
+STUB_SRC = os.path.join(ROOT, "harness", "pilot")
+OUT = os.path.join(ROOT, "captures", "surfaces", "strands")
 TELEM = os.path.join(OUT, "telemetry")
 LOGS = os.path.join(OUT, "logs")
 PRE = os.path.join(OUT, "preflight")
-DIAG = os.path.join(ROOT, "gate3/strands-work/diag")
+DIAG = os.path.join(ROOT, "work", "strands-work", "diag")
 GT_LOG = os.path.join(OUT, "ground_truth.jsonl")
-STUB_PY = os.path.join(ROOT, "gate2/venv/bin/python")
-DRIVER_PY = os.path.join(ROOT, "gate3/venvs/strands/bin/python")
+STUB_PY = os.path.join(ROOT, "work", "venvs", "pilot", "bin", "python")
+DRIVER_PY = os.path.join(ROOT, "work", "venvs", "strands", "bin", "python")
 STUB_PORT = 8765
 
 PLANNED = []
@@ -202,7 +201,7 @@ def main():
         "and belonging to this action instance.")
 
     # ---------------- hashes / dependency evidence --------------------------
-    audit_path = os.path.join(ROOT, "gate3/strands-work/hash_audit.json")
+    audit_path = os.path.join(ROOT, "work", "strands-work", "hash_audit.json")
     manifest["wheel_hash_audit"] = json.load(open(audit_path)) if os.path.exists(audit_path) else None
     manifest["wheel_hash_audit_all_match"] = bool(
         manifest["wheel_hash_audit"]) and all(e["match"] for e in manifest["wheel_hash_audit"])

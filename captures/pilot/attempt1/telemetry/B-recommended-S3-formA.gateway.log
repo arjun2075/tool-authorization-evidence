@@ -1,0 +1,24 @@
+2026-11-27T14:14:38.698684Z	info	agentgateway_app::commands::run	version: 1.7.0	
+2026-11-27T14:14:38.699536Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-11-27T14:14:38.700035Z	info	client::callout	callouts will use proxy Matcher { http: Intercept { uri: http://hatch-egress-proxy:3128/ }, https: Intercept { uri: http://hatch-egress-proxy:3128/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1), Address(198.19.0.1), Address(198.19.0.2), Address(fd8b:4f84:7d32:99::1), Address(fd8b:4f84:7d32:99::2)]), domains: DomainMatcher(["localhost", "[::1]", "[fd8b:4f84:7d32:99::1]", "[fd8b:4f84:7d32:99::2]"]) } }	
+2026-11-27T14:14:38.700237Z	info	client::callout	callouts will use proxy Matcher { http: Intercept { uri: http://hatch-egress-proxy:3128/ }, https: Intercept { uri: http://hatch-egress-proxy:3128/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1), Address(198.19.0.1), Address(198.19.0.2), Address(fd8b:4f84:7d32:99::1), Address(fd8b:4f84:7d32:99::2)]), domains: DomainMatcher(["localhost", "[::1]", "[fd8b:4f84:7d32:99::1]", "[fd8b:4f84:7d32:99::2]"]) } }	
+2026-11-27T14:14:38.709869Z	info	state_manager	loaded config from File("/home/hatch/workspace/trace-not-permit/gate2-ci-repo/work/gateway-recommended.yaml")	
+2026-11-27T14:14:38.710361Z	info	state_manager	Watching config file: /home/hatch/workspace/trace-not-permit/gate2-ci-repo/work/gateway-recommended.yaml	
+2026-11-27T14:14:38.711163Z	info	agent_core::readiness	Task 'state manager' complete (12.741057ms), still awaiting 1 tasks	
+2026-11-27T14:14:38.711380Z	info	app	serving UI at http://localhost:15000/ui	
+2026-11-27T14:14:38.711395Z	info	agent_core::readiness	Task 'agentgateway' complete (12.972483ms), marking server ready	
+2026-11-27T14:14:38.711404Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-11-27T14:14:38.711414Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-11-27T14:14:38.711491Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-11-27T14:14:38.711562Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-11-27T14:14:39.495938Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-11-27T14:14:39.496003Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-11-27T14:14:39.496083Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-11-27T14:14:39.496132Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-11-27T14:14:39.496163Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-11-27T14:14:39.496188Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-11-27T14:14:39.496236Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-11-27T14:14:39.497285Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.998916156s for any connections to complete	component="bind bind/3000"
+2026-11-27T14:14:39.497361Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-11-27T14:14:39.497387Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-11-27T14:14:39.497397Z	info	proxy::gateway	binds drained	

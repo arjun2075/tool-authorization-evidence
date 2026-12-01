@@ -1,6 +1,6 @@
 """Main-study runner for the Google ADK surface.
 
-Mirroring gate2-ci-repo/src/run_all.py's discipline: fresh stub process per
+Mirroring harness/pilot/run_all.py's discipline: fresh stub process per
 run (stub always via the pilot venv python, which has mcp 2.x +
 opentelemetry-sdk), per-run telemetry files, driver logs, runs_index.json,
 run_manifest.json. Executed INSIDE `unshare -rn` by the wrapper; this
@@ -20,14 +20,14 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.expanduser("~/workspace/trace-not-permit")
-SRC = os.path.join(ROOT, "gate2-ci-repo", "src")
-OUT = os.path.join(ROOT, "gate3", "results", "adk")
+ROOT = os.environ.get("TRACE_NOT_PERMIT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+SRC = os.path.join(ROOT, "harness", "pilot")
+OUT = os.path.join(ROOT, "captures", "surfaces", "adk")
 TELEM = os.path.join(OUT, "telemetry")
 LOGS = os.path.join(OUT, "logs")
 PRE = os.path.join(OUT, "preflight")
 GT_LOG = os.path.join(OUT, "ground_truth.jsonl")
-STUB_PYTHON = os.path.join(ROOT, "gate2", "venv", "bin", "python")
+STUB_PYTHON = os.path.join(ROOT, "work", "venvs", "pilot", "bin", "python")
 STUB_PORT = 8765
 
 RUNS = []
@@ -249,7 +249,7 @@ def main():
         "stub_python": STUB_PYTHON,
         "preflight": pre_rec,
         "package_hashes": wheel_hashes,
-        "hash_audit": "gate3/results/adk/logs/hash_audit.json -- every wheel's "
+        "hash_audit": "captures/surfaces/adk/hash_audit.json -- every wheel's "
                       "sha256 compared against the PyPI JSON API digest for the "
                       "exact filename BEFORE install; all matched",
         "q2_rule_change_note": (
@@ -270,7 +270,7 @@ def main():
         },
         "attempt1_note": (
             "Earlier executions of this surface are preserved in "
-            "gate3/results/adk-attempt1/ and gate3/results/adk-attempt2/. "
+            "earlier attempt directories (not retained). "
             "Attempt 1: two harness defects found on review of its own output "
             "-- (1) the fake LLM's failed-result detection looked only for an "
             "'error' key, but ADK delivers MCP tool results as {'content': "
@@ -287,7 +287,7 @@ def main():
             "for the port to be free, allows 60s, and retries the stub start "
             "once. No scenario logic changed in either fix."),
         "adaptations": [
-            "Stub run with the pilot venv python (gate2/venv) per the shared "
+            "Stub run with the pilot venv python per the shared "
             "harness note; driver run with the ADK surface venv python. The ADK "
             "venv also contains mcp 2.3.0 + opentelemetry-sdk 1.45.2, hash-audited "
             "in the same wheel set.",
@@ -307,7 +307,7 @@ def main():
         ],
         "runs": run_records,
         "verifier_exit_code": v.returncode,
-        "verifier": "gate2-ci-repo/src/verifier.py v3.0, tightened rule",
+        "verifier": "checker/verifier.py v3.0, tightened rule",
     }
     with open(os.path.join(OUT, "run_manifest.json"), "w") as fh:
         json.dump(manifest, fh, indent=1)

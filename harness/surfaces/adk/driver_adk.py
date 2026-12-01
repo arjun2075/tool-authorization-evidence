@@ -52,7 +52,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # file_exporter lives in the shared harness repo
-sys.path.insert(0, os.path.expanduser("~/workspace/trace-not-permit/gate2-ci-repo/src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pilot"))
 
 PERMITTED_RESOURCE = "stub/record"
 CONFIRM_NAME = "adk_request_confirmation"

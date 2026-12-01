@@ -16,7 +16,11 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
 
 - `checker/` — the checker (`verifier.py`, v3.0), its test suite
   (`verifier_tests.py`) and the recorded test results
-  (`verifier_test_results.json`, 43/43 pass). The checker reads only a
+  (`verifier_test_results.json`, 43/43 pass). The suite runs from a
+  fresh clone with no setup: `python3 checker/verifier_tests.py` runs
+  all 43 checks against data included in this repository (synthetic
+  cases, the first attempt's telemetry, and the pilot rerun corpus)
+  and exits non-zero if any check fails. The checker reads only a
   telemetry directory and returns per-action-instance verdicts on four
   questions: Q1 a decision was obtained for this action; Q2 the decision
   was current when the action ran; Q3 the action that ran is the one
@@ -37,10 +41,14 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
   the telemetry, and never read by the checker), the run manifest and
   runs index, any hash audit, and the checker's stored output. `pilot/`
   holds the pilot rerun corpus (both framework paths) with the checker's
-  outputs under both Q2 rules; `surfaces/` the seven main-study surfaces
+  outputs under both Q2 rules, plus the failed first attempt's telemetry
+  and manifest (`pilot/attempt1/`), retained as checker test data;
+  `surfaces/` the seven main-study surfaces
   plus the persisted-state probes; `layerB/` the two policy-engine
   inventories (transcripts and run artifacts); `layerC/` the four
   gateway×engine compositions (two scored sets, two evidence notes).
+  The captured logs and telemetry contain the paths of the machine they
+  were recorded on.
 
 ## Release editing
 

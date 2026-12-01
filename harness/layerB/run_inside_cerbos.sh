@@ -6,7 +6,8 @@ set -u
 # gateway->gRPC dial attempt a proxy connection. Clear them: loopback only.
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY all_proxy
 export NO_PROXY="127.0.0.1,localhost" no_proxy="127.0.0.1,localhost"
-BASE="$HOME/workspace/trace-not-permit/gate3/results/layerB/cerbos"
+ROOT="${TRACE_NOT_PERMIT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
+BASE="$ROOT/captures/layerB/cerbos"
 ip link set lo up
 {
   echo "== isolation checks (must FAIL to connect) =="
@@ -39,7 +40,7 @@ for i in $(seq 1 60); do
 done
 echo "readiness: metadata endpoint HTTP $code after ${i} tries"
 "$BASE/bin/cerbos" --version > "$BASE/version.txt" 2>&1 || true
-python3 "$HOME/workspace/trace-not-permit/gate3/results/layerB/shared/pep_harness.py" \
+python3 "$ROOT/harness/layerB/pep_harness.py" \
   "$BASE/job.json" "$BASE/transcript.jsonl"
 sleep 1
 kill $PDP 2>/dev/null; wait $PDP 2>/dev/null

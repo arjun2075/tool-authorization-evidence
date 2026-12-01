@@ -3,7 +3,7 @@
 SCRIPTED model only: a MockLLM subclass returning predetermined tool calls.
 No real provider, no model calls.
 
-Surface stack (hash-audited, gate3/wheels-llamaindex/hash_audit.json):
+Surface stack (hash-audited, captures/surfaces/llamaindex/hash_audit.json):
   llama-index-core==0.14.26, openinference-instrumentation-llama-index==4.7.11
   (the documented OpenInference integration -- there is NO official LlamaIndex
   OTel instrumentation), llama-index-tools-mcp==0.7.0 (documented MCP tooling,
@@ -35,7 +35,7 @@ Scenario 6: framework-native delegation via AgentWorkflow handoff
 """
 import argparse, asyncio, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.expanduser("~/workspace/trace-not-permit/gate2-ci-repo/src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pilot"))
 from file_exporter import JsonFileSpanExporter  # noqa: E402
 
 PERMITTED = "stub/record"
