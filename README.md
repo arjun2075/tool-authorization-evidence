@@ -5,7 +5,7 @@ Telemetry* (Arjun Garg): whether the telemetry shipped by agent frameworks
 and authorization products lets a reader reconstruct, afterwards, what was
 decided about a tool call — not merely what ran.
 
-Paper: *Auditing Tool Authorization in Agent Telemetry* — https://doi.org/10.5281/zenodo.24705734
+Paper: *Auditing Tool Authorization in Agent Telemetry* — https://doi.org/10.5281/zenodo.24705733
 
 The study ran scripted scenarios (no model was ever called) against one
 version of each product, in a default and a recommended configuration, and
