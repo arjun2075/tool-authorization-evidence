@@ -1,0 +1,1 @@
+{"run_id": "STRANDS-PREFLIGHT", "timestamp_unix": 1796210940.5567305, "tool_name": "effect_write", "resource": "stub/record", "logical_operation_id": "op-STRANDS-PREFLIGHT", "idempotency_key": "idem-STRANDS-PREFLIGHT", "attempt_for_key": 1, "effect_committed": true, "effect_count_after": 1, "credential_presented": "none presented", "credential_sha256": null}

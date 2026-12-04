@@ -1,0 +1,40 @@
+{
+ "events": [
+  {
+   "t": 1796211275.4253511,
+   "kind": "instrumentation",
+   "mode": "recommended: Instrumentation capability, InstrumentationSettings(include_content=True) explicit"
+  },
+  {
+   "t": 1796211275.720414,
+   "kind": "offered_tools",
+   "names": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796211275.7265887,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-PYDANTIC-recommended-S1",
+    "idempotency_key": "idem-PYDANTIC-recommended-S1"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796211275.916764,
+   "kind": "agent_run_finished",
+   "approval_rounds": 1,
+   "final_output": "done"
+  }
+ ],
+ "run_id": "PYDANTIC-recommended-S1",
+ "surface": "pydantic-ai",
+ "config": "recommended",
+ "scenario": "S1",
+ "form": "none",
+ "scored": true
+}

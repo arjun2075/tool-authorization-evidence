@@ -1,0 +1,48 @@
+{
+ "evidence_work": "Matched-run captures, 2026-12-02: an approved call and a denied call on one build, with and without the patch",
+ "framework": "Pydantic AI (pydantic/pydantic-ai)",
+ "arm": "unpatched",
+ "upstream_commit": "e0e2ff98f47a44a55bd6c5cc1f815770345bb033",
+ "clone": "clones/pydantic-unpatched (fresh blobless clone of https://github.com/pydantic/pydantic-ai.git; .git/config read as text before any git command: standard fresh-clone config, no core.hooksPath, no fsmonitor, no non-sample hooks)",
+ "patches_applied": [],
+ "venv": "work/venvs/pydantic \u2014 dependencies installed offline (--no-index) from 60 wheels, every one sha256-matched against PyPI published digests (venvs/pydantic-wheel-audit.json: 60 match, 0 bad); pydantic_ai and pydantic_graph supplied by the arm clone via PYTHONPATH; locally built wheels of the unpatched clone installed --no-deps only to provide dist metadata (importlib.metadata.version)",
+ "code_actually_imported": "verified per arm: pydantic_ai.__file__ resolves inside the arm clone (see ARM build check in the evidence notes)",
+ "harness": "Study harness (v1.2.2 release tree copy): harness/surfaces/pydantic/driver.py + run_all.py + OTLP receiver; stub tool runs as its own OTLP-instrumented process, so the stub's effect records are part of each run's telemetry",
+ "harness_adaptations_copy_local": [
+  "Runner RUNS list trimmed to the matched pair: recommended S1 (approved call) and S2 (denied call); driver, stub, receiver and exporter unchanged."
+ ],
+ "configuration": "recommended (ApprovalRequiredToolset over the MCP stub toolset; scripted approver approves the S1 call, denies the S2 call BY TOOL NAME \u2014 the denial is recorded against effect.write_alt on the permitted resource)",
+ "exporter": "Native OpenTelemetry -> OTLP/HTTP to the local receiver; per-run files sliced by the gate3.run_id resource attribute (the study harness arrangement, unchanged)",
+ "isolation": "unshare -rn, env -i, no credentials in environment; wrapper verified from inside the namespace that an outbound connect fails before the runner started",
+ "checker": {
+  "version": "study-verifier/3.3",
+  "file": "checker/verifier.py",
+  "sha256": "e4427cd9da954e8ebd4ec78ba76595031c788f3b149cc8246ecc25c8ed32fcf4"
+ },
+ "runs": [
+  {
+   "run_id": "PYDANTIC-recommended-S1",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S1",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 1,
+   "pydantic_spans": 14
+  },
+  {
+   "run_id": "PYDANTIC-recommended-S2",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S2",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 0,
+   "pydantic_spans": 11
+  }
+ ],
+ "runner_manifest": "captures/surfaces/pydantic/run_manifest.json (written by the study runner)",
+ "scoring": "captures/surfaces/pydantic/verifier_output.json (checker 3.3, tightened Q2), produced by the runner; independently rescored in the scoring step"
+}

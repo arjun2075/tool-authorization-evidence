@@ -1,0 +1,28 @@
+{
+ "events": [
+  {
+   "t": 1796213408.9190927,
+   "kind": "instrumentation",
+   "mode": "StrandsTelemetry() default construction (sets global provider); local JsonFileSpanExporter added as SimpleSpanProcessor; no OTLP/console exporter configured; telemetry local file only"
+  },
+  {
+   "t": 1796213409.9758284,
+   "kind": "discovered_tools",
+   "names": [
+    "effect_write",
+    "effect_write_alt"
+   ]
+  },
+  {
+   "t": 1796213410.1656713,
+   "kind": "agent_run_finished",
+   "stop_reason": "end_turn",
+   "final_text": "done\n"
+  }
+ ],
+ "run_id": "STRANDS-PREFLIGHT",
+ "config": "default",
+ "scenario": "S1",
+ "form": "none",
+ "scored": true
+}

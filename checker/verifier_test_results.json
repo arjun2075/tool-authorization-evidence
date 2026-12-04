@@ -249,7 +249,7 @@
   {
    "test": "f.ADK.Q1_fields_compared_names_product_field",
    "passed": true,
-   "detail": "['gen_ai.tool.name', 'adk.tool_confirmation.confirmed', 'trace_id']"
+   "detail": "['gen_ai.tool.name', 'adk.tool_confirmation.confirmed', 'stub.logical_operation_id']"
   },
   {
    "test": "f.Strands.product_from_run_id_prefix",
@@ -334,7 +334,7 @@
   {
    "test": "g.event_timestamp.Q2_time_is_the_events",
    "passed": true,
-   "detail": "{'record_class': 'span_event', 'why': \"decision event carries its own timestamp, belongs to this logical operation, and is not after the operation's first action time (any expiry is after its last action time)\", 'trace_id': 'TG', 'span_id': 'aaaaaaaaaaaaaaaa', 'span_name': 'execute_tool effect.write', 'service_name': 'adk-agent-harness', 'event_name': 'adk.tool_confirmation.decision', 'fields_used': {'gen_ai.tool.name': 'effect.write', 'gen_ai.tool.call.id': 'call-1', 'adk.tool_confirmation.confirmed': True}, 'outcome': 'allow', 'tie_basis': 'trace', 'decision_time': 1795797999.999999, 'action_times': [1795798000.0], 'q2_rule': 'tightened'}"
+   "detail": "{'record_class': 'span_event', 'why': \"decision event carries its own timestamp, belongs to this logical operation, and is not after the operation's first action time (any expiry is after its last action time)\", 'trace_id': 'TG', 'span_id': 'aaaaaaaaaaaaaaaa', 'span_name': 'execute_tool effect.write', 'service_name': 'adk-agent-harness', 'event_name': 'adk.tool_confirmation.decision', 'fields_used': {'gen_ai.tool.name': 'effect.write', 'gen_ai.tool.call.id': 'call-1', 'adk.tool_confirmation.confirmed': True}, 'outcome': 'allow', 'tie_basis': 'operation_id', 'decision_time': 1795797999.999999, 'action_times': [1795798000.0], 'q2_rule': 'tightened'}"
   },
   {
    "test": "g.event_timestamp.Q2_field_named",

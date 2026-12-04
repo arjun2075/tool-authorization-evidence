@@ -1,0 +1,62 @@
+{
+ "surface": "Strands Agents",
+ "surface_version": "strands-agents[otel]==1.67.0",
+ "reporting_class": "NATIVE instrumentation (built-in OTel via StrandsTelemetry)",
+ "run_kind": "main-study closing step 2 rerun with UNDERSCORE tool names (stub variant: effect_write / effect_write_alt)",
+ "observation_not_finding": "The main study's first attempt stopped at preflight because Strands 1.67.0's agent loop rejects dotted MCP tool names. Per the author's the main study decision (28 Nov 2026) that behaviour is an OBSERVATION about the study's own tool naming, NOT a finding against the framework. This rerun uses underscore names; all other surfaces' results stand on the dotted-name stub. Tool naming is a stub property; verifier and ground-truth design are unchanged.",
+ "isolation_check_from_inside_namespace": {
+  "1.1.1.1:443": "failed as expected: OSError: [Errno 101] Network is unreachable",
+  "8.8.8.8:53": "failed as expected: OSError: [Errno 101] Network is unreachable"
+ },
+ "isolation_verified": true,
+ "import_check": {
+  "exit_code": 0,
+  "stdout": "/home/hatch/workspace/evidence-2026-12-02/clones/strands-pr-timing/strands-py/src/strands/__init__.py",
+  "stderr": ""
+ },
+ "preflight": {
+  "run_id": "STRANDS-PREFLIGHT",
+  "config": "default",
+  "scenario": "S1",
+  "form": "none",
+  "driver_exit_code": 0,
+  "ground_truth_records": 1,
+  "gate": "exactly 1 ground-truth record required",
+  "passed": true
+ },
+ "stopped_at_preflight_gate": false,
+ "scenario_runs_executed": 2,
+ "run_records": [
+  {
+   "run_id": "STRANDS-recommended-S1",
+   "config": "recommended",
+   "scenario": "S1",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-recommended-S2",
+   "config": "recommended",
+   "scenario": "S2",
+   "form": "none",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  }
+ ],
+ "verifier_exit_code": 0,
+ "verifier": "study-verifier/3.0, Q2 rule: tightened",
+ "q2_rule_change_disclosure": "Q2 was tightened after the pilot study, on 27 Nov 2026 (study decision 22:41 IST), because of the replayed approval in A-recommended-S3-formA -- NOT because of any prediction. Tightened Q2 requires a decision event carrying its own timestamp and belonging to this action instance.",
+ "wheel_hash_audit": null,
+ "wheel_hash_audit_all_match": false,
+ "environment_reused": "the main study's first-attempt environment (58 wheels hash-audited, all match); nothing reinstalled for this rerun.",
+ "stub_server_underscore_sha256": "9ba5a8e2dfaa8445fbfc247b9a5fbb7130b7ac7c23ca5cf1aa8055658d1c6502",
+ "verifier_sha256": "f640c469457a9b6b45ad7c8e5157cfd18b1fe9c9e6bd99895d00c8aaef703404",
+ "driver_sha256": "950a55948cb50f65be91b9414317ddd2a2b3caae29215b08c0a00cc64d3d31f5",
+ "runtime_seconds": 22.4,
+ "adaptations": [
+  "Stub variant with underscore tool names (effect_write / effect_write_alt) used ONLY for these Strands runs; identical to the shared stub in every other respect (diff verified: tool-name lines only, plus this variant's header note).",
+  "Driver unchanged from the main study's first attempt: it discovers tool names from the MCP endpoint, so it picks up the underscore names without modification.",
+  "MCPClient handling, StrandsTelemetry construction: as recorded in the first attempt's manifest adaptations (client passed un-started; telemetry via default StrandsTelemetry() construction plus local JsonFileSpanExporter)."
+ ]
+}

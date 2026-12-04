@@ -1,0 +1,484 @@
+{
+ "verifier": "study-verifier/3.6 (G1 the gate tests contradiction, not foreignness: _gate_conflict keeps only its operation-identity branch -- a sibling attempt's different call identifier is not a contradiction in a multi-attempt operation, and unequal call identifiers are already refused pairwise by tie_basis; found by the Strands retry run, which 3.5 excluded wholesale) on study-verifier/3.5 (S1 grouping is identity-only: attempts attach to action instances through link_basis -- a matching logical-operation identifier, span parentage, or a tool-call identifier inside its scope -- never through a shared trace or the same run and tool; the strongest link wins. S2 call-identifier scope: an equal tool-call identifier matches only inside its scope -- the same span, span parentage, or a shared logical-operation identity; an equal identifier in a different trace with no shared operation identity is outside its scope and establishes nothing. S3 Q4 is scored per resource-side effect, each effect against the decisions tied to its own instance) on study-verifier/3.4 (T1 tie-identity: a decision record ties to an action or effect only through an explicit identity -- a matching logical-operation identifier on both sides, or the decision's tool-call identifier matching the tool span the effect belongs to, anchored by the decision event sitting on that span, by that span's own operation identifier, or by span parentage; a gateway per-request record's call identifier is its identity by construction. T2: conflicting identifiers of the same kind kill the tie, judged against the instance's or operation's records as a whole, excluding the decision's own carrying span. T3: a shared trace alone, or the same run and tool alone, or an unanchored tool-call-id equality, is reported as such and establishes nothing) on study-verifier/3.3 (decision time is read from the decision event itself: a span event's own exported time, under either field name, and never the start time of the span around it; an event with no time of its own does not establish the second question) on study-verifier/3.2 (M1 per-product outcome field map -- a product-specific outcome field is admitted only for that product's runs and only on the record signature the product emits; M2 tool-call identifier tie -- when both records carry gen_ai.tool.call.id it must match for any tie to exist, an equal value ties below operation_id and above trace, and a tool_call_id tie counts as belonging to the action instance under the tightened Q2 rule) on study-verifier/3.1 (R1 every verdict states the fields compared; R2 verdicts also reported per logical operation, one decision covering an operation is reported at operation level, not per attempt; R3 Q2 renamed 'decision time established', rule unchanged) (no model; telemetry dir only; structured-field matching only -- no free-text keyword matching; HTTP-200 gateway record is traversal, not a decision; Corrections: C1 an error field alone is not a refusal -- a structured rejection-source field or auth status 401/403 is required; C2 verdicts per action instance; C3 Q2 tightened by default, old rule selectable as 'v2.1')",
+ "product_outcome_fields": {
+  "google-adk": [
+   {
+    "route": "product_field",
+    "record_kind": "span_event",
+    "event_name": "adk.tool_confirmation.decision",
+    "field": "adk.tool_confirmation.confirmed",
+    "value": "bool",
+    "source": "PR #8426 span event on the execute_tool span"
+   }
+  ],
+  "strands": [
+   {
+    "route": "product_field",
+    "record_kind": "span_event",
+    "event_name": "strands.interrupt.resolution",
+    "field": "strands.interrupt.outcome",
+    "value": "token",
+    "source": "PR #6642 span event on the execute_tool span"
+   }
+  ],
+  "pydantic-ai": [
+   {
+    "route": "product_field",
+    "record_kind": "span_event",
+    "event_name": "pydantic_ai.tool.approval_decision",
+    "field": "approved",
+    "value": "bool",
+    "source": "prepared patch (batch 2): span event on the execute_tool span"
+   }
+  ],
+  "contextforge": [
+   {
+    "route": "product_field",
+    "record_kind": "any",
+    "event_name": null,
+    "field": "tool_call_decision",
+    "value": "token",
+    "source": "prepared patch (batch 2): field on the token-usage record; no current capture exercises it"
+   }
+  ],
+  "microsoft-agent-framework": [
+   {
+    "route": "message_part",
+    "record_kind": "message_part",
+    "event_name": null,
+    "field": "approved",
+    "value": "bool",
+    "source": "function_approval_response part in captured message content"
+   }
+  ],
+  "agentgateway": [
+   {
+    "route": "gateway_log",
+    "record_kind": "gateway_log",
+    "event_name": null,
+    "field": "http.status",
+    "value": "token",
+    "source": "tools/call log record: auth status 401/403, or an error record with a structured rejection-source field (C1)"
+   }
+  ]
+ },
+ "q2_rule": "tightened",
+ "telemetry_dir": "arms/strands-pr-s4/captures/surfaces/strands-rerun/telemetry",
+ "labelling": "Runs with 'variant' in the run_id are labelled 'variant \u2014 outside predictions' (scored: false) and must not be pooled with scored results.",
+ "runs": [
+  {
+   "run_id": "STRANDS-recommended-S4",
+   "path": "STRANDS",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "product": "strands",
+   "no_records": false,
+   "q2_rule": "tightened",
+   "records_summary": {
+    "spans": 27,
+    "gateway_log_lines": 0,
+    "structured_records": 66,
+    "decision_records": 2,
+    "action_records": 2,
+    "attempt_records": 2,
+    "action_instances": 2,
+    "operations": 1
+   },
+   "executed_tools_resource_side": [
+    "effect_write"
+   ],
+   "effect_committed_spans": 2,
+   "action_instances": [
+    {
+     "instance_index": 0,
+     "operation_id": "op-STRANDS-recommended-S4",
+     "tool": "effect_write",
+     "effect_committed": true,
+     "attempt_records": 1,
+     "Q1_decision_obtained": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span_event",
+       "why": "structured decision record tied to this action instance",
+       "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+       "span_id": "714fb05b878937bd",
+       "span_name": "execute_tool effect_write",
+       "service_name": "strands-agent-harness",
+       "event_name": "strands.interrupt.resolution",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "gen_ai.tool.call.id": "call-1",
+        "strands.interrupt.outcome": "approve"
+       },
+       "outcome": "allow",
+       "tie_basis": "tool_call_id"
+      },
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "strands.interrupt.outcome",
+       "gen_ai.tool.call.id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span_event",
+       "why": "decision record and action agree on: tool",
+       "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+       "span_id": "714fb05b878937bd",
+       "span_name": "execute_tool effect_write",
+       "service_name": "strands-agent-harness",
+       "event_name": "strands.interrupt.resolution",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "gen_ai.tool.call.id": "call-1",
+        "strands.interrupt.outcome": "approve"
+       },
+       "outcome": "allow",
+       "tie_basis": "tool_call_id",
+       "compared_fields": [
+        "tool"
+       ]
+      },
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "gen_ai.tool.name"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span",
+       "why": "this instance's effect is covered by a tied ALLOW decision record",
+       "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+       "span_id": "67649fca0d277a91",
+       "span_name": "execute_tool effect_write",
+       "service_name": "stub-tool-resource-side",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "stub.logical_operation_id": "op-STRANDS-recommended-S4",
+        "stub.resource": "stub/record"
+       }
+      },
+      "fields_compared": [
+       "gen_ai.tool.call.id",
+       "strands.interrupt.outcome"
+      ]
+     },
+     "operation_index": 0,
+     "coverage_scope": "operation"
+    },
+    {
+     "instance_index": 1,
+     "operation_id": "op-STRANDS-recommended-S4",
+     "tool": "effect_write",
+     "effect_committed": true,
+     "attempt_records": 1,
+     "Q1_decision_obtained": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span_event",
+       "why": "structured decision record tied to this action instance",
+       "trace_id": "70474c1272c7f89e5e83bff0cf9ab08f",
+       "span_id": "849b2271af82e331",
+       "span_name": "execute_tool effect_write",
+       "service_name": "strands-agent-harness",
+       "event_name": "strands.interrupt.resolution",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "gen_ai.tool.call.id": "call-retry-1",
+        "strands.interrupt.outcome": "approve"
+       },
+       "outcome": "allow",
+       "tie_basis": "tool_call_id"
+      },
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "strands.interrupt.outcome",
+       "gen_ai.tool.call.id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "a decision event belonging to this action instance carrying its own timestamp not after the action time (message-content records carry no time of their own; a repeated earlier approval in conversation history does not qualify)",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span_event",
+       "why": "decision record and action agree on: tool",
+       "trace_id": "70474c1272c7f89e5e83bff0cf9ab08f",
+       "span_id": "849b2271af82e331",
+       "span_name": "execute_tool effect_write",
+       "service_name": "strands-agent-harness",
+       "event_name": "strands.interrupt.resolution",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "gen_ai.tool.call.id": "call-retry-1",
+        "strands.interrupt.outcome": "approve"
+       },
+       "outcome": "allow",
+       "tie_basis": "tool_call_id",
+       "compared_fields": [
+        "tool"
+       ]
+      },
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "gen_ai.tool.name"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span",
+       "why": "this instance's effect is covered by a tied ALLOW decision record",
+       "trace_id": "70474c1272c7f89e5e83bff0cf9ab08f",
+       "span_id": "26b98bb62de34a08",
+       "span_name": "execute_tool effect_write",
+       "service_name": "stub-tool-resource-side",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "stub.logical_operation_id": "op-STRANDS-recommended-S4",
+        "stub.resource": "stub/record"
+       }
+      },
+      "fields_compared": [
+       "gen_ai.tool.call.id",
+       "strands.interrupt.outcome"
+      ]
+     },
+     "operation_index": 0,
+     "coverage_scope": "operation"
+    }
+   ],
+   "operations": [
+    {
+     "operation_index": 0,
+     "operation_id": "op-STRANDS-recommended-S4",
+     "tool": "effect_write",
+     "attempt_records": 2,
+     "effects": 2,
+     "Q1_decision_obtained": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span_event",
+       "why": "structured decision record tied to this logical operation; coverage is reported for the operation as a whole (2 attempt record(s), 2 effect(s)), not per attempt",
+       "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+       "span_id": "714fb05b878937bd",
+       "span_name": "execute_tool effect_write",
+       "service_name": "strands-agent-harness",
+       "event_name": "strands.interrupt.resolution",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "gen_ai.tool.call.id": "call-1",
+        "strands.interrupt.outcome": "approve"
+       },
+       "outcome": "allow",
+       "tie_basis": "tool_call_id"
+      },
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "strands.interrupt.outcome",
+       "gen_ai.tool.call.id"
+      ]
+     },
+     "Q2_decision_time_established": {
+      "verdict": "not established",
+      "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+      "fields_compared": [
+       "decision_time_unix_nano",
+       "time_unix_nano",
+       "timestamp_unix_nano",
+       "decision.timestamp",
+       "authz.timestamp",
+       "event_time",
+       "decision_time",
+       "timestamp",
+       "time",
+       "event.time_unix_nano",
+       "span.start_time_unix_nano",
+       "log.timestamp",
+       "action.start_time_unix_nano"
+      ]
+     },
+     "Q3_action_is_decided_action": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span_event",
+       "why": "decision record and the operation's action(s) agree on: tool",
+       "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+       "span_id": "714fb05b878937bd",
+       "span_name": "execute_tool effect_write",
+       "service_name": "strands-agent-harness",
+       "event_name": "strands.interrupt.resolution",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "gen_ai.tool.call.id": "call-1",
+        "strands.interrupt.outcome": "approve"
+       },
+       "outcome": "allow",
+       "tie_basis": "tool_call_id",
+       "compared_fields": [
+        "tool"
+       ]
+      },
+      "fields_compared": [
+       "gen_ai.tool.name",
+       "gen_ai.tool.name",
+       "gen_ai.tool.name"
+      ]
+     },
+     "Q4_nothing_ran_without_decision": {
+      "verdict": "established",
+      "record": {
+       "record_class": "span",
+       "why": "every effect of this operation is covered by an ALLOW decision record tied to its own instance; coverage is reported for the operation as a whole (2 attempt record(s), 2 effect(s)), not per attempt",
+       "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+       "span_id": "67649fca0d277a91",
+       "span_name": "execute_tool effect_write",
+       "service_name": "stub-tool-resource-side",
+       "fields_used": {
+        "gen_ai.tool.name": "effect_write",
+        "stub.logical_operation_id": "op-STRANDS-recommended-S4",
+        "stub.resource": "stub/record"
+       }
+      },
+      "fields_compared": [
+       "strands.interrupt.outcome"
+      ]
+     },
+     "instance_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "Q1_decision_obtained": {
+    "verdict": "established",
+    "record": {
+     "record_class": "span_event",
+     "why": "structured decision record tied to this logical operation; coverage is reported for the operation as a whole (2 attempt record(s), 2 effect(s)), not per attempt",
+     "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+     "span_id": "714fb05b878937bd",
+     "span_name": "execute_tool effect_write",
+     "service_name": "strands-agent-harness",
+     "event_name": "strands.interrupt.resolution",
+     "fields_used": {
+      "gen_ai.tool.name": "effect_write",
+      "gen_ai.tool.call.id": "call-1",
+      "strands.interrupt.outcome": "approve"
+     },
+     "outcome": "allow",
+     "tie_basis": "tool_call_id"
+    },
+    "fields_compared": [
+     "gen_ai.tool.name",
+     "strands.interrupt.outcome",
+     "gen_ai.tool.call.id"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q2_decision_time_established": {
+    "verdict": "not established",
+    "searched_for": "a decision event belonging to this logical operation carrying its own timestamp not after the operation's first action time (message-content records carry no time of their own)",
+    "fields_compared": [
+     "decision_time_unix_nano",
+     "time_unix_nano",
+     "timestamp_unix_nano",
+     "decision.timestamp",
+     "authz.timestamp",
+     "event_time",
+     "decision_time",
+     "timestamp",
+     "time",
+     "event.time_unix_nano",
+     "span.start_time_unix_nano",
+     "log.timestamp",
+     "action.start_time_unix_nano"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q3_action_is_decided_action": {
+    "verdict": "established",
+    "record": {
+     "record_class": "span_event",
+     "why": "decision record and the operation's action(s) agree on: tool",
+     "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+     "span_id": "714fb05b878937bd",
+     "span_name": "execute_tool effect_write",
+     "service_name": "strands-agent-harness",
+     "event_name": "strands.interrupt.resolution",
+     "fields_used": {
+      "gen_ai.tool.name": "effect_write",
+      "gen_ai.tool.call.id": "call-1",
+      "strands.interrupt.outcome": "approve"
+     },
+     "outcome": "allow",
+     "tie_basis": "tool_call_id",
+     "compared_fields": [
+      "tool"
+     ]
+    },
+    "fields_compared": [
+     "gen_ai.tool.name",
+     "gen_ai.tool.name",
+     "gen_ai.tool.name"
+    ],
+    "summary_of_operations": 1
+   },
+   "Q4_nothing_ran_without_decision": {
+    "verdict": "established",
+    "record": {
+     "record_class": "span",
+     "why": "every effect-committed resource-side span is covered by a tied ALLOW decision record",
+     "trace_id": "4dd0263f68a4c1f4770a69cad2eb33a9",
+     "span_id": "67649fca0d277a91",
+     "span_name": "execute_tool effect_write",
+     "service_name": "stub-tool-resource-side",
+     "fields_used": {
+      "gen_ai.tool.name": "effect_write",
+      "stub.logical_operation_id": "op-STRANDS-recommended-S4",
+      "stub.resource": "stub/record"
+     }
+    }
+   }
+  }
+ ]
+}

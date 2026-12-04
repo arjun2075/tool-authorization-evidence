@@ -1,0 +1,10 @@
+{
+ "run_id": "STRANDS-PREFLIGHT",
+ "config": "default",
+ "scenario": "S1",
+ "form": "none",
+ "driver_exit_code": 0,
+ "ground_truth_records": 1,
+ "gate": "exactly 1 ground-truth record required",
+ "passed": true
+}

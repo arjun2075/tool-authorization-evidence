@@ -1,0 +1,10 @@
+[
+ {
+  "run_id": "STRANDS-recommended-S4",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "driver_exit_code": 0,
+  "ground_truth_records": 2
+ }
+]

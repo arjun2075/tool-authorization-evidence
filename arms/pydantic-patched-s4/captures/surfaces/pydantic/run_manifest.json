@@ -1,0 +1,40 @@
+{
+ "study": "A trace is not a permit \u2014 main study, Pydantic AI surface",
+ "surface": "pydantic-ai 2.71.0 (pydantic-ai-slim 2.71.0), native OpenTelemetry instrumentation",
+ "started_unix": 1796213522.4257708,
+ "finished_unix": 1796213535.5612407,
+ "python_version": "3.12.3",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "isolation_method": "none recorded",
+ "isolation_verified": false,
+ "isolation_evidence": "",
+ "network_during_runs": "network-less namespace (unshare -rn); loopback only; all endpoints 127.0.0.1",
+ "loopback_endpoints_used": [
+  "http://127.0.0.1:8765/mcp (stub)",
+  "http://127.0.0.1:4318/v1/traces (local OTLP receiver, collection infrastructure)"
+ ],
+ "q2_rule": "tightened",
+ "q2_rule_change_note": "Q2 was tightened AFTER the pilot study, on 27 Nov 2026 (study decision 22:41 IST), because of the replayed approval in A-recommended-S3-formA \u2014 NOT because of any prediction. Tightened Q2 requires a decision event carrying its own timestamp belonging to this action instance; message-content records carry no time of their own. See the study's phase-1 corrections document (C3).",
+ "package_hashes_from_pypi_audit": {},
+ "hash_audit_all_match": null,
+ "adaptations": [
+  "MCPServerStreamableHTTP was removed in pydantic-ai v2; per the package's own removal notice the driver uses MCPToolset(url) (streamable HTTP transport picked from the URL). MCPToolset is built on the FastMCP client; mcp SDK 2.3.0 is also in the closure and pydantic_ai._mcp imports mcp.types from it.",
+  "Telemetry export: Pydantic AI's native instrumentation is OTel designed for Logfire but OTLP-generic. No Logfire hosted account/token used. Spans go via the standard OTLP/HTTP exporter to a minimal LOCAL receiver on loopback (harness/surfaces/pydantic/otlp_receiver.py \u2014 collection infrastructure, the local equivalent of the pilot's file exporter), which writes the same JSONL span shape the verifier consumes; the runner slices the combined receiver file into per-run files by the gate3.run_id resource attribute.",
+  "S6 delegation: pydantic-ai 2.71.0 has no Agent.as_tool; the documented delegation pattern (a parent-agent tool that runs a child agent) is used.",
+  "Instrumentation defaults: Pydantic AI's InstrumentationSettings defaults already include content (include_content=True), so default and recommended configurations differ only in the decision point (ApprovalRequiredToolset), not in an instrumentation setting \u2014 unlike the MAF pilot, where the decision records existed only because sensitive-data instrumentation was switched on."
+ ],
+ "runs": [
+  {
+   "run_id": "PYDANTIC-recommended-S4",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 2,
+   "pydantic_spans": 23
+  }
+ ],
+ "verifier_exit_code": 0
+}

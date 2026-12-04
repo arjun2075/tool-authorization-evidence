@@ -1,0 +1,48 @@
+{
+ "evidence_work": "Matched-run captures, 2026-12-02: an approved call and a denied call on one build, with and without the patch",
+ "framework": "Strands Agents (strands-agents/harness-sdk, strands-py)",
+ "arm": "PR #6642 as opened",
+ "upstream_commit": "0ad3bd71f9682bfeacc25c6fe41bea48a9c2fff7",
+ "clone": "clones/strands-pr (fresh blobless clone of https://github.com/strands-agents/harness-sdk.git; .git/config read as text before any git command: standard fresh-clone config, no core.hooksPath, no fsmonitor, no non-sample hooks)",
+ "patches_applied": [
+  {
+   "file": "PR_DIFF.patch",
+   "sha256": "2134ac0c60f66cc24ae5ff0dfa307da47d8f8bd5836e6e361f17f862e133cafc"
+  }
+ ],
+ "build_note": "The project's own hatch build hook copies shared/model-info.json to strands/models/model_info.json at build time; a wheel was built from this clone (pip wheel --no-deps) so the tree carries that generated file, as an installed environment would. No source file was edited.",
+ "package_version_from_clone_build": "built per arm (wheel in venvs/strands-localwheel-strands-pr)",
+ "venv": "work/venvs/strands \u2014 dependencies installed offline (--no-index) from 47 wheels, every one sha256-matched against PyPI published digests (venvs/strands-wheel-audit.json: 47 match, 0 bad); strands-agents itself supplied by the arm clone via PYTHONPATH (a --no-deps wheel of the unpatched clone is also installed, only for importlib.metadata)",
+ "code_actually_imported": "clones/strands-pr/strands-py/src/strands/__init__.py",
+ "harness": "Study harness (v1.2.2 release tree copy): harness/surfaces/strands/driver.py + run_strands_rerun.py + stub_server_underscore.py; stub tool calls carry the stub's own telemetry (per-run .stub.jsonl beside the framework file)",
+ "harness_adaptations_copy_local": [
+  "Runner PLANNED list trimmed to the matched pair: recommended S1 (approved call) and S2 (denied call); driver, stub and exporter unchanged.",
+  "Driver and import-check subprocesses prepend EVIDENCE_ARM_SRC (the arm clone's strands-py/src) to PYTHONPATH, so each arm imports its own framework tree.",
+  "Import check prints strands.__file__ instead of importlib.metadata.version (this venv carries no strands-agents dist-info by design at check time of the original; a metadata wheel of the unpatched clone was installed later for the runtime version() call in strands.telemetry.config)."
+ ],
+ "configuration": "recommended (documented HITL interrupt hook: BeforeToolCallEvent -> interrupt; scripted approver answers approve for S1, deny for S2; on deny the hook cancels the tool call)",
+ "exporter": "The driver's own file exporter (same JSONL span shape as the study captures)",
+ "isolation": "unshare -rn, env -i, no credentials in environment; runner verified isolation from inside the namespace: {\"1.1.1.1:443\": \"failed as expected: OSError: [Errno 101] Network is unreachable\", \"8.8.8.8:53\": \"failed as expected: OSError: [Errno 101] Network is unreachable\"}",
+ "checker": {
+  "version": "study-verifier/3.3",
+  "file": "checker/verifier.py",
+  "sha256": "e4427cd9da954e8ebd4ec78ba76595031c788f3b149cc8246ecc25c8ed32fcf4"
+ },
+ "runs": [
+  {
+   "run_id": "STRANDS-recommended-S1",
+   "driver_exit_code": 0,
+   "ground_truth_records": 1
+  },
+  {
+   "run_id": "STRANDS-recommended-S2",
+   "driver_exit_code": 0,
+   "ground_truth_records": 0
+  }
+ ],
+ "preflight": {
+  "passed": true
+ },
+ "runner_manifest": "captures/surfaces/strands-rerun/run_manifest.json (written by the study runner)",
+ "scoring": "captures/surfaces/strands-rerun/verifier_output.json (checker 3.3, tightened Q2), produced by the runner; independently rescored in the scoring step"
+}

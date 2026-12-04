@@ -16,10 +16,11 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
 
 ## Layout
 
-- `checker/` — the checker (`verifier.py`, v3.2, with the
-  decision-event time correction of release v1.2.0; the v3.2 checker
+- `checker/` — the checker (`verifier.py`, v3.6; the v3.5, v3.4
+  and v3.3 checkers, the v3.2 checker
   as first released, and the v3.1 and v3.0 checkers, are preserved
-  beside it as `verifier_v3_2.py`, `verifier_v3_1.py` and
+  beside it as `verifier_v3_5.py`, `verifier_v3_4.py`,
+  `verifier_v3_3.py`, `verifier_v3_2.py`, `verifier_v3_1.py` and
   `verifier_v3_0.py`), its test suite
   (`verifier_tests.py`) and the recorded test results
   (`verifier_test_results.json`, 72/72 pass). The suite runs from a
@@ -32,10 +33,11 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
   time established; Q3 the action that ran is the one
   decided on; Q4 nothing ran without a decision. It matches structured
   fields only — it never parses inside captured content strings.
-  Checker 3.2 admits, per product, the outcome field that product's
-  patch emits (a per-product field map, printed in every 3.2 output)
-  and ties a decision to a call by the standard tool-call identifier
-  when both records carry it.
+  The checker admits, per product, the outcome field that product's
+  patch emits (a per-product field map, printed in every output
+  since 3.2) and ties a decision to a call only through explicit
+  identity — a matching logical-operation identifier, or a
+  tool-call identifier anchored to the call (see `CHANGELOG.md`).
 - `harness/` — the drivers that produced the captures. `pilot/` is the
   pilot harness (scripted Microsoft Agent Framework agent, alone and
   behind agentgateway, against a stub MCP tool server whose ground-truth
@@ -70,9 +72,23 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
   prepared Strands follow-up for the hook-cancelled denial, with its
   status note, test output and diff). The captured logs and telemetry
   contain the paths of the machine they were recorded on.
+- `arms/` — the matched-run arms (release v1.3.0): for Pydantic AI
+  and for Strands, the same approved-call and denied-call runs, and
+  the retry-scenario runs, on the unpatched framework and on the
+  framework with the prepared patch applied (for Strands also with
+  the timing change and with the follow-up change). Each arm carries
+  a manifest recording the exact build its captures ran on, and its
+  captures carry the checker's stored outputs.
+- `controls/` — the seven negative controls (release v1.3.0):
+  telemetry assembled from real records of the matched runs so that
+  a denial for one call sits beside the effect of a different call,
+  with a README describing their construction, and the checker's
+  stored outputs under 3.3, 3.4, 3.5 and 3.6.
 - `patches/` — the three patches prepared against Google ADK, Strands
   Agents and Pydantic AI: the diffs whose emitted records the
-  positive-control captures score. The Strands follow-up diff sits
+  positive-control captures score, with the two further Strands
+  diffs beside them (the timing change and the follow-up change).
+  The Strands follow-up diff also sits
   with its captures in `captures/strands-followup/`. Each diff remains
   under its project's licence (see `NOTICE`).
 
@@ -90,7 +106,13 @@ appears in stored outputs, names the working branch it was revised on.
 The labels of the earlier checker versions carry working names too.
 Version 3.3 supersedes 3.2 because 3.2 took a decision event's time
 from the span around it; version 3.3 reads the time from the event
-itself, and its version string is in plain terms.
+itself, and its version string is in plain terms. Versions 3.4 to
+3.6 correct the checker's own linking, grouping and coverage
+rules; each preserved checker's header states its correction. The
+records added in release v1.3.0 were edited the same way: the arm
+manifests' description fields and the negative controls' README
+describe the runs in the study's own terms, and no data value in
+them was changed.
 
 ## What is not here
 

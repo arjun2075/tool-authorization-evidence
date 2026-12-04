@@ -34,11 +34,12 @@ SETS_V31 = [(d, n.replace(".json", "_v3.1.json"), r) for d, n, r in [
 
 # The v3.2 outputs sit beside the v3.1 ones. As first released they are
 # reproduced by the preserved v3.2 checker (checker/verifier_v3_2.py);
-# the v3.1 checker is preserved as checker/verifier_v3_1.py. The current
-# checker (checker/verifier.py) is version 3.3: it carries the
-# decision-event time correction of release v1.2.0 under its own
-# version string, and its outputs are the v3.3 ones listed further
-# below.
+# the v3.1 checker is preserved as checker/verifier_v3_1.py. The v3.3
+# checker (release v1.2.1) is preserved as checker/verifier_v3_3.py and
+# reproduces the v3.3 outputs listed further below. The current checker
+# (checker/verifier.py) is version 3.6; the preserved 3.4 and 3.5
+# checkers sit beside it as checker/verifier_v3_4.py and
+# checker/verifier_v3_5.py.
 SETS_V32 = [(d, n.replace(".json", "_v3.2.json"), r) for d, n, r in [
     ("captures/pilot", "verifier_output_tightened.json", "tightened"),
     ("captures/pilot", "verifier_output_v21rule.json", "v2.1"),
@@ -64,15 +65,114 @@ SETS_V32 = [(d, n.replace(".json", "_v3.2.json"), r) for d, n, r in [
 ]
 VERIFIER_V31 = ROOT / "checker" / "verifier_v3_1.py"
 VERIFIER_V32 = ROOT / "checker" / "verifier_v3_2.py"
+VERIFIER_V33 = ROOT / "checker" / "verifier_v3_3.py"
+VERIFIER_V34 = ROOT / "checker" / "verifier_v3_4.py"
+VERIFIER_V35 = ROOT / "checker" / "verifier_v3_5.py"
 
-# The v3.3 outputs: the current checker (version 3.3, release v1.2.1)
-# over every capture set that carries a v3.2 output. Checker 3.3 is
-# the decision-event time correction of release v1.2.0 under its own
-# version string; its verdicts are that release's rescored verdicts.
-# The earlier outputs are kept beside these and are reproduced by
-# their own checkers above.
+# The v3.3 outputs: checker 3.3 (release v1.2.1) over every capture set
+# that carries a v3.2 output. Checker 3.3 is the decision-event time
+# correction of release v1.2.0 under its own version string; its
+# verdicts are that release's rescored verdicts. The earlier outputs
+# are kept beside these and are reproduced by their own checkers above.
 SETS_V33 = [(d, n.replace("_v3.2.json", "_v3.3.json"), r)
             for d, n, r in SETS_V32]
+
+# The v3.4, v3.5 and v3.6 outputs (release v1.3.0): every capture set
+# above rescored under the tightened rule by each later checker. The
+# pilot set is covered under the tightened rule only; its v2.1-rule
+# outputs end at v3.3. Each generation's outputs are reproduced by that
+# generation's checker.
+_BASE_V34 = [
+    ("captures/pilot", "verifier_output_tightened_v3.4.json", "tightened"),
+] + [(d, n.replace("_v3.2.json", "_v3.4.json"), r)
+     for d, n, r in SETS_V32
+     if d != "captures/pilot"]
+SETS_V34 = _BASE_V34
+SETS_V35 = [(d, n.replace("_v3.4.json", "_v3.5.json"), r)
+            for d, n, r in SETS_V34]
+SETS_V36 = [(d, n.replace("_v3.4.json", "_v3.6.json"), r)
+            for d, n, r in SETS_V34]
+
+# The matched-run arms (release v1.3.0): each arm's capture directory
+# carries the outputs recorded with the run and the rescored outputs
+# beside them. Each output is reproduced by the checker named in its
+# entry. The three first-generation Strands arms also carry their first
+# run's captures (captures-step1/) with that generation's outputs.
+ARM_SETS = [
+    # (capture directory, [(stored output, checker), ...])
+    ("arms/pydantic-unpatched/captures/surfaces/pydantic",
+     [("verifier_output.json", VERIFIER_V33),
+      ("verifier_output_rescore33.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/pydantic-patched/captures/surfaces/pydantic",
+     [("verifier_output.json", VERIFIER_V33),
+      ("verifier_output_rescore33.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/pydantic-unpatched-s4/captures/surfaces/pydantic",
+     [("verifier_output.json", VERIFIER_V35),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/pydantic-patched-s4/captures/surfaces/pydantic",
+     [("verifier_output.json", VERIFIER_V35),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/strands-unpatched/captures/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V34),
+      ("verifier_output_v3.3.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/strands-unpatched/captures-step1/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V33),
+      ("verifier_output_rescore33.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34)]),
+    ("arms/strands-pr/captures/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V35),
+      ("verifier_output_v3.3.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/strands-pr/captures-step1/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V33),
+      ("verifier_output_rescore33.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34)]),
+    ("arms/strands-pr-followup/captures/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V34),
+      ("verifier_output_v3.3.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/strands-pr-followup/captures-step1/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V33),
+      ("verifier_output_rescore33.json", VERIFIER_V33),
+      ("verifier_output_v3.4.json", VERIFIER_V34)]),
+    ("arms/strands-pr-timing/captures/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V35),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/strands-unpatched-s4/captures/surfaces/strands-rerun",
+     [("verifier_output.json", VERIFIER_V35),
+      ("verifier_output_v3.5.json", VERIFIER_V35),
+      ("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/strands-pr-s4/captures/surfaces/strands-rerun",
+     [("verifier_output_v3.6.json", VERIFIER)]),
+    ("arms/strands-pr-followup-s4/captures/surfaces/strands-rerun",
+     [("verifier_output_v3.6.json", VERIFIER)]),
+]
+
+# The negative controls (release v1.3.0): the 3.5 and 3.6 outputs over
+# controls/telemetry are covered here. The 3.3 and 3.4 outputs and the
+# diagnostic variant output were scored when only some of the controls
+# existed; the runs index now enumerates all seven, so those three are
+# stored for the record and are not covered (see REPRODUCE.md).
+CONTROL_SETS = [
+    ("controls", "verifier_output_v3.5.json", "tightened", VERIFIER_V35),
+    ("controls", "verifier_output_v3.6.json", "tightened", VERIFIER),
+]
 
 # (capture set directory, stored output file, Q2 rule)
 SETS = [
@@ -101,11 +201,18 @@ def main() -> int:
     failures = 0
     total = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for set_dir, stored_name, rule, verifier in (
+        entries = (
                 [(d, n, r, VERIFIER_V30) for d, n, r in SETS]
                 + [(d, n, r, VERIFIER_V31) for d, n, r in SETS_V31]
                 + [(d, n, r, VERIFIER_V32) for d, n, r in SETS_V32]
-                + [(d, n, r, VERIFIER) for d, n, r in SETS_V33]):
+                + [(d, n, r, VERIFIER_V33) for d, n, r in SETS_V33]
+                + [(d, n, r, VERIFIER_V34) for d, n, r in SETS_V34]
+                + [(d, n, r, VERIFIER_V35) for d, n, r in SETS_V35]
+                + [(d, n, r, VERIFIER) for d, n, r in SETS_V36]
+                + [(d, n, "tightened", v) for d, files in ARM_SETS
+                   for n, v in files]
+                + CONTROL_SETS)
+        for set_dir, stored_name, rule, verifier in entries:
             total += 1
             base = ROOT / set_dir
             stored = base / stored_name

@@ -1,0 +1,55 @@
+{
+ "evidence_work": "Matched-run captures, 2026-12-02: an approved call and a denied call on one build, with and without the patch",
+ "framework": "Strands Agents (strands-agents/harness-sdk, strands-py)",
+ "arm": "PR #6642 + timing change (resolution event recorded before dispatch)",
+ "upstream_commit": "0ad3bd71f9682bfeacc25c6fe41bea48a9c2fff7",
+ "clone": "clones/strands-pr-timing (copy of clones/strands-pr; .git/config read as text: standard fresh-clone config, nothing that runs code on its own)",
+ "patches_applied": [
+  {
+   "file": "PR_DIFF.patch",
+   "sha256": "2134ac0c60f66cc24ae5ff0dfa307da47d8f8bd5836e6e361f17f862e133cafc"
+  },
+  {
+   "change": "timing fix, commit e2b8649b4: _trace_interrupt_resolutions is called when the execute_tool span starts (before _run_tool dispatches the tool) instead of when it ends; tests/strands/tools/executors/test_executor.py gains test_executor_stream_with_trace_records_interrupt_resolution_before_tool_runs, which fails against the as-opened placement and passes with the change; executor + tracer test files: 188 passed"
+  }
+ ],
+ "build_note": "The project's own hatch build hook copies shared/model-info.json to strands/models/model_info.json at build time; a wheel was built from this clone (pip wheel --no-deps) so the tree carries that generated file, as an installed environment would. No source file was edited.",
+ "package_version_from_clone_build": "built per arm (wheel in venvs/strands-localwheel-strands-pr)",
+ "venv": "work/venvs/strands \u2014 dependencies installed offline (--no-index) from 47 wheels, every one sha256-matched against PyPI published digests (venvs/strands-wheel-audit.json: 47 match, 0 bad); strands-agents itself supplied by the arm clone via PYTHONPATH (a --no-deps wheel of the unpatched clone is also installed, only for importlib.metadata)",
+ "code_actually_imported": "clones/strands-pr-timing/strands-py/src/strands/__init__.py",
+ "harness": "Study harness (v1.2.2 release tree copy): harness/surfaces/strands/driver.py + run_strands_rerun.py + stub_server_underscore.py; stub tool calls carry the stub's own telemetry (per-run .stub.jsonl beside the framework file)",
+ "harness_adaptations_copy_local": [
+  "Runner PLANNED list trimmed to the matched pair: recommended S1 (approved call) and S2 (denied call); driver, stub and exporter unchanged.",
+  "Driver and import-check subprocesses prepend EVIDENCE_ARM_SRC (the arm clone's strands-py/src) to PYTHONPATH, so each arm imports its own framework tree.",
+  "Import check prints strands.__file__ instead of importlib.metadata.version (this venv carries no strands-agents dist-info by design at check time of the original; a metadata wheel of the unpatched clone was installed later for the runtime version() call in strands.telemetry.config)."
+ ],
+ "configuration": "recommended (documented HITL interrupt hook: BeforeToolCallEvent -> interrupt; scripted approver answers approve for S1, deny for S2; on deny the hook cancels the tool call)",
+ "exporter": "The driver's own file exporter (same JSONL span shape as the study captures)",
+ "isolation": "unshare -rn, env -i, no credentials in environment; runner verified isolation from inside the namespace: {\"1.1.1.1:443\": \"failed as expected: OSError: [Errno 101] Network is unreachable\", \"8.8.8.8:53\": \"failed as expected: OSError: [Errno 101] Network is unreachable\"}",
+ "checker": {
+  "version": "study-verifier/3.5 (scored after the run; the runner-internal score used the harness copy, also 3.5)",
+  "file": "checker/verifier.py",
+  "sha256": "f640c469457a9b6b45ad7c8e5157cfd18b1fe9c9e6bd99895d00c8aaef703404"
+ },
+ "runs": [
+  {
+   "run_id": "STRANDS-recommended-S1",
+   "ground_truth_effects": 1
+  },
+  {
+   "run_id": "STRANDS-recommended-S2",
+   "ground_truth_effects": 0
+  }
+ ],
+ "preflight": {
+  "passed": true
+ },
+ "runner_manifest": "captures/surfaces/strands-rerun/run_manifest.json (written by the study runner)",
+ "scoring": "captures/surfaces/strands-rerun/verifier_output.json (checker 3.3, tightened Q2), produced by the runner; independently rescored in the scoring step",
+ "branch": "timing/record-resolution-before-dispatch (local only, never pushed)",
+ "branch_commits": [
+  "60fbc76d5 \u2014 the PR #6642 change as opened, applied on upstream 0ad3bd71",
+  "e2b8649b4 \u2014 fix(telemetry): record interrupt resolutions before the tool is dispatched (+ ordering test)"
+ ],
+ "run_note": "Two initial launches of this arm were misdirected by a path error in the arm's run.sh (TRACE_NOT_PERMIT_ROOT pointed at arms/strands-pr): they appended preflight records to arms/strands-pr/captures preflight directory and stopped at its preflight gate; the strands-pr arm's scored S1/S2 telemetry was verified untouched (file times unchanged). The path was fixed and this arm then ran cleanly (preflight: exactly 1 ground-truth record)."
+}

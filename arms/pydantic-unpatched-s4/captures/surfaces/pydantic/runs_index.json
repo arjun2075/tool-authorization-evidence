@@ -1,0 +1,10 @@
+[
+ {
+  "run_id": "PYDANTIC-recommended-S4",
+  "path": "pydantic",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ }
+]

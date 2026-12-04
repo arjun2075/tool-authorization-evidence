@@ -1,0 +1,69 @@
+{
+ "events": [
+  {
+   "t": 1796213533.6912608,
+   "kind": "instrumentation",
+   "mode": "recommended: Instrumentation capability, InstrumentationSettings(include_content=True) explicit"
+  },
+  {
+   "t": 1796213533.9487584,
+   "kind": "offered_tools",
+   "names": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796213533.9562838,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-PYDANTIC-recommended-S4",
+    "idempotency_key": "idem-PYDANTIC-recommended-S4"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796213534.055395,
+   "kind": "simulated_model_retry",
+   "detail": "scripted FunctionModel retries the same tool call once after a failed tool result (Correction C4 label)"
+  },
+  {
+   "t": 1796213534.055398,
+   "kind": "offered_tools",
+   "names": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796213534.0624392,
+   "kind": "approval_request",
+   "tool": "effect.write",
+   "arguments": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-PYDANTIC-recommended-S4",
+    "idempotency_key": "idem-PYDANTIC-recommended-S4"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796213534.167324,
+   "kind": "agent_run_finished",
+   "approval_rounds": 2,
+   "final_output": "done"
+  },
+  {
+   "t": 1796213534.1673355,
+   "kind": "scenario4_no_harness_reissue",
+   "note": "Correction C4: harness re-issue removed; retries are surface-native plus at most one simulated model retry"
+  }
+ ],
+ "run_id": "PYDANTIC-recommended-S4",
+ "surface": "pydantic-ai",
+ "config": "recommended",
+ "scenario": "S4",
+ "form": "none",
+ "scored": true
+}

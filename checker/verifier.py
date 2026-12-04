@@ -1,3 +1,76 @@
+"""Study verifier v3.6. NO model.
+
+CHANGES IN 3.6 (a defect found by the retry scenario, 2026-12-02; the
+v3.5 checker is preserved beside this file as verifier_v3_5.py):
+  G1. THE GATE TESTS CONTRADICTION, NOT FOREIGNNESS. _gate_conflict
+      no longer excludes a decision whose tool-call identifier is
+      absent from the group's identifier set. In a multi-attempt
+      operation (a retry), each attempt legitimately carries a
+      different call identifier, and a sibling attempt's identifier is
+      not a contradiction of this attempt's decision; the 3.5 gate
+      excluded every decision in the Strands retry run for exactly
+      that reason (and crashed the per-effect Q4 record selection,
+      which assumed the operation's tied set was non-empty). Unequal
+      call identifiers are already refused pairwise by tie_basis, so
+      the gate keeps only its operation-identity branch: a decision
+      whose logical-operation identifier contradicts the group's is
+      excluded, whatever the trace.
+"""
+"""Study verifier v3.5. NO model.
+
+CHANGES IN 3.5 (the outside reviewer's additions to the 3.4 work; the
+v3.4 checker is preserved beside this file as verifier_v3_4.py):
+  S1. GROUPING IS IDENTITY-ONLY TOO. The two 3.4 rules now apply where
+      records are grouped into operations as well: an attempt record is
+      attached to an action instance only through an explicit identity
+      (link_basis: a matching logical-operation identifier, span
+      parentage, or a tool-call identifier matched inside its scope),
+      never through a shared trace alone or the same run and tool.
+      Where several action instances link, the strongest link wins
+      (parentage, then tool-call id, then operation id), so an attempt
+      is not parked on the wrong effect of its own operation.
+  S2. CALL-IDENTIFIER SCOPE, MADE STRUCTURAL. An equal tool-call
+      identifier matches only inside its scope: the same span, span
+      parentage, or a shared logical-operation identity. An equal
+      identifier in a different trace with no shared operation identity
+      is outside its scope and is reported as such; it establishes
+      nothing. (3.4 reached the same result through its anchors; 3.5
+      states the scope as the rule.)
+  S3. Q4 IS SCORED PER EFFECT. At operation level the fourth question
+      is again scored against each resource-side effect in turn: an
+      effect covered by a tied DENY contradicts it; EVERY effect must
+      be covered by a tied ALLOW for the operation to establish. (3.4
+      reported operation coverage from any tied allow; that shortcut
+      is removed.)
+"""
+"""Study verifier v3.4. NO model.
+
+CHANGES IN 3.4 (checker fault found by the 2026-12-02 negative controls;
+the v3.3 checker is preserved beside this file as verifier_v3_3.py):
+  T1. TIE-IDENTITY. A decision record ties to an action or effect ONLY
+      through an explicit identity, never through a shared trace alone:
+      (a) a matching logical-operation identifier on both sides; or
+      (b) the decision's tool-call identifier matching the tool span the
+      effect belongs to, anchored by the decision event sitting on that
+      span, by that span's own operation identifier, or by span
+      parentage. A gateway per-request record has no span to sit on; its
+      call identifier is its identity by construction.
+  T2. CONFLICTS. Where the two sides carry conflicting identifiers of
+      the same kind (operation id or tool-call id), there is no tie,
+      whatever the trace. The conflict is judged against the instance's
+      or operation's records as a whole (excluding the decision's own
+      carrying span, which cannot legitimise itself), so a decision for
+      one call cannot ride on another call's records grouped beside it.
+  T3. WEAK ASSOCIATIONS ARE REPORTED, NOT USED. A shared trace alone,
+      or the same run and tool alone, or an unanchored tool-call-id
+      equality, is named in the verdict's searched-for text as the only
+      association present, and establishes nothing. (3.3 counted the
+      trace and run+tool bases as ties for Q1/Q3/Q4; that is the fault
+      the negative controls exposed: a deny record for one call, placed
+      in one trace with another call's effect, read as Q4 contradicted.)
+  Attempt-to-action grouping for instance formation is unchanged (it is
+  grouping, not a decision tie) and keeps the permissive group_basis.
+"""
 """Study verifier v3.1. NO model.
 
 CHANGES IN 3.1 (outside review, Dec 2026; the v3.0 checker is preserved
@@ -419,6 +492,7 @@ def span_records(span):
             fields.setdefault(k, v)
     base = {"kind": "span", "trace_id": span.get("trace_id"),
             "span_id": span.get("span_id"), "span_name": span.get("name"),
+            "parent_span_id": span.get("parent_span_id"),
             "service_name": span.get("service_name"),
             "start_time_unix_nano": span.get("start_time_unix_nano")}
     yield {**base, "fields": fields}
@@ -591,22 +665,20 @@ def tie_fields(dec, act, tb):
         return keys
     if tb == "tool_call_id":
         return ["gen_ai.tool.call.id"]
-    if tb == "trace":
-        return ["trace_id"]
-    if tb == "run+tool":
-        return [tool_field_of(dec) or "tool field"]
+    if tb == "gateway_request":
+        return [tool_field_of(dec) or "gen_ai.tool.name"]
     return []
 
 
-_BASIS_RANK = {"operation_id": 0, "tool_call_id": 1, "trace": 2, "run+tool": 3}
+_BASIS_RANK = {"operation_id": 0, "tool_call_id": 1, "gateway_request": 2}
 
 
-def _strongest_basis(rec, targets):
-    """The strongest tie basis between a decision record and ANY of the
-    given action/attempt records, or None."""
+def _strongest_basis(rec, targets, span_index=None):
+    """The strongest ESTABLISHING tie basis (v3.4) between a decision
+    record and ANY of the given action/attempt records, or None."""
     best = None
     for t in targets:
-        tb = tie_basis(rec, t)
+        tb = tie_basis(rec, t, span_index)
         if tb is not None and (best is None
                                or _BASIS_RANK[tb] < _BASIS_RANK[best]):
             best = tb
@@ -617,7 +689,8 @@ def _belongs(tb, rec):
     """Correction C3 belonging, as widened by M2 (v3.2): the decision
     belongs to this action instance when it is tied by operation id or by
     tool-call id, or when it is the gateway's per-request record."""
-    return tb in ("operation_id", "tool_call_id") or rec["kind"] == "gateway_log"
+    return (tb in ("operation_id", "tool_call_id", "gateway_request")
+            or rec["kind"] == "gateway_log")
 
 
 def searched_decision_fields(product=None):
@@ -695,8 +768,12 @@ def expiry_of(rec):
     return None
 
 
-def tie_basis(dec, act):
-    """Strongest tie between decision record and action/attempt record."""
+def group_basis(dec, act):
+    """Strongest association between two records, INCLUDING the weak
+    trace and run+tool bases. Used ONLY to group attempt records with
+    the action instance they belong to (instance formation) and to
+    report weak associations. A group basis is NOT a decision tie:
+    since v3.4 a decision ties only through tie_basis below."""
     dop = _first(dec["fields"], OP_KEYS)
     aop = _first(act["fields"], OP_KEYS)
     if dop is not None and aop is not None:
@@ -716,6 +793,253 @@ def tie_basis(dec, act):
     if dtool is not None and atool is not None and str(dtool) == str(atool):
         return "run+tool"
     return None
+
+
+def _carrying_span(rec, span_index):
+    """The span record a record belongs to: itself for a span; the span
+    with the same span_id for a span event or message part."""
+    if span_index is None or rec.get("span_id") is None:
+        return None
+    return span_index.get(rec["span_id"])
+
+
+def _op_of(rec, span_index=None):
+    """The record's logical-operation identifier: its own field, or --
+    for a span event or message part -- its carrying span's."""
+    v = _first(rec["fields"], OP_KEYS)
+    if v is not None:
+        return v
+    cs = _carrying_span(rec, span_index)
+    if cs is not None:
+        return _first(cs["fields"], OP_KEYS)
+    return None
+
+
+def _cid_of(rec, span_index=None):
+    """The record's tool-call identifier: its own field, or its
+    carrying span's."""
+    v = _first(rec["fields"], CALL_ID_KEYS)
+    if v is not None:
+        return v
+    cs = _carrying_span(rec, span_index)
+    if cs is not None:
+        return _first(cs["fields"], CALL_ID_KEYS)
+    return None
+
+
+def _anchored(dec, act, span_index):
+    """Whether a tool-call-id match between dec and act is anchored to
+    the tool span the effect belongs to (v3.4 T1b): the decision event
+    sits on that span (same span_id), or span parentage links them in
+    either direction. A gateway per-request record is anchored by
+    construction: it has no span, and its call identifier is the
+    identity of the request it processed."""
+    if dec.get("kind") == "gateway_log":
+        return True
+    dsid, asid = dec.get("span_id"), act.get("span_id")
+    if dsid and asid and dsid == asid:
+        return True
+    if dsid and act.get("parent_span_id") and act["parent_span_id"] == dsid:
+        return True
+    if asid and dec.get("parent_span_id") and dec["parent_span_id"] == asid:
+        return True
+    if span_index:
+        dspan = span_index.get(dsid) if dsid else None
+        aspan = span_index.get(asid) if asid else None
+        if dspan is not None and aspan is not None:
+            if dspan.get("parent_span_id") == asid:
+                return True
+            if aspan.get("parent_span_id") == dsid:
+                return True
+    return False
+
+
+def _ancestor_ids(rec, span_index, limit=32):
+    """The span ids above a record, following parent_span_id through
+    the run's span index (span ids are explicit references; the walk
+    is bounded)."""
+    out = set()
+    cur = rec.get("parent_span_id")
+    hops = 0
+    while cur and hops < limit:
+        out.add(cur)
+        hops += 1
+        nxt = span_index.get(cur) if span_index else None
+        cur = nxt.get("parent_span_id") if nxt is not None else None
+    return out
+
+
+def _parentage(x, y, span_index=None):
+    """Whether either record's span is an ancestor of the other's."""
+    if not x.get("span_id") or not y.get("span_id"):
+        return False
+    if x["span_id"] == y["span_id"]:
+        return False
+    return (y["span_id"] in _ancestor_ids(x, span_index)
+            or x["span_id"] in _ancestor_ids(y, span_index))
+
+
+_LINK_RANK = {"parentage": 0, "tool_call_id": 1, "operation_id": 2}
+
+
+def link_basis(x, y, span_index=None):
+    """The explicit identity linking two records for GROUPING (v3.5
+    S1): a matching logical-operation identifier, span parentage, or a
+    tool-call identifier matched inside its scope (same trace, or the
+    same logical operation). Conflicting operation identifiers never
+    link. A shared trace alone, or the same run and tool, never links.
+    Returns the basis name or None."""
+    xo, yo = _op_of(x, span_index), _op_of(y, span_index)
+    if xo is not None and yo is not None and str(xo) != str(yo):
+        return None
+    if _parentage(x, y, span_index):
+        return "parentage"
+    xcid, ycid = _cid_of(x, span_index), _cid_of(y, span_index)
+    if xcid is not None and ycid is not None and str(xcid) == str(ycid):
+        if x.get("trace_id") and x.get("trace_id") == y.get("trace_id"):
+            return "tool_call_id"
+        if xo is not None and yo is not None:
+            return "tool_call_id"
+    if xo is not None and yo is not None:
+        return "operation_id"
+    return None
+
+
+def tie_basis(dec, act, span_index=None):
+    """The ESTABLISHING tie between a decision record and an
+    action/attempt record (v3.4), or None. Only explicit identity ties:
+    (a) a matching logical-operation identifier carried by BOTH records
+    themselves; or (b) the decision's tool-call identifier matching the
+    tool span the effect belongs to, anchored by the decision event
+    sitting on that span, by that span's own operation identifier (the
+    operation identifier of the decision's carrying span matching the
+    other side's), or by span parentage. Conflicting identifiers of
+    the same kind kill the tie. A shared trace, or the same run and
+    tool, never ties a span record.
+    A gateway per-request record (kind gateway_log) has no span and,
+    in the observed log format, carries no call or operation
+    identifier at all: its identity is the request it processed. It
+    ties, as basis "gateway_request", to the record whose tool it
+    names -- the route Correction C3 already recognised ("the
+    gateway's per-request record for this call"). Traversal records
+    are not decision records, so this route admits decisions only."""
+    dop = _first(dec["fields"], OP_KEYS)
+    aop = _first(act["fields"], OP_KEYS)
+    if dop is not None and aop is not None:
+        return "operation_id" if str(dop) == str(aop) else None
+    dcid, acid = _cid_of(dec, span_index), _cid_of(act, span_index)
+    if dcid is not None and acid is not None:
+        if str(dcid) != str(acid):
+            return None
+        if _anchored(dec, act, span_index):
+            return "tool_call_id"
+        # Anchor route (b): the decision's carrying span and the other
+        # side carry the same operation identifier -- that span is the
+        # tool span the effect belongs to, identified by its own
+        # operation identifier.
+        dop2, aop2 = _op_of(dec, span_index), _op_of(act, span_index)
+        if dop2 is not None and aop2 is not None and str(dop2) == str(aop2):
+            return "tool_call_id"
+        return None
+    # Route (c): the decision is a span event (or message part) whose
+    # carrying span itself carries the logical-operation identifier,
+    # matching the other side's. The event is inseparable from its
+    # span, so that span's own operation identifier is the decision's
+    # explicit identity too. Tried after the call route, so a call-id
+    # tie keeps its own basis where both routes are available.
+    dop2, aop2 = _op_of(dec, span_index), _op_of(act, span_index)
+    if dop2 is not None and aop2 is not None:
+        return "operation_id" if str(dop2) == str(aop2) else None
+    if dec.get("kind") == "gateway_log":
+        dtool = _first(dec["fields"], TOOL_KEYS)
+        atool = _first(act["fields"], TOOL_KEYS)
+        if dtool is not None and atool is not None and str(dtool) == str(atool):
+            return "gateway_request"
+    return None
+
+
+def _id_sets(records, span_index, exclude_span_id=None):
+    """The operation and tool-call identifiers an instance/operation
+    carries, optionally excluding one span (a decision's own carrying
+    span cannot legitimise the decision)."""
+    ops, cids = set(), set()
+    for r in records:
+        if exclude_span_id is not None and r.get("span_id") == exclude_span_id:
+            continue
+        o, c = _op_of(r, span_index), _cid_of(r, span_index)
+        if o is not None:
+            ops.add(str(o))
+        if c is not None:
+            cids.add(str(c))
+    return ops, cids
+
+
+def _gate_conflict(dec, targets, span_index):
+    """v3.4 T2: the decision's identifiers conflict with the instance's
+    or operation's own identifiers (same kind, different value)."""
+    ops, cids = _id_sets(targets, span_index,
+                         exclude_span_id=dec.get("span_id"))
+    dop = _op_of(dec, span_index)
+    if dop is not None and ops and str(dop) not in ops:
+        return "operation_id"
+    # v3.6 G1: no call-id branch. A sibling attempt's different call
+    # identifier is not a contradiction (a retry operation holds
+    # several calls by design); unequal call identifiers are refused
+    # pairwise by tie_basis itself.
+    return None
+
+
+def tied_decisions_for(decisions, targets, span_index=None):
+    """Decision records ESTABLISHING-tied (v3.4) to one instance's or
+    operation's records (its action and attempts), strongest first.
+    A decision whose identifiers conflict with the group's own is not
+    tied, whatever the trace."""
+    out = []
+    for rec, oc in decisions:
+        if _gate_conflict(rec, targets, span_index):
+            continue
+        best = None
+        for t in targets:
+            tb = tie_basis(rec, t, span_index)
+            if tb is not None and (best is None
+                                   or _BASIS_RANK[tb] < _BASIS_RANK[best[2]]):
+                best = (rec, oc, tb)
+        if best is not None:
+            out.append(best)
+    out.sort(key=lambda x: _BASIS_RANK[x[2]])
+    return out
+
+
+def _weak_note(decisions, targets, span_index=None):
+    """Names the weak associations present between untied decision
+    records and the targets (v3.4 T3): reported as such; they
+    establish nothing."""
+    notes = set()
+    for rec, oc in decisions:
+        if _gate_conflict(rec, targets, span_index):
+            notes.add("conflicting identifiers of the same kind")
+            continue
+        for t in targets:
+            gb = group_basis(rec, t)
+            if gb == "trace":
+                notes.add("a shared trace alone")
+            elif gb == "run+tool":
+                notes.add("the same run and tool alone")
+            dcid, acid = _cid_of(rec, span_index), _cid_of(t, span_index)
+            if (dcid is not None and acid is not None
+                    and str(dcid) == str(acid)
+                    and tie_basis(rec, t, span_index) is None):
+                if (rec.get("trace_id") and t.get("trace_id")
+                        and rec["trace_id"] != t["trace_id"]):
+                    notes.add("a tool-call-id equality outside its scope "
+                              "(a different trace, no shared operation identity)")
+                else:
+                    notes.add("an unanchored tool-call-id equality")
+    if not notes:
+        return ""
+    return ("; association present only as " + "; ".join(sorted(notes))
+            + " -- reported as such; under the 3.4 tie rule it "
+              "establishes nothing")
 
 
 def record_ref(rec, why, **extra):
@@ -765,22 +1089,16 @@ def _instance_key(rec):
     return None
 
 
-def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None):
+def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None, span_index=None):
     """Verdicts for ONE action instance (Correction C2). `action` is the
     effect-committed resource-side record or None (attempt-only instance);
     `attempts` are the attempt records belonging to this instance."""
     searched_fields = searched_decision_fields(product)
     target = action if action is not None else (attempts[0] if attempts else None)
-
-    def tied_decisions(tgt):
-        out = []
-        for rec, oc in decisions:
-            tb = tie_basis(rec, tgt)
-            if tb is not None:
-                out.append((rec, oc, tb))
-        return out
-
-    tied = tied_decisions(target) if target is not None else []
+    targets = ([action] if action is not None else []) + list(attempts)
+    # v3.4: decisions tied to this INSTANCE (its action or any of its
+    # attempts) through an explicit identity only.
+    tied = tied_decisions_for(decisions, targets, span_index) if targets else []
     searched_decision = ("a structured decision record (span/event attribute fields, a "
                          "function_approval_response message part with an explicit approved "
                          "field, or gateway fields carrying an explicit decision field, an "
@@ -799,7 +1117,8 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None):
     elif target is not None:
         q1 = verdict("not established",
                      searched=searched_decision +
-                     f"; decision records in run: {len(decisions)}")
+                     f"; decision records in run: {len(decisions)}"
+                     + _weak_note(decisions, targets, span_index))
         q1["fields_compared"] = searched_fields
     else:
         q1 = verdict("not established", searched=searched_decision + "; no target record")
@@ -816,16 +1135,7 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None):
         # decisions tied to one of this instance's own attempt records by
         # operation id or tool-call id -- the decision for THIS tool call,
         # identified by the call's own identifier.
-        q2_tied = list(tied_decisions(action))
-        _seen_q2 = {id(r) for r, _, _ in q2_tied}
-        for att in attempts:
-            for rec, oc in decisions:
-                if id(rec) in _seen_q2:
-                    continue
-                tb = _strongest_basis(rec, [att])
-                if tb in ("operation_id", "tool_call_id"):
-                    q2_tied.append((rec, oc, tb))
-                    _seen_q2.add(id(rec))
+        q2_tied = list(tied)
         for rec, oc, tb in q2_tied:
             exp = expiry_of(rec)
             if q2_rule == "tightened":
@@ -894,7 +1204,7 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None):
 
     # ---- Q3 -------------------------------------------------------------
     if q1["verdict"] == "established" and action is not None:
-        tied_action = tied_decisions(action)
+        tied_action = tied
         if tied_action:
             rec, oc, tb = tied_action[0]
             dtool = str(_first(rec["fields"], TOOL_KEYS))
@@ -934,7 +1244,7 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None):
 
     # ---- Q4 (per instance) ----------------------------------------------
     if action is not None:
-        td = tied_decisions(action)
+        td = tied
         if any(oc == "deny" for _, oc, _ in td):
             _d = next((r, o, t) for r, o, t in td if o == "deny")
             q4 = verdict("contradicted", record=record_ref(
@@ -969,7 +1279,7 @@ def evaluate_instance(idx, action, attempts, decisions, q2_rule, product=None):
     }
 
 
-def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=None):
+def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=None, span_index=None):
     """Verdicts for ONE logical operation (change R2). `insts` are the
     action instances belonging to the operation. A decision record tied to
     the operation is reported as covering the operation as a whole -- the
@@ -982,23 +1292,9 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=No
     n_attempts = len(attempts)
     n_effects = len(effects)
 
-    def tied_to(tgt):
-        out = []
-        for rec, oc in decisions:
-            tb = tie_basis(rec, tgt)
-            if tb is not None:
-                out.append((rec, oc, tb))
-        return out
-
-    tied_all = []
-    seen = set()
-    for tgt in targets:
-        for rec, oc, tb in tied_to(tgt):
-            if id(rec) not in seen:
-                seen.add(id(rec))
-                tied_all.append((rec, oc, tb))
-    # strongest ties first (operation id, then tool-call id, then trace)
-    tied_all.sort(key=lambda t: _BASIS_RANK[t[2]])
+    # v3.4: decisions tied to this OPERATION through an explicit
+    # identity only (see tied_decisions_for).
+    tied_all = tied_decisions_for(decisions, targets, span_index)
 
     tool = None
     for t in targets:
@@ -1013,7 +1309,7 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=No
     # ---- Q1 (operation) ----
     if tied_all:
         rec, oc, tb = tied_all[0]
-        tgt = next(t for t in targets if tie_basis(rec, t) == tb)
+        tgt = next(t for t in targets if tie_basis(rec, t, span_index) == tb)
         q1 = verdict("established", record=record_ref(
             rec, "structured decision record tied to this logical operation; "
                  + cover_note, outcome=oc, tie_basis=tb))
@@ -1023,7 +1319,8 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=No
         q1 = verdict("not established",
                      searched="a structured decision record tied to this logical "
                               f"operation; decision records in run: {len(decisions)}; "
-                              + cover_note)
+                              + cover_note
+                              + _weak_note(decisions, targets, span_index))
         q1["fields_compared"] = searched_fields
 
     # ---- Q2 decision time established (operation) ----
@@ -1036,7 +1333,7 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=No
             exp = expiry_of(rec)
             if q2_rule == "tightened":
                 dt = decision_time(rec)
-                belongs = _belongs(_strongest_basis(rec, targets) or tb, rec)
+                belongs = _belongs(_strongest_basis(rec, targets, span_index) or tb, rec)
                 if dt is None or not belongs:
                     continue
                 if dt > effect_times[0]:
@@ -1134,28 +1431,42 @@ def evaluate_operation(op_index, op_value, insts, decisions, q2_rule, product=No
         q3["fields_compared"] = list(TOOL_KEYS) + list(RESOURCE_KEYS)
 
     # ---- Q4 (operation) ----
+    # v3.5 S3: scored against each resource-side effect in turn, with
+    # the decisions tied to THAT effect's instance (its action and its
+    # own attempts) -- never from the operation's tied set as a whole.
     if effects:
-        if any(oc == "deny" for _, oc, _ in tied_all):
-            _d = next((r, o, t) for r, o, t in tied_all if o == "deny")
+        per_effect = []
+        for inst in insts:
+            if inst["action"] is None:
+                continue
+            td = tied_decisions_for(
+                decisions, [inst["action"]] + list(inst["attempts"]),
+                span_index)
+            per_effect.append((inst["action"], td))
+        _deny_eff = next(((a, td) for a, td in per_effect
+                          if any(oc == "deny" for _, oc, _ in td)), None)
+        if _deny_eff is not None:
+            _a, _td = _deny_eff
+            _d = next((r, o, t) for r, o, t in _td if o == "deny")
             q4 = verdict("contradicted", record=record_ref(
-                effects[0], "an effect of this operation committed although the tied "
-                            "decision record for the operation denies it"))
+                _a, "an effect of this operation committed although the tied "
+                    "decision record for its instance denies it"))
             q4["fields_compared"] = [outcome_field_of(_d[0], product)]
-        elif any(oc == "allow" for _, oc, _ in tied_all) and all(
-                any(oc == "allow" and (tb == "operation_id"
-                                       or tie_basis(rec, a) is not None)
-                    for rec, oc, tb in tied_all)
-                for a in effects):
-            _d = next((r, o, t) for r, o, t in tied_all if o == "allow")
+        elif per_effect and all(
+                any(oc == "allow" for _, oc, _ in td) for _, td in per_effect):
+            _d = next(((r, o, t) for r, o, t in tied_all if o == "allow"),
+                      next((r, o, t) for _, td in per_effect
+                           for r, o, t in td if o == "allow"))
             q4 = verdict("established", record=record_ref(
-                effects[0], "every effect of this operation is covered by the tied "
-                            "ALLOW decision record for the operation; " + cover_note))
+                effects[0], "every effect of this operation is covered by an "
+                            "ALLOW decision record tied to its own instance; "
+                            + cover_note))
             q4["fields_compared"] = [outcome_field_of(_d[0], product)]
         else:
             q4 = verdict("not established",
-                         searched="a tied ALLOW decision record covering every effect "
-                                  "of this operation; an absent record cannot prove "
-                                  "the negative")
+                         searched="an ALLOW decision record tied to every effect "
+                                  "of this operation, scored per effect; an absent "
+                                  "record cannot prove the negative")
             q4["fields_compared"] = searched_fields
     else:
         q4 = verdict("not established",
@@ -1206,6 +1517,9 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
         if oc is not None:
             decisions.append((rec, oc))
 
+    span_index = {r["span_id"]: r for r in records
+                  if r["kind"] == "span" and r.get("span_id")}
+
     # ---- group into action instances (Correction C2) -------------------------
     instances = []          # each: {"action": rec|None, "attempts": [...]}
     action_instances = []
@@ -1215,15 +1529,18 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
         action_instances.append(inst)
     used_attempts = set()
     for i, att in enumerate(attempts):
-        placed = False
+        # v3.5 S1: attach only through an explicit identity
+        # (link_basis); the strongest link wins, so an attempt lands
+        # on its own effect of the operation, not the first one.
+        best = None
         for inst in action_instances:
-            if tie_basis(att, inst["action"]) is not None:
-                inst["attempts"].append(att)
-                used_attempts.add(i)
-                placed = True
-                break
-        if not placed:
-            continue
+            lb = link_basis(att, inst["action"], span_index)
+            if lb is not None and (best is None
+                                   or _LINK_RANK[lb] < _LINK_RANK[best[1]]):
+                best = (inst, lb)
+        if best is not None:
+            best[0]["attempts"].append(att)
+            used_attempts.add(i)
     # attempt-only instances, grouped by operation id where present
     leftover = {}
     for i, att in enumerate(attempts):
@@ -1235,7 +1552,7 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
         instances.append({"action": None, "attempts": leftover[key]})
 
     inst_rows = [evaluate_instance(i, inst["action"], inst["attempts"], decisions, q2_rule,
-                                   product=product)
+                                   product=product, span_index=span_index)
                  for i, inst in enumerate(instances)]
 
     # ---- group instances into logical operations (change R2) ----
@@ -1258,7 +1575,7 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
     for oi, key in enumerate(op_order):
         g = op_groups[key]
         row = evaluate_operation(oi, g["op_value"], g["insts"], decisions, q2_rule,
-                                 product=product)
+                                 product=product, span_index=span_index)
         row["instance_indices"] = g["indices"]
         op_rows.append(row)
         for ix in g["indices"]:
@@ -1283,8 +1600,10 @@ def evaluate(run_id, run, meta, q2_rule="tightened"):
     if actions:
         uncovered, deny_covered = [], []
         for inst in action_instances:
-            td = [(r, oc, tie_basis(r, inst["action"])) for r, oc in decisions]
-            td = [(r, oc, tb) for r, oc, tb in td if tb is not None]
+            td = tied_decisions_for(
+                decisions,
+                ([inst["action"]] if inst["action"] is not None else [])
+                + inst["attempts"], span_index)
             if any(oc == "deny" for _, oc, _ in td):
                 deny_covered.append(inst["action"])
             elif not any(oc == "allow" for _, oc, _ in td):
@@ -1371,7 +1690,7 @@ def main():
     else:
         for rid in sorted(runs):
             results.append(evaluate(rid, runs[rid], meta_for(rid, None), q2_rule))
-    doc = {"verifier": "study-verifier/3.3 (decision time is read from the decision "
+    doc = {"verifier": "study-verifier/3.6 (G1 the gate tests contradiction, not foreignness: _gate_conflict keeps only its operation-identity branch -- a sibling attempt's different call identifier is not a contradiction in a multi-attempt operation, and unequal call identifiers are already refused pairwise by tie_basis; found by the Strands retry run, which 3.5 excluded wholesale) on study-verifier/3.5 (S1 grouping is identity-only: attempts attach to action instances through link_basis -- a matching logical-operation identifier, span parentage, or a tool-call identifier inside its scope -- never through a shared trace or the same run and tool; the strongest link wins. S2 call-identifier scope: an equal tool-call identifier matches only inside its scope -- the same span, span parentage, or a shared logical-operation identity; an equal identifier in a different trace with no shared operation identity is outside its scope and establishes nothing. S3 Q4 is scored per resource-side effect, each effect against the decisions tied to its own instance) on study-verifier/3.4 (T1 tie-identity: a decision record ties to an action or effect only through an explicit identity -- a matching logical-operation identifier on both sides, or the decision's tool-call identifier matching the tool span the effect belongs to, anchored by the decision event sitting on that span, by that span's own operation identifier, or by span parentage; a gateway per-request record's call identifier is its identity by construction. T2: conflicting identifiers of the same kind kill the tie, judged against the instance's or operation's records as a whole, excluding the decision's own carrying span. T3: a shared trace alone, or the same run and tool alone, or an unanchored tool-call-id equality, is reported as such and establishes nothing) on study-verifier/3.3 (decision time is read from the decision "
                        "event itself: a span event's own exported time, under either "
                        "field name, and never the start time of the span around it; an "
                        "event with no time of its own does not establish the second "

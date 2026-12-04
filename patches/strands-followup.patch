@@ -1,0 +1,196 @@
+diff --git a/strands-py/src/strands/tools/executors/_executor.py b/strands-py/src/strands/tools/executors/_executor.py
+index e1fb331b0..71693accb 100644
+--- a/strands-py/src/strands/tools/executors/_executor.py
++++ b/strands-py/src/strands/tools/executors/_executor.py
+@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Any, Literal, cast
+ from opentelemetry import trace as trace_api
+ 
+ from ...hooks import AfterToolCallEvent, BeforeToolCallEvent
+-from ...interrupt import InterruptException
++from ...interrupt import Interrupt, InterruptException
+ from ...middleware.stages import ExecuteToolContext, ExecuteToolStage, MiddlewareInterruptResult
+ from ...telemetry.metrics import Trace
+ from ...telemetry.tracer import Tracer, get_tracer, serialize
+@@ -261,6 +261,18 @@ class ToolExecutor(abc.ABC):
+                     "content": [{"text": cancel_message}],
+                 }
+ 
++                if tracer is not None and ToolExecutor._is_agent(agent):
++                    cancel_context = ExecuteToolContext(
++                        agent=agent,
++                        tool=before_event.selected_tool,
++                        tool_use=dict(before_event.tool_use),  # type: ignore[arg-type]
++                        invocation_state=invocation_state,
++                        cancel_signal=cancel_signal,
++                        _interrupt_state=agent._interrupt_state,
++                        invocation_context=invocation_context,
++                    )
++                    _record_cancelled_tool_telemetry(cancel_context, tracer, cycle_span, cycle_trace, cancel_result)
++
+                 after_event, _ = await agent.hooks.invoke_callbacks_async(
+                     AfterToolCallEvent[LocalAgent](
+                         agent=agent,
+@@ -464,8 +476,10 @@ class ToolExecutor(abc.ABC):
+     ) -> AsyncGenerator[TypedEvent, None]:
+         """Execute a tool, recording its span and metrics under the current cycle.
+ 
+-        The ExecuteToolStage terminal records the telemetry, so it covers only the tool actually
+-        running: a hook cancel, a middleware short-circuit, or a background dispatch records none.
++        The ExecuteToolStage terminal records the telemetry for the tool actually running;
++        _stream records the span itself for a hook-cancelled call that resolved an interrupt,
++        since the chain never runs for it. A middleware short-circuit or a background dispatch
++        records none.
+ 
+         Args:
+             agent: The agent for which the tool is being executed.
+@@ -660,7 +674,7 @@ def _end_tool_telemetry(
+     """
+     result = result_event.tool_result if result_event is not None else None
+     if ToolExecutor._is_agent(ctx.agent):
+-        _trace_interrupt_resolutions(ctx, tracer, span)
++        _trace_interrupt_resolutions(cast("Agent", ctx.agent), ctx.tool_use, tracer, span)
+     tracer.end_tool_call_span(span, result, error=result_event.exception if result_event is not None else None)
+     if ToolExecutor._is_agent(ctx.agent):
+         if result is None:
+@@ -677,17 +691,44 @@ def _end_tool_telemetry(
+         cycle_trace.add_child(tool_trace)
+ 
+ 
+-def _trace_interrupt_resolutions(ctx: ExecuteToolContext, tracer: Tracer, span: Any) -> None:
+-    """Record each interrupt this tool call resolved as an event on its span.
++def _record_cancelled_tool_telemetry(
++    ctx: ExecuteToolContext, tracer: Tracer, cycle_span: Any, cycle_trace: Trace | None, result: ToolResult
++) -> None:
++    """Record the tool span for a call cancelled before the middleware chain ran.
++
++    The terminal never runs for a cancelled call, so _stream records the span itself: the
++    interrupt resolutions that led to the cancellation belong on the call's span, as they do
++    for an executed call. The span exists to carry those resolutions, so a cancellation with
++    no resolved interrupt tied to the call records nothing. No metrics are recorded, since
++    the tool did not run.
++    """
++    agent = cast("Agent", ctx.agent)
++    if not _resolved_interrupts(agent, ctx.tool_use):
++        return
++    span, _tool_trace = _start_tool_telemetry(ctx, tracer, cycle_span, cycle_trace)
++    _trace_interrupt_resolutions(agent, ctx.tool_use, tracer, span)
++    tracer.end_tool_call_span(span, result)
++
++
++def _resolved_interrupts(agent: "Agent", tool_use: ToolUse) -> list[Interrupt]:
++    """Return the resolved interrupts tied to this tool call.
+ 
+     Interrupt ids encode the tool call they belong to (see ToolContext._interrupt_id and
+     BeforeToolCallEvent._interrupt_id), so a prefix match ties a resolution to this call.
+     """
+-    tool_use_id = ctx.tool_use["toolUseId"]
++    tool_use_id = tool_use["toolUseId"]
+     prefixes = (f"v1:tool_call:{tool_use_id}:", f"v1:before_tool_call:{tool_use_id}:")
+-    for interrupt in cast("Agent", ctx.agent)._interrupt_state.interrupts.values():
+-        if interrupt.response is not None and interrupt.id.startswith(prefixes):
+-            tracer.trace_interrupt_resolution(span, ctx.tool_use, interrupt)
++    return [
++        interrupt
++        for interrupt in agent._interrupt_state.interrupts.values()
++        if interrupt.response is not None and interrupt.id.startswith(prefixes)
++    ]
++
++
++def _trace_interrupt_resolutions(agent: "Agent", tool_use: ToolUse, tracer: Tracer, span: Any) -> None:
++    """Record each interrupt this tool call resolved as an event on its span."""
++    for interrupt in _resolved_interrupts(agent, tool_use):
++        tracer.trace_interrupt_resolution(span, tool_use, interrupt)
+ 
+ 
+ def _accepts_var_kwargs(func: Callable[..., Any]) -> bool:
+diff --git a/strands-py/tests/strands/tools/executors/test_executor.py b/strands-py/tests/strands/tools/executors/test_executor.py
+index ade66886a..a424c1b46 100644
+--- a/strands-py/tests/strands/tools/executors/test_executor.py
++++ b/strands-py/tests/strands/tools/executors/test_executor.py
+@@ -577,6 +577,86 @@ async def test_executor_stream_with_trace_records_interrupt_resolution_on_denial
+     )
+ 
+ 
++@pytest.mark.asyncio
++async def test_executor_stream_with_trace_records_interrupt_resolution_on_hook_cancelled_denial(
++    executor, tracer, agent, tool_results, cycle_trace, cycle_span, invocation_state, alist
++):
++    tool_use = {"name": "weather_tool", "toolUseId": "test_tool_id", "input": {}}
++
++    interrupt = Interrupt(
++        id="v1:before_tool_call:test_tool_id:78714d6c-613c-5cf4-bf25-7037569941f9",
++        name="test_name",
++        reason="test reason",
++        response="denied",
++    )
++    agent._interrupt_state.interrupts[interrupt.id] = interrupt
++
++    def interrupt_callback(event):
++        response = event.interrupt("test_name", reason="test reason")
++        if response != "approve":
++            event.cancel_tool = "tool call not approved"
++
++    agent.hooks.add_callback(BeforeToolCallEvent, interrupt_callback)
++
++    stream = executor._stream_with_trace(agent, tool_use, tool_results, cycle_trace, cycle_span, invocation_state)
++
++    tru_events = await alist(stream)
++    exp_events = [
++        ToolCancelEvent(tool_use, "tool call not approved"),
++        ToolResultEvent(
++            {
++                "toolUseId": "test_tool_id",
++                "status": "error",
++                "content": [{"text": "tool call not approved"}],
++            },
++        ),
++    ]
++    assert tru_events == exp_events
++
++    tracer.trace_interrupt_resolution.assert_called_once_with(
++        tracer.start_tool_call_span.return_value, tool_use, interrupt
++    )
++    tracer.end_tool_call_span.assert_called_once_with(
++        tracer.start_tool_call_span.return_value,
++        {
++            "toolUseId": "test_tool_id",
++            "status": "error",
++            "content": [{"text": "tool call not approved"}],
++        },
++    )
++
++
++@pytest.mark.asyncio
++async def test_executor_stream_with_trace_records_no_interrupt_resolution_on_hook_cancel_without_interrupt(
++    executor, tracer, agent, tool_results, cycle_trace, cycle_span, invocation_state, alist
++):
++    tool_use = {"name": "weather_tool", "toolUseId": "test_tool_id", "input": {}}
++
++    def cancel_callback(event):
++        event.cancel_tool = "tool call cancelled by hook"
++
++    agent.hooks.add_callback(BeforeToolCallEvent, cancel_callback)
++
++    stream = executor._stream_with_trace(agent, tool_use, tool_results, cycle_trace, cycle_span, invocation_state)
++
++    tru_events = await alist(stream)
++    exp_events = [
++        ToolCancelEvent(tool_use, "tool call cancelled by hook"),
++        ToolResultEvent(
++            {
++                "toolUseId": "test_tool_id",
++                "status": "error",
++                "content": [{"text": "tool call cancelled by hook"}],
++            },
++        ),
++    ]
++    assert tru_events == exp_events
++
++    tracer.start_tool_call_span.assert_not_called()
++    tracer.trace_interrupt_resolution.assert_not_called()
++    tracer.end_tool_call_span.assert_not_called()
++
++
+ @pytest.mark.asyncio
+ async def test_executor_stream_tool_interrupt(executor, agent, tool_results, invocation_state, alist):
+     tool_use = {"name": "interrupt_tool", "toolUseId": "test_tool_id", "input": {}}

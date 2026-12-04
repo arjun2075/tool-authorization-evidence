@@ -1,0 +1,28 @@
+{
+ "events": [
+  {
+   "t": 1796213527.6163547,
+   "kind": "instrumentation",
+   "mode": "default: Instrumentation capability, InstrumentationSettings defaults (include_content=True)"
+  },
+  {
+   "t": 1796213528.063685,
+   "kind": "offered_tools",
+   "names": [
+    "effect.write",
+    "effect.write_alt"
+   ]
+  },
+  {
+   "t": 1796213528.1793904,
+   "kind": "agent_run_finished",
+   "final_output": "done"
+  }
+ ],
+ "run_id": "PYDANTIC-PREFLIGHT",
+ "surface": "pydantic-ai",
+ "config": "default",
+ "scenario": "S1",
+ "form": "none",
+ "scored": true
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "run_id": "STRANDS-recommended-S4",
+  "path": "STRANDS",
+  "config": "recommended",
+  "scenario": "S4",
+  "form": "none",
+  "scored": true
+ }
+]

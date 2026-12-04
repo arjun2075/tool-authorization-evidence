@@ -1,0 +1,15 @@
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/home/hatch/workspace/evidence-2026-12-02/arms/strands-pr-followup-s4/harness/pilot/verifier.py", line 1708, in <module>
+    main()
+  File "/home/hatch/workspace/evidence-2026-12-02/arms/strands-pr-followup-s4/harness/pilot/verifier.py", line 1668, in main
+    results.append(evaluate(rid, run, meta_for(rid, entry), q2_rule))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/evidence-2026-12-02/arms/strands-pr-followup-s4/harness/pilot/verifier.py", line 1556, in evaluate
+    row = evaluate_operation(oi, g["op_value"], g["insts"], decisions, q2_rule,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/evidence-2026-12-02/arms/strands-pr-followup-s4/harness/pilot/verifier.py", line 1438, in evaluate_operation
+    _d = next((r, o, t) for r, o, t in tied_all if o == "allow")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

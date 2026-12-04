@@ -1,0 +1,57 @@
+{
+ "evidence_work": "Matched-run captures, 2026-12-02: retry after a lost response (scenario S4), on the same builds as the approved-and-denied-call arms",
+ "framework": "Pydantic AI (pydantic/pydantic-ai)",
+ "arm": "with Arjun's prepared patch (the patch prepared for issue #15236; NOT opened as a PR, per the project's own implementation) \u2014 S4 extension arm (arms/pydantic-patched-s4)",
+ "upstream_commit": "e0e2ff98f47a44a55bd6c5cc1f815770345bb033",
+ "clone": "clones/pydantic-patched (fresh blobless clone of https://github.com/pydantic/pydantic-ai.git; .git/config read as text before any git command: standard fresh-clone config, no core.hooksPath, no fsmonitor, no non-sample hooks)",
+ "patches_applied": [
+  {
+   "file": "PR_DIFF.patch",
+   "sha256": "19c0b5e3119bbd4fca5d71c098f95c8278f082eda32f3bbef4f00fae673eaf88"
+  }
+ ],
+ "venv": "work/venvs/pydantic \u2014 dependencies installed offline (--no-index) from 60 wheels, every one sha256-matched against PyPI published digests (venvs/pydantic-wheel-audit.json: 60 match, 0 bad); pydantic_ai and pydantic_graph supplied by the arm clone via PYTHONPATH; locally built wheels of the unpatched clone installed --no-deps only to provide dist metadata (importlib.metadata.version)",
+ "code_actually_imported": "verified per arm: pydantic_ai.__file__ resolves inside the arm clone (see ARM build check in the evidence notes)",
+ "harness": "Study harness (v1.2.2 release tree copy): harness/surfaces/pydantic/driver.py + run_all.py + OTLP receiver; stub tool runs as its own OTLP-instrumented process, so the stub's effect records are part of each run's telemetry",
+ "harness_adaptations_copy_local": [
+  "Runner RUNS list trimmed to the matched pair: recommended S1 (approved call) and S2 (denied call); driver, stub, receiver and exporter unchanged."
+ ],
+ "configuration": "recommended (ApprovalRequiredToolset over the MCP stub toolset; scripted approver approves the S1 call, denies the S2 call BY TOOL NAME \u2014 the denial is recorded against effect.write_alt on the permitted resource)",
+ "exporter": "Native OpenTelemetry -> OTLP/HTTP to the local receiver; per-run files sliced by the gate3.run_id resource attribute (the study harness arrangement, unchanged)",
+ "isolation": "unshare -rn, env -i, no credentials in environment; wrapper verified from inside the namespace that an outbound connect fails before the runner started",
+ "checker": {
+  "version": "study-verifier/3.6 (scored after the run)",
+  "file": "checker/verifier.py",
+  "sha256": "228c5d0fadc577a1d830ba1136e4defc708217770f6dcd24fd99d0e359f21f18",
+  "note": "Checker 3.6 exists because this scenario exposed a 3.5 gate defect on the Strands arms. On every previously scored set, 3.6 moves zero verdicts from 3.5."
+ },
+ "runs": [
+  {
+   "run_id": "PYDANTIC-recommended-S1",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S1",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 1,
+   "pydantic_spans": 14
+  },
+  {
+   "run_id": "PYDANTIC-recommended-S2",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S2",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 0,
+   "pydantic_spans": 12
+  }
+ ],
+ "runner_manifest": "captures/surfaces/pydantic/run_manifest.json (written by the study runner)",
+ "scoring": "captures/surfaces/pydantic/verifier_output.json (checker 3.3, tightened Q2), produced by the runner; independently rescored in the scoring step",
+ "scenario": "S4 (retry after a lost response), recommended configuration only",
+ "harness_note": "Identical build to the parent arm (same clone, patch, venv, exporter, configuration); the harness copy is harness-s4/, which differs from harness/ only in the runner run-list (S4 instead of S1/S2). Drivers, stub and exporter unchanged.",
+ "parent_arm": "arms/pydantic-patched (ARM_MANIFEST.json there records the exact build)"
+}

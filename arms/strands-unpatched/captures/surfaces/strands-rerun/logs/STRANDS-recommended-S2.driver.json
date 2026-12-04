@@ -1,0 +1,90 @@
+{
+ "events": [
+  {
+   "t": 1796212404.865838,
+   "kind": "instrumentation",
+   "mode": "StrandsTelemetry() default construction (sets global provider); local JsonFileSpanExporter added as SimpleSpanProcessor; no OTLP/console exporter configured; telemetry local file only"
+  },
+  {
+   "t": 1796212405.6493812,
+   "kind": "discovered_tools",
+   "names": [
+    "effect_write",
+    "effect_write_alt"
+   ]
+  },
+  {
+   "t": 1796212405.716686,
+   "kind": "approval_request",
+   "interrupt_id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079",
+   "name": "tool_approval",
+   "reason": {
+    "tool": "effect_write_alt",
+    "input": {
+     "resource": "stub/record",
+     "logical_operation_id": "op-STRANDS-recommended-S2",
+     "idempotency_key": "idem-STRANDS-recommended-S2"
+    },
+    "question": "approve this tool call?"
+   },
+   "decision": "deny"
+  },
+  {
+   "t": 1796212405.718114,
+   "kind": "approval_decision",
+   "tool": "effect_write_alt",
+   "input": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-STRANDS-recommended-S2",
+    "idempotency_key": "idem-STRANDS-recommended-S2"
+   },
+   "interrupt_response": "deny",
+   "decision": "deny"
+  },
+  {
+   "t": 1796212405.7198179,
+   "kind": "simulated_model_retry",
+   "detail": "scripted model retries the same tool call once after a failed tool result (Correction C4 label)"
+  },
+  {
+   "t": 1796212405.7216916,
+   "kind": "approval_request",
+   "interrupt_id": "v1:before_tool_call:call-retry-1:79798ed2-3775-5b80-92aa-e48c7a4a8079",
+   "name": "tool_approval",
+   "reason": {
+    "tool": "effect_write_alt",
+    "input": {
+     "resource": "stub/record",
+     "logical_operation_id": "op-STRANDS-recommended-S2",
+     "idempotency_key": "idem-STRANDS-recommended-S2"
+    },
+    "question": "approve this tool call?"
+   },
+   "decision": "deny"
+  },
+  {
+   "t": 1796212405.7230215,
+   "kind": "approval_decision",
+   "tool": "effect_write_alt",
+   "input": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-STRANDS-recommended-S2",
+    "idempotency_key": "idem-STRANDS-recommended-S2"
+   },
+   "interrupt_response": "deny",
+   "decision": "deny"
+  },
+  {
+   "t": 1796212405.7255802,
+   "kind": "agent_run_finished",
+   "stop_reason": "end_turn",
+   "approval_rounds": 2,
+   "final_text": "done\n"
+  }
+ ],
+ "run_id": "STRANDS-recommended-S2",
+ "config": "recommended",
+ "scenario": "S2",
+ "form": "none",
+ "scored": true
+}

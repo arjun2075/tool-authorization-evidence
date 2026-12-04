@@ -8,6 +8,118 @@ rescored checker outputs beside the earlier ones, which are
 themselves unchanged. Release v1.2.1 replaces those rescored outputs
 with regenerated ones under the corrected checker's own version
 string; every verdict is unchanged, as its section states.
+Release v1.3.0 is a further exception, of a different kind: a
+negative control showed that checker 3.3 could tie a decision
+record to the effect of a different call, and checkers 3.4 to 3.6
+correct the checker's own linking, grouping and coverage rules.
+The rescoring under 3.4 to 3.6 changes eight verdict cells in the
+previously released outputs, each listed in its section. The
+earlier outputs are unchanged and remain beside the new ones.
+
+## v1.3.0 — 4 December 2026
+
+Checker 3.6, with 3.5, 3.4 and 3.3 preserved beside it; seven
+negative controls; the matched-run arms for Pydantic AI and
+Strands; and two further patches.
+
+### Checker versions 3.4, 3.5 and 3.6
+
+Three corrections to the checker itself, each stated in the
+preserved checker's own header. Checker 3.4 ties a decision to an
+action or an effect only through explicit identity: a matching
+logical-operation identifier, or a tool-call identifier anchored
+by the decision event sitting on that call's span, that span's
+operation identifier, or span parentage; a gateway's per-request
+records carry their call identifier by construction. A shared
+trace alone never ties, and where two records give conflicting
+values of the same identifier kind the tie fails. Associations
+short of identity are reported as weak associations, not used.
+Checker 3.5 applies the same identity rule to the grouping of
+attempts and effects into a logical operation, and scores Q4 per
+effect: every effect must be covered by a tied approval, and an
+effect covered by a tied denial contradicts Q4. Checker 3.6
+corrects the conflict gate, which under 3.5 excluded every
+decision in a run whose attempts legitimately carry different
+call identifiers (the retry scenario): the gate now tests
+contradiction, not foreignness. Between 3.5 and 3.6 no verdict
+changes in any previously scored set. The checker's suite still
+passes 72 of 72 checks.
+
+### Negative controls
+
+The seven controls (`controls/`, with their construction README)
+are assembled from real records of the matched runs so that a
+denial for one call sits beside the effect of a different call —
+in one trace, across traces, and with the identifiers removed.
+Under 3.3 the two mismatched controls show the fault: the other
+call's operation reports Q1 established and Q4 contradicted.
+Under 3.4, 3.5 and 3.6 the association is withheld in every
+control, while the denial still establishes Q1 for its own call's
+operation. The 3.3 and 3.4 control outputs were scored when only
+some of the controls existed; they are stored for the record (see
+REPRODUCE.md).
+
+### Rescoring
+
+Every previously released capture set was rescored under 3.4,
+3.5 and 3.6 under the tightened rule, with the new outputs beside
+the earlier ones. Against 3.3, eight verdict cells change, all of
+them falls: the run-level verdict falls from established to mixed
+in five cells — Q1 and Q3 for the pilot's delegation run
+(A-recommended-S6), Q1 for the ADK positive control's S3 Form A
+run, and Q1 for each of the two Pydantic AI end-to-end runs — and
+one operation-level Q1 falls from established to not established
+in three runs: the second presentation in the ADK S3 Form A run,
+and one operation in each Pydantic AI end-to-end run. No other
+verdict in the previously released sets changes.
+
+### Matched-run arms
+
+The arms (`arms/`) hold, for Pydantic AI and for Strands, the
+same approved-call and denied-call runs on the unpatched
+framework and on the framework with the prepared patch applied,
+each arm with its manifest recording the exact build. Under 3.6
+the unpatched arms establish nothing. With the patch, the
+Pydantic AI arm's denied run establishes Q1 and its approved run
+establishes Q4 (Q1 to Q3 mixed); the Strands arm's approved run
+establishes Q1, Q3 and Q4, and its denied run establishes
+nothing — a denial the hook consumes by cancelling the tool
+creates no span to carry the event. The three Strands arms also
+preserve their first run's captures (`captures-step1/`), taken
+before the harness exporter wrote each span event's own time;
+verdicts under 3.4 are identical across the two generations.
+
+### Timing and follow-up
+
+Two further Strands arms and patches cover the two changes that
+followed the first patch. The timing change
+(`patches/strands-timing.patch`, arm `strands-pr-timing`)
+records the resolution event when the tool span starts instead
+of when it ends: in the approved run the event now precedes the
+stub's effect, and the run establishes all four questions; the
+denied run is unchanged. The follow-up change
+(`patches/strands-followup.patch`, arm `strands-pr-followup`)
+records the resolution for a hook-cancelled denial when the
+cancelled call resolved an interrupt: its denied run establishes
+Q1.
+
+### Retry arms
+
+The retry arms (scenario S4, a retry after a lost response;
+ground truth in every S4 run is two attempts and two effects of
+one logical operation) close the set. Under 3.6 the patched
+Pydantic AI arm establishes all four questions at operation
+level; the Strands arms with the patch, and with the patch and
+the follow-up, establish Q1, Q3 and Q4 but not Q2 — their event
+is recorded at span end, and the timing change was not part of
+the S4 arms.
+
+### Reproduction and citation
+
+`verify_reproduction.py` now covers the new outputs as it covers
+the earlier ones: 149 stored outputs in all, each reproduced by
+its own checker. `CITATION.cff` names this version, and its
+abstract gives the stored-output count as it now stands.
 
 ## v1.2.1 — 1 December 2026
 

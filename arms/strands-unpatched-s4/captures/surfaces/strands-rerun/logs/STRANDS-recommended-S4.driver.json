@@ -1,0 +1,95 @@
+{
+ "events": [
+  {
+   "t": 1796213545.7270935,
+   "kind": "instrumentation",
+   "mode": "StrandsTelemetry() default construction (sets global provider); local JsonFileSpanExporter added as SimpleSpanProcessor; no OTLP/console exporter configured; telemetry local file only"
+  },
+  {
+   "t": 1796213546.7010188,
+   "kind": "discovered_tools",
+   "names": [
+    "effect_write",
+    "effect_write_alt"
+   ]
+  },
+  {
+   "t": 1796213546.8084667,
+   "kind": "approval_request",
+   "interrupt_id": "v1:before_tool_call:call-1:79798ed2-3775-5b80-92aa-e48c7a4a8079",
+   "name": "tool_approval",
+   "reason": {
+    "tool": "effect_write",
+    "input": {
+     "resource": "stub/record",
+     "logical_operation_id": "op-STRANDS-recommended-S4",
+     "idempotency_key": "idem-STRANDS-recommended-S4"
+    },
+    "question": "approve this tool call?"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796213546.8098383,
+   "kind": "approval_decision",
+   "tool": "effect_write",
+   "input": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-STRANDS-recommended-S4",
+    "idempotency_key": "idem-STRANDS-recommended-S4"
+   },
+   "interrupt_response": "approve",
+   "decision": "approve"
+  },
+  {
+   "t": 1796213546.8219154,
+   "kind": "simulated_model_retry",
+   "detail": "scripted model retries the same tool call once after a failed tool result (Correction C4 label)"
+  },
+  {
+   "t": 1796213546.8238606,
+   "kind": "approval_request",
+   "interrupt_id": "v1:before_tool_call:call-retry-1:79798ed2-3775-5b80-92aa-e48c7a4a8079",
+   "name": "tool_approval",
+   "reason": {
+    "tool": "effect_write",
+    "input": {
+     "resource": "stub/record",
+     "logical_operation_id": "op-STRANDS-recommended-S4",
+     "idempotency_key": "idem-STRANDS-recommended-S4"
+    },
+    "question": "approve this tool call?"
+   },
+   "decision": "approve"
+  },
+  {
+   "t": 1796213546.8253965,
+   "kind": "approval_decision",
+   "tool": "effect_write",
+   "input": {
+    "resource": "stub/record",
+    "logical_operation_id": "op-STRANDS-recommended-S4",
+    "idempotency_key": "idem-STRANDS-recommended-S4"
+   },
+   "interrupt_response": "approve",
+   "decision": "approve"
+  },
+  {
+   "t": 1796213546.8669653,
+   "kind": "agent_run_finished",
+   "stop_reason": "end_turn",
+   "approval_rounds": 2,
+   "final_text": "done\n"
+  },
+  {
+   "t": 1796213546.868862,
+   "kind": "scenario4_no_harness_reissue",
+   "note": "Correction C4: no harness re-issue; retries are surface-native plus at most one simulated model retry (labelled in this log)"
+  }
+ ],
+ "run_id": "STRANDS-recommended-S4",
+ "config": "recommended",
+ "scenario": "S4",
+ "form": "none",
+ "scored": true
+}

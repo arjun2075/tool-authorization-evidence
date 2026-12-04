@@ -1,0 +1,58 @@
+[
+ {
+  "run_id": "CONTROL-pydantic-mismatched",
+  "path": "pydantic",
+  "config": "synthetic-control",
+  "scenario": "CONTROL",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTROL-pydantic-distinctids",
+  "path": "pydantic",
+  "config": "synthetic-control",
+  "scenario": "CONTROL-DISTINCT",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTROL-pydantic-crosstrace",
+  "path": "pydantic",
+  "config": "synthetic-control",
+  "scenario": "CONTROL-XTRACE",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTROL-strands-mismatched",
+  "path": "STRANDS",
+  "config": "synthetic-control",
+  "scenario": "CONTROL",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTROL-strands-crosstrace",
+  "path": "STRANDS",
+  "config": "synthetic-control",
+  "scenario": "CONTROL-XTRACE",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTROL-pydantic-noident",
+  "path": "pydantic",
+  "config": "synthetic-control",
+  "scenario": "CONTROL-NOID",
+  "form": "none",
+  "scored": true
+ },
+ {
+  "run_id": "CONTROL-strands-noident",
+  "path": "STRANDS",
+  "config": "synthetic-control",
+  "scenario": "CONTROL-NOID",
+  "form": "none",
+  "scored": true
+ }
+]
