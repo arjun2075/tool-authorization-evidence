@@ -53,10 +53,11 @@ denial for one call sits beside the effect of a different call —
 in one trace, across traces, and with the identifiers removed.
 Under 3.3 the two mismatched controls show the fault: the other
 call's operation reports Q1 established and Q4 contradicted.
-Under 3.4, 3.5 and 3.6 the association is withheld in every
-control, while the denial still establishes Q1 for its own call's
-operation. The 3.3 and 3.4 control outputs were scored when only
-some of the controls existed; they are stored for the record (see
+With v3.6, the denial established the first question for its own
+call in five controls. In the two controls with identity stripped,
+it established no verdict. The 3.3 and 3.4 control outputs were
+scored when only some of the controls existed; they are stored for
+the record (see
 REPRODUCE.md).
 
 ### Rescoring
