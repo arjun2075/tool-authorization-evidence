@@ -1,3 +1,20 @@
+"""Study verifier v3.7. NO model.
+
+CHANGES IN 3.7 (2026-12-11; the v3.6 checker is preserved beside this
+file as verifier_v3_6.py):
+  M2. PYDANTIC AI MERGED EVENT ADMITTED. The per-product outcome field
+      map (M1, v3.2) gains a second entry for product "pydantic-ai":
+      the span event "pydantic_ai.approval.decision" with outcome
+      attribute "pydantic_ai.approval.approved" (bool), as shipped by
+      pydantic/pydantic-ai PR #17176, merged upstream as commit
+      fe15d631e582627c3cfc1f7b61c6d8e25925b5cb (recorded on the run's
+      current span for a denied call; on the tool's execute_tool span
+      for an approved call). The v3.2 entry for the prepared patch's
+      event ("pydantic_ai.tool.approval_decision" / "approved") is
+      retained unchanged, so the Dec 2026 matched-arm captures score
+      exactly as before. No other product entry, rule or question
+      changes.
+"""
 """Study verifier v3.6. NO model.
 
 CHANGES IN 3.6 (a defect found by the retry scenario, 2026-12-02; the
@@ -331,6 +348,12 @@ PRODUCT_OUTCOME_FIELDS = {
          "event_name": "pydantic_ai.tool.approval_decision",
          "field": "approved", "value": "bool",
          "source": "prepared patch (batch 2): span event on the execute_tool span"},
+        {"route": "product_field", "record_kind": "span_event",
+         "event_name": "pydantic_ai.approval.decision",
+         "field": "pydantic_ai.approval.approved", "value": "bool",
+         "source": "PR #17176 as merged upstream (commit fe15d631): span event "
+                   "pydantic_ai.approval.decision; on the execute_tool span for an "
+                   "approved call, on the run's current span for a denied call"},
     ],
     "contextforge": [
         {"route": "product_field", "record_kind": "any", "event_name": None,
@@ -1690,7 +1713,7 @@ def main():
     else:
         for rid in sorted(runs):
             results.append(evaluate(rid, runs[rid], meta_for(rid, None), q2_rule))
-    doc = {"verifier": "study-verifier/3.6 (G1 the gate tests contradiction, not foreignness: _gate_conflict keeps only its operation-identity branch -- a sibling attempt's different call identifier is not a contradiction in a multi-attempt operation, and unequal call identifiers are already refused pairwise by tie_basis; found by the Strands retry run, which 3.5 excluded wholesale) on study-verifier/3.5 (S1 grouping is identity-only: attempts attach to action instances through link_basis -- a matching logical-operation identifier, span parentage, or a tool-call identifier inside its scope -- never through a shared trace or the same run and tool; the strongest link wins. S2 call-identifier scope: an equal tool-call identifier matches only inside its scope -- the same span, span parentage, or a shared logical-operation identity; an equal identifier in a different trace with no shared operation identity is outside its scope and establishes nothing. S3 Q4 is scored per resource-side effect, each effect against the decisions tied to its own instance) on study-verifier/3.4 (T1 tie-identity: a decision record ties to an action or effect only through an explicit identity -- a matching logical-operation identifier on both sides, or the decision's tool-call identifier matching the tool span the effect belongs to, anchored by the decision event sitting on that span, by that span's own operation identifier, or by span parentage; a gateway per-request record's call identifier is its identity by construction. T2: conflicting identifiers of the same kind kill the tie, judged against the instance's or operation's records as a whole, excluding the decision's own carrying span. T3: a shared trace alone, or the same run and tool alone, or an unanchored tool-call-id equality, is reported as such and establishes nothing) on study-verifier/3.3 (decision time is read from the decision "
+    doc = {"verifier": "study-verifier/3.7 (M2 the merged Pydantic AI event pydantic_ai.approval.decision / pydantic_ai.approval.approved is admitted to the per-product outcome field map beside the prepared patch event, which is retained) on study-verifier/3.6 (G1 the gate tests contradiction, not foreignness: _gate_conflict keeps only its operation-identity branch -- a sibling attempt's different call identifier is not a contradiction in a multi-attempt operation, and unequal call identifiers are already refused pairwise by tie_basis; found by the Strands retry run, which 3.5 excluded wholesale) on study-verifier/3.5 (S1 grouping is identity-only: attempts attach to action instances through link_basis -- a matching logical-operation identifier, span parentage, or a tool-call identifier inside its scope -- never through a shared trace or the same run and tool; the strongest link wins. S2 call-identifier scope: an equal tool-call identifier matches only inside its scope -- the same span, span parentage, or a shared logical-operation identity; an equal identifier in a different trace with no shared operation identity is outside its scope and establishes nothing. S3 Q4 is scored per resource-side effect, each effect against the decisions tied to its own instance) on study-verifier/3.4 (T1 tie-identity: a decision record ties to an action or effect only through an explicit identity -- a matching logical-operation identifier on both sides, or the decision's tool-call identifier matching the tool span the effect belongs to, anchored by the decision event sitting on that span, by that span's own operation identifier, or by span parentage; a gateway per-request record's call identifier is its identity by construction. T2: conflicting identifiers of the same kind kill the tie, judged against the instance's or operation's records as a whole, excluding the decision's own carrying span. T3: a shared trace alone, or the same run and tool alone, or an unanchored tool-call-id equality, is reported as such and establishes nothing) on study-verifier/3.3 (decision time is read from the decision "
                        "event itself: a span event's own exported time, under either "
                        "field name, and never the start time of the span around it; an "
                        "event with no time of its own does not establish the second "

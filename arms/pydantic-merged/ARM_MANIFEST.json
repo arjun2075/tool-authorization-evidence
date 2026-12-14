@@ -1,0 +1,50 @@
+{
+ "evidence_work": "Shipped-event captures, 2026-12-11: an approved call, a denied call and a retry on the merged upstream code that first shipped the decision event",
+ "framework": "Pydantic AI (pydantic/pydantic-ai)",
+ "arm": "upstream main at the merge commit of the decision-event change (pull request 17176, merged as commit fe15d631e582627c3cfc1f7b61c6d8e25925b5cb); pydantic-ai-slim 2.80.1.dev217+fe15d631e5. No prepared patch: the event pydantic_ai.approval.decision is the framework's own shipped event.",
+ "configuration": "recommended (ApprovalRequiredToolset over the MCP stub toolset; scripted approver approves the S1 call, denies the S2 call, and approves both S4 attempts)",
+ "exporter": "Native OpenTelemetry -> OTLP/HTTP to the local receiver; per-run files sliced by the gate3.run_id resource attribute (the study harness arrangement, unchanged)",
+ "isolation": "unshare -rn, env -i, no credentials in environment; wrapper verified from inside the namespace that an outbound connect fails before the runner started",
+ "checker": {
+  "version": "study-verifier/3.7",
+  "file": "checker/verifier.py",
+  "sha256": "bb2699b90802b46048e497cf60546fc2b47f09d524c1b25cf208a187a0d67720"
+ },
+ "runs": [
+  {
+   "run_id": "PYDANTIC-recommended-S1",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S1",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 1,
+   "pydantic_spans": 14
+  },
+  {
+   "run_id": "PYDANTIC-recommended-S2",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S2",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 0,
+   "pydantic_spans": 11
+  },
+  {
+   "run_id": "PYDANTIC-recommended-S4",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 2,
+   "pydantic_spans": 23
+  }
+ ],
+ "runner_manifest": "captures/surfaces/pydantic/run_manifest.json (written by the study runner)",
+ "scoring": "captures/surfaces/pydantic/verifier_output.json (checker 3.7, tightened Q2), produced by the runner; the same output is stored beside it as verifier_output_v3.7.json"
+}

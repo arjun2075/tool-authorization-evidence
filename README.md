@@ -16,10 +16,10 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
 
 ## Layout
 
-- `checker/` — the checker (`verifier.py`, v3.6; the v3.5, v3.4
+- `checker/` — the checker (`verifier.py`, v3.7; the v3.6, v3.5, v3.4
   and v3.3 checkers, the v3.2 checker
   as first released, and the v3.1 and v3.0 checkers, are preserved
-  beside it as `verifier_v3_5.py`, `verifier_v3_4.py`,
+  beside it as `verifier_v3_6.py`, `verifier_v3_5.py`, `verifier_v3_4.py`,
   `verifier_v3_3.py`, `verifier_v3_2.py`, `verifier_v3_1.py` and
   `verifier_v3_0.py`), its test suite
   (`verifier_tests.py`) and the recorded test results
@@ -68,17 +68,25 @@ LlamaIndex 0.14.26, ContextForge 1.1.0, Cerbos 0.58.0, Topaz 0.33.28.
   captures of the Strands pull request as opened, scored the same way),
   `pydantic-positive-control/` (end-to-end captures of the patched
   Pydantic AI framework — approved and denied runs — with their driver
-  scripts and report) and `strands-followup/` (the captures of the
+  scripts and report), `pydantic-merged-mutation/` (release v1.4.0:
+  the merged-commit captures with the retry attempt's approval event
+  removed, with a note of what the mutation shows) and `strands-followup/` (the captures of the
   prepared Strands follow-up for the hook-cancelled denial, with its
   status note, test output and diff). The captured logs and telemetry
-  contain the paths of the machine they were recorded on.
+  contain the paths of the machine they were recorded on; the
+  capture sets added in release v1.4.0 carry two working-directory
+  prefixes.
 - `arms/` — the matched-run arms (release v1.3.0): for Pydantic AI
   and for Strands, the same approved-call and denied-call runs, and
   the retry-scenario runs, on the unpatched framework and on the
   framework with the prepared patch applied (for Strands also with
   the timing change and with the follow-up change). Each arm carries
   a manifest recording the exact build its captures ran on, and its
-  captures carry the checker's stored outputs.
+  captures carry the checker's stored outputs. Release v1.4.0 adds
+  two further Pydantic AI arms: the same approved-call, denied-call
+  and retry runs on the framework as it shipped its own decision
+  event, at the merged commit (`pydantic-merged/`) and in release
+  2.81.0 (`pydantic-release/`).
 - `controls/` — the seven negative controls (release v1.3.0):
   telemetry assembled from real records of the matched runs so that
   a denial for one call sits beside the effect of a different call,
@@ -108,11 +116,14 @@ Version 3.3 supersedes 3.2 because 3.2 took a decision event's time
 from the span around it; version 3.3 reads the time from the event
 itself, and its version string is in plain terms. Versions 3.4 to
 3.6 correct the checker's own linking, grouping and coverage
-rules; each preserved checker's header states its correction. The
+rules; each preserved checker's header states its correction.
+Version 3.7 adds the field map for the shipped Pydantic AI
+decision event and changes no rule. The
 records added in release v1.3.0 were edited the same way: the arm
 manifests' description fields and the negative controls' README
 describe the runs in the study's own terms, and no data value in
-them was changed.
+them was changed. The records added in release v1.4.0 were edited
+the same way.
 
 ## What is not here
 

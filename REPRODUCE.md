@@ -1,10 +1,11 @@
 # Reproducing the checker outputs
 
-The current checker (`checker/verifier.py`, v3.6, Python 3, standard
+The current checker (`checker/verifier.py`, v3.7, Python 3, standard
 library only, no model) reads a telemetry directory and writes a JSON
-verdict file. The v3.5, v3.4 and v3.3 checkers, the v3.2 checker as
+verdict file. The v3.6, v3.5, v3.4 and v3.3 checkers, the v3.2 checker as
 first released, and the v3.1 and
-v3.0 checkers, are preserved beside it as `checker/verifier_v3_5.py`,
+v3.0 checkers, are preserved beside it as `checker/verifier_v3_6.py`,
+`checker/verifier_v3_5.py`,
 `checker/verifier_v3_4.py`, `checker/verifier_v3_3.py`,
 `checker/verifier_v3_2.py`,
 `checker/verifier_v3_1.py` and `checker/verifier_v3_0.py`, and each
@@ -17,6 +18,10 @@ as `*_v3.3.json`; they sit beside the v3.2 outputs. Release v1.3.0
 corrected the checker's tie, grouping and coverage rules (3.4 to
 3.6) and rescored every capture set again; the `*_v3.4.json`,
 `*_v3.5.json` and `*_v3.6.json` outputs sit beside the earlier ones.
+Release v1.4.0 added checker 3.7 (the field map for the shipped
+Pydantic AI decision event; no rule changes), rescored the Pydantic
+AI main-study captures with it, and added the shipped-event arms
+and the mutation fixture, each scored with 3.7.
 
 ```
 python3 checker/verifier.py <telemetry_dir> <out.json> <runs_index.json> <rule>
@@ -54,8 +59,12 @@ v3.3 output of every set that carries a v3.2 output; the v3.4, v3.5
 and v3.6 output of every set that carries a v3.3 output (the pilot
 under the tightened rule only); the recorded and rescored outputs of
 every matched-run arm in `arms/`, including the first-generation
-captures the three Strands arms preserve; and the negative controls'
-v3.5 and v3.6 outputs (149 stored
+captures the three Strands arms preserve; the negative controls'
+v3.5 and v3.6 outputs; the v3.7 rescoring of the Pydantic AI
+main-study captures; the recorded outputs of the two shipped-event
+arms added in release v1.4.0 (`arms/pydantic-merged/` and
+`arms/pydantic-release/`); and the mutation fixture's outputs
+(`captures/pydantic-merged-mutation/`) (156 stored
 outputs in all) — and reports PASS/FAIL per file. It needs no network
 and writes only to a temporary directory.
 

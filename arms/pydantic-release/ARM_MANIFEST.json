@@ -1,0 +1,50 @@
+{
+ "evidence_work": "Shipped-event captures, 2026-12-14: an approved call, a denied call and a retry on the numbered release that shipped the decision event",
+ "framework": "Pydantic AI (pydantic/pydantic-ai)",
+ "arm": "release 2.81.0 of pydantic-ai-slim, installed from the PyPI wheel pydantic_ai_slim-2.81.0-py3-none-any.whl (SHA-256 986c1049df24ea0a7719c7f8bd3c8c63b8e2e4fc9cfe4dfa1258e5c8e71b7a73, matching the digest PyPI publishes) in a fresh environment; the imported version was verified as exactly 2.81.0. The event pydantic_ai.approval.decision is the framework's own shipped event.",
+ "configuration": "recommended (ApprovalRequiredToolset over the MCP stub toolset; scripted approver approves the S1 call, denies the S2 call, and approves both S4 attempts)",
+ "exporter": "Native OpenTelemetry -> OTLP/HTTP to the local receiver; per-run files sliced by the gate3.run_id resource attribute (the study harness arrangement, unchanged)",
+ "isolation": "unshare -rn, env -i, no credentials in environment; wrapper verified from inside the namespace that an outbound connect fails before the runner started",
+ "checker": {
+  "version": "study-verifier/3.7",
+  "file": "checker/verifier.py",
+  "sha256": "bb2699b90802b46048e497cf60546fc2b47f09d524c1b25cf208a187a0d67720"
+ },
+ "runs": [
+  {
+   "run_id": "PYDANTIC-recommended-S1",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S1",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 1,
+   "pydantic_spans": 14
+  },
+  {
+   "run_id": "PYDANTIC-recommended-S2",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S2",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 0,
+   "pydantic_spans": 11
+  },
+  {
+   "run_id": "PYDANTIC-recommended-S4",
+   "path": "pydantic",
+   "config": "recommended",
+   "scenario": "S4",
+   "form": "none",
+   "scored": true,
+   "driver_exit_code": 0,
+   "gt_records": 2,
+   "pydantic_spans": 23
+  }
+ ],
+ "runner_manifest": "captures/surfaces/pydantic/run_manifest.json (written by the study runner; its surface string names the merged-commit build the harness was prepared for \u2014 the code imported in this arm was the 2.81.0 release wheel recorded above)",
+ "scoring": "captures/surfaces/pydantic/verifier_output.json (checker 3.7, tightened Q2), produced by the runner; an independent rescoring with the same checker is stored beside it as verifier_output_v3.7.json and agrees in every verdict"
+}

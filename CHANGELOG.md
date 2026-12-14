@@ -12,9 +12,74 @@ Release v1.3.0 is a further exception, of a different kind: a
 negative control showed that checker 3.3 could tie a decision
 record to the effect of a different call, and checkers 3.4 to 3.6
 correct the checker's own linking, grouping and coverage rules.
-The rescoring under 3.4 to 3.6 changes eight verdict cells in the
-previously released outputs, each listed in its section. The
+The rescoring under 3.4 to 3.6 changes ten verdict cells in the
+previously released outputs, each listed in its section. (Release
+v1.4.0 corrects the count given here and in the v1.3.0 section
+when they were first published: eight was wrong; the correct
+count is ten, five at run level and five at operation level.
+No verdict itself changes.) The
 earlier outputs are unchanged and remain beside the new ones.
+
+## v1.4.0 — 14 December 2026
+
+Checker 3.7; the captures of the shipped Pydantic AI decision
+event, at the merged commit and in release 2.81.0; the baseline
+2.71.0 captures rescored with 3.7; and a mutation fixture. This
+release also corrects a count in the v1.3.0 sections (see the
+note in the introduction above): ten verdict cells changed
+between checker 3.3 and 3.6, five at run level and five at
+operation level, where the earlier text said eight. No verdict
+in any previously released output changes in this release.
+
+### Checker version 3.7
+
+One change from 3.6, stated in the checker's own header: the
+per-product outcome field map gains a second entry for Pydantic
+AI — the field map for the shipped event
+`pydantic_ai.approval.decision`, with outcome attribute
+`pydantic_ai.approval.approved`. The entry for the prepared
+patch's event is retained unchanged, and no other product entry,
+rule or question changes. Checker 3.6 is preserved beside the
+current checker as `checker/verifier_v3_6.py`. The checker's
+suite still passes 72 of 72 checks.
+
+### The shipped-event arms
+
+Two arms (`arms/pydantic-merged/` and `arms/pydantic-release/`)
+hold the same three runs — an approved call (S1), a denied call
+(S2) and a retry (S4) — on the framework as it shipped the
+decision event: first at the merged commit
+`fe15d631e582627c3cfc1f7b61c6d8e25925b5cb`, then in the numbered
+release 2.81.0. Each arm's manifest records the exact build.
+Under 3.7 both builds give the same verdicts: the approved call
+and the retry establish all four questions, and the denied call
+establishes the decision alone (Q1).
+
+### Baseline rescored
+
+The main-study Pydantic AI captures (release 2.71.0) were
+rescored with checker 3.7; the new output
+(`captures/surfaces/pydantic/verifier_output_v3.7.json`) sits
+beside the earlier ones. No verdict changes against 3.6 — the
+baseline establishes nothing under 3.7 either; the differences
+are the verifier string, the product outcome field map and the
+fields-compared lists.
+
+### Mutation fixture
+
+`captures/pydantic-merged-mutation/` holds the merged-commit
+capture set with exactly one record removed: the retry attempt's
+own approval event in the S4 run. Its note states what it shows:
+removing the retry's approval leaves the verdicts unchanged, so
+the checker's verdicts are at the level of the logical operation
+and do not establish that each retry was freshly approved.
+
+### Reproduction and citation
+
+`verify_reproduction.py` now covers the new outputs as it covers
+the earlier ones: 156 stored outputs in all, each reproduced by
+its own checker. `CITATION.cff` names this version, and its
+abstract gives the stored-output count as it now stands.
 
 ## v1.3.0 — 4 December 2026
 
@@ -64,15 +129,16 @@ REPRODUCE.md).
 
 Every previously released capture set was rescored under 3.4,
 3.5 and 3.6 under the tightened rule, with the new outputs beside
-the earlier ones. Against 3.3, eight verdict cells change, all of
-them falls: the run-level verdict falls from established to mixed
-in five cells — Q1 and Q3 for the pilot's delegation run
+the earlier ones. Against 3.3, ten verdict cells change, all of
+them falls, five at run level and five at operation level: the
+run-level verdict falls from established to mixed in five cells
+— Q1 and Q3 for the pilot's delegation run
 (A-recommended-S6), Q1 for the ADK positive control's S3 Form A
 run, and Q1 for each of the two Pydantic AI end-to-end runs — and
-one operation-level Q1 falls from established to not established
-in three runs: the second presentation in the ADK S3 Form A run,
-and one operation in each Pydantic AI end-to-end run. No other
-verdict in the previously released sets changes.
+Q1 falls from established to not established at operation level
+in five cells, in the second presentation in the ADK S3 Form A
+run and in operations in each of the two Pydantic AI end-to-end
+runs. No other verdict in the previously released sets changes.
 
 ### Matched-run arms
 

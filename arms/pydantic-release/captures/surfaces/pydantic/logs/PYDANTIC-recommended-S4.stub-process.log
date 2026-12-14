@@ -1,0 +1,147 @@
+INFO:     Started server process [21172]
+INFO:     Waiting for application startup.
+[12/14/26 02:55:56] INFO     StreamableHTTP       streamable_http_manager.py:162
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:34444 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34444 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34446 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34446 - "POST /mcp HTTP/1.1" 200 OK
+[12/14/26 02:55:59] ERROR    Tool 'effect.write' raised an         server.py:455
+                             unexpected exception                               
+                             ╭─ Traceback (most recent call last─╮              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/work/venvs/pilo │              
+                             │ t/lib/python3.12/site-packages/mc │              
+                             │ p/server/mcpserver/tools/base.py: │              
+                             │ 179 in run                        │              
+                             │                                   │              
+                             │   176 │   │   │   │   │   return  │              
+                             │       else resolved               │              
+                             │   177 │   │   │   │   pass_direct │              
+                             │   178 │   │   │                   │              
+                             │ ❱ 179 │   │   │   result = await  │              
+                             │       pass_directly)              │              
+                             │   180 │   │   │                   │              
+                             │   181 │   │   │   # Registration  │              
+                             │   182 │   │   │   # a body that r │              
+                             │                                   │              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/work/venvs/pilo │              
+                             │ t/lib/python3.12/site-packages/mc │              
+                             │ p/server/mcpserver/utilities/func │              
+                             │ _metadata.py:163 in call_fn       │              
+                             │                                   │              
+                             │   160 │   │   """                 │              
+                             │   161 │   │   kwargs = arguments  │              
+                             │   162 │   │   if fn_is_async:     │              
+                             │ ❱ 163 │   │   │   return await fn │              
+                             │   164 │   │   return await anyio. │              
+                             │   165 │                           │              
+                             │   166 │   @deprecated(            │              
+                             │                                   │              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/harness/pilot/s │              
+                             │ tub_server.py:161 in effect_write │              
+                             │                                   │              
+                             │   158 @server.tool(name="effect.w │              
+                             │   159 async def effect_write(reso │              
+                             │       ctx: Context) -> str:       │              
+                             │   160 │   """Commit the study sid │              
+                             │ ❱ 161 │   return _do_effect("effe │              
+                             │       ctx)                        │              
+                             │   162                             │              
+                             │   163                             │              
+                             │   164 @server.tool(name="effect.w │              
+                             │                                   │              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/harness/pilot/s │              
+                             │ tub_server.py:151 in _do_effect   │              
+                             │                                   │              
+                             │   148 │   │   if isinstance(cred_ │              
+                             │   149 │   │   │   span.set_attrib │              
+                             │   150 │   if LOSE and attempt ==  │              
+                             │ ❱ 151 │   │   raise RuntimeError( │              
+                             │       delivered")                 │              
+                             │   152 │   return json.dumps({"com │              
+                             │       resource})                  │              
+                             │   153                             │              
+                             │   154                             │              
+                             ╰───────────────────────────────────╯              
+                             RuntimeError: simulated lost                       
+                             response: effect committed, result                 
+                             not delivered                                      
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call last─╮              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/work/venvs/pilo │              
+                             │ t/lib/python3.12/site-packages/mc │              
+                             │ p/server/mcpserver/server.py:442  │              
+                             │ in _handle_call_tool              │              
+                             │                                   │              
+                             │    439 │   ) -> CallToolResult |  │              
+                             │    440 │   │   context = Context( │              
+                             │        subscriptions=self._subscr │              
+                             │    441 │   │   try:               │              
+                             │ ❱  442 │   │   │   return await s │              
+                             │    443 │   │   except MCPError:   │              
+                             │    444 │   │   │   raise          │              
+                             │    445 │   │   except Exception a │              
+                             │                                   │              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/work/venvs/pilo │              
+                             │ t/lib/python3.12/site-packages/mc │              
+                             │ p/server/mcpserver/server.py:548  │              
+                             │ in call_tool                      │              
+                             │                                   │              
+                             │    545 │   │   """                │              
+                             │    546 │   │   if context is None │              
+                             │    547 │   │   │   context = Cont │              
+                             │ ❱  548 │   │   return await self. │              
+                             │        convert_result=True)       │              
+                             │    549 │                          │              
+                             │    550 │   async def list_resourc │              
+                             │    551 │   │   """List all availa │              
+                             │                                   │              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/work/venvs/pilo │              
+                             │ t/lib/python3.12/site-packages/mc │              
+                             │ p/server/mcpserver/tools/tool_man │              
+                             │ ager.py:87 in call_tool           │              
+                             │                                   │              
+                             │   84 │   │   if not tool:         │              
+                             │   85 │   │   │   raise ToolError( │              
+                             │   86 │   │                        │              
+                             │ ❱ 87 │   │   return await tool.ru │              
+                             │   88                              │              
+                             │                                   │              
+                             │ /home/hatch/workspace/telemetry-c │              
+                             │ loseout/partB/arm/work/venvs/pilo │              
+                             │ t/lib/python3.12/site-packages/mc │              
+                             │ p/server/mcpserver/tools/base.py: │              
+                             │ 213 in run                        │              
+                             │                                   │              
+                             │   210 │   │   │   raise ToolError │              
+                             │   211 │   │   except Exception as │              
+                             │   212 │   │   │   # A crash: the  │              
+                             │ ❱ 213 │   │   │   raise Unexpecte │              
+                             │   214                             │              
+                             ╰───────────────────────────────────╯              
+                             UnexpectedToolError: Error executing               
+                             tool effect.write                                  
+INFO:     127.0.0.1:34446 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34458 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34458 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34458 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[12/14/26 02:56:01] INFO     StreamableHTTP       streamable_http_manager.py:166
+                             session manager                                    
+                             shutting down                                      
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21172]
